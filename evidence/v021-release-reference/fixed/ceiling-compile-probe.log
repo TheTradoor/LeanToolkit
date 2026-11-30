@@ -1,0 +1,1 @@
+compile error (Conformance.ceilingProbe): expected scalar value for register, got: LeanSVM.Compiler.Val.ctorVal 0 #[LeanSVM.Compiler.Val.reg 109, LeanSVM.Compiler.Val.erased]

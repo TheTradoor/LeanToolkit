@@ -1,0 +1,6 @@
+/.work/
+/runner/target/
+/evidence/*/
+__pycache__/
+
+/runner-v3/target/

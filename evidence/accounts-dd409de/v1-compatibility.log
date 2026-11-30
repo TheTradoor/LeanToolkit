@@ -1,0 +1,34 @@
+{
+  "status": "passed",
+  "versions": {
+    "python": "3.12.14",
+    "system": "Linux",
+    "machine": "x86_64",
+    "git": "git version 2.56.1",
+    "lake": "Lake version 5.0.0-src+611c117 (Lean version 4.36.0)",
+    "lean": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+    "cargo": "cargo 1.95.0 (f2d3ce0bd 2026-03-21)",
+    "rustc": "rustc 1.95.0 (59807616e 2026-04-14)",
+    "cc": "cc (Debian 14.2.0-19) 14.2.0"
+  },
+  "problems": [],
+  "network": "The build needs GitHub and the Cargo registry. Preflight does not test network access."
+}
+1/4: Native model and sBPF corpus
+building the pinned LiteSVM runner
+baseline: building Lean source, proofs, and native evaluator
+baseline: evaluating 771 fixtures in Lean and LiteSVM
+baseline: 771/771 fixtures passed; 0 failed
+report: /workspace/scratch/e7b375bd47b1/v1-compatibility/native/REPORT.md
+2/4: Validate portable evidence
+Valid portable report: 771 cases; integrity and consistency checked, execution origin not authenticated
+3/4: Execute the unmodified upstream Counter entrypoint
+building UserFixture.entrypoint at dd409de0246dbf6ca132a1c615575f659d00e64c
+19/19 passed; report: /workspace/scratch/e7b375bd47b1/v1-compatibility/counter/report.json
+4/4: Independent SHA-256 fixtures and wrong-digest control
+building UserFixture.entrypoint at dd409de0246dbf6ca132a1c615575f659d00e64c
+154/154 passed; report: /workspace/scratch/e7b375bd47b1/v1-compatibility/sha256/positive/report.json
+building UserFixture.entrypoint at dd409de0246dbf6ca132a1c615575f659d00e64c
+153/154 passed; report: /workspace/scratch/e7b375bd47b1/v1-compatibility/sha256/negative/report.json
+Verified 154 SHA-256 cases and exactly one rejected incorrect digest.
+Reproduction passed. Summary: /workspace/scratch/e7b375bd47b1/v1-compatibility/reproduction.json

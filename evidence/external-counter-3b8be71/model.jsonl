@@ -1,0 +1,13 @@
+{"code":0,"data":[0,0,0,0,0,0,0,0,165,90,165,90],"id":"upstream-counter/init","lamports":2000000}
+{"code":0,"data":[41,0,0,0,0,0,0,0,165,90,165,90],"id":"upstream-counter/increment","lamports":2000000}
+{"code":0,"data":[45,0,0,0,0,0,0,0,165,90,165,90],"id":"upstream-counter/add","lamports":2000000}
+{"code":0,"data":[40,0,0,0,0,0,0,0,165,90,165,90],"id":"upstream-counter/zero-delta","lamports":2000000}
+{"code":0,"data":[255,255,255,255,255,255,255,255,165,90,165,90],"id":"upstream-counter/maximum-result","lamports":2000000}
+{"code":103079215104,"data":[255,255,255,255,255,255,255,255,165,90,165,90],"id":"upstream-counter/increment-overflow","lamports":2000000}
+{"code":103079215104,"data":[40,0,0,0,0,0,0,0,165,90,165,90],"id":"upstream-counter/add-overflow","lamports":2000000}
+{"code":17179869184,"data":[40,0,0,0,0,0,0,0,165,90,165,90],"id":"upstream-counter/read-only","lamports":2000000}
+{"code":12884901888,"data":[40,0,0,0,0,0,0,0,165,90,165,90],"id":"upstream-counter/empty-instruction","lamports":2000000}
+{"code":12884901888,"data":[40,0,0,0,0,0,0,0,165,90,165,90],"id":"upstream-counter/short-add","lamports":2000000}
+{"code":12884901888,"data":[40,0,0,0,0,0,0,0,165,90,165,90],"id":"upstream-counter/invalid-operation","lamports":2000000}
+{"code":21474836480,"data":[0,0,0,0,0,0,0],"id":"upstream-counter/short-state","lamports":2000000}
+{"code":0,"data":[41,0,0,0,0,0,0,0,165,90,165,90],"id":"upstream-counter/trailing-instruction","lamports":2000000}

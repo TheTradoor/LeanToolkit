@@ -1,0 +1,6 @@
+{"id":"arithmetic/wide/2/23","code":0,"data":[0,0,0,0,0,0,0,128,165,165,165,165,165,165,165,165],"lamports":2000000,"compute_units":1054,"runtime_error":null,"owner_unchanged":true,"executable_unchanged":true}
+{"id":"arithmetic/wide/2/24","code":0,"data":[85,85,85,85,85,85,85,85,165,165,165,165,165,165,165,165],"lamports":2000000,"compute_units":1054,"runtime_error":null,"owner_unchanged":true,"executable_unchanged":true}
+{"id":"arithmetic/wide/2/25","code":0,"data":[1,0,0,0,1,0,0,0,165,165,165,165,165,165,165,165],"lamports":2000000,"compute_units":1054,"runtime_error":null,"owner_unchanged":true,"executable_unchanged":true}
+{"id":"arithmetic/wide/2/51","code":0,"data":[1,0,0,0,0,0,0,192,165,165,165,165,165,165,165,165],"lamports":2000000,"compute_units":1054,"runtime_error":null,"owner_unchanged":true,"executable_unchanged":true}
+{"id":"arithmetic/wide/2/52","code":0,"data":[1,0,0,0,0,0,0,128,165,165,165,165,165,165,165,165],"lamports":2000000,"compute_units":1054,"runtime_error":null,"owner_unchanged":true,"executable_unchanged":true}
+{"id":"arithmetic/wide/2/53","code":0,"data":[1,0,0,128,1,0,0,0,165,165,165,165,165,165,165,165],"lamports":2000000,"compute_units":1054,"runtime_error":null,"owner_unchanged":true,"executable_unchanged":true}

@@ -1,0 +1,66 @@
+{
+  "controls": {
+    "account_raw_faults": 2,
+    "account_wrong_expectation": "detected",
+    "cpi_privilege_faults": 2,
+    "cpi_wrong_expectation": "detected",
+    "sha256_wrong_digest": "detected",
+    "successful_and_failed_replay": "reproduced",
+    "upgrade_compiled_regression": "detected",
+    "upgrade_compute_budget": "detected",
+    "upgrade_wrong_expectation": "detected"
+  },
+  "created_at": "2026-11-30T08:31:06.835779+00:00",
+  "format": "lean-svm-check/v3-evaluation-v1",
+  "limits": {
+    "general_compiler_correctness": "not established",
+    "historical_mainnet_replay": "not implemented",
+    "independent_developer_pilot": "pending",
+    "native_cpi_privilege_fault_result": "representation gap exposed",
+    "v3_independent_third_runtime": "not integrated"
+  },
+  "positive_cases": {
+    "accounts": 41,
+    "corpus": 771,
+    "cpi": 23,
+    "external": 230,
+    "sha256": 154,
+    "token_upgrade": 6
+  },
+  "reports": {
+    "accounts/positive/report.json": "76dbaa78c3470e55829fb15b804a4db78f89727ee6455c75e422f5b26a315b72",
+    "accounts/report.json": "0133e1f8091857757c8d67a4ce516620820c815211f2191ddfb749636df4b2ce",
+    "accounts/runtime-faults/report.json": "37b98428a63158990c2da99d59b37216bb5df038f75e0d7f197216edbbfe2718",
+    "accounts/wrong-expectation/report.json": "8acbf967b474251609aa80eba92c48c2ed4a84236e2a0efac9afca7423143d05",
+    "corpus/report.json": "878d63aef2a1d20fe44fef9fe8e1105a7f2db80c1fdcc433a0cfacf71271856c",
+    "cpi/positive/report.json": "50810d1e735eeb0b72a3e15a7c3baa9da3b71bd47900b09ab04e00f8fa5eb07a",
+    "cpi/privilege-faults/report.json": "227fbbfe7d44adaee93280b7bcaa13659f8d289699276b9f3d9fa1180c104821",
+    "cpi/report.json": "ac2a23efb078576f7e39626a4fff07301818fc2f85d051b9341048448e346e79",
+    "cpi/wrong-expectation/report.json": "c25807b8d07450f6931c4e10c5d6bedb5d1e49a9549f7ecf1bb948bdbc85cb32",
+    "external/capped-counter/report.json": "445e5d22063025323767c97317ad3e41da8e9db34cf908703352069fe6ee4e2a",
+    "external/error-helpers/report.json": "78f47600e24baad1cf92260235064a863ec15aaabff0b055bee07387d0e563b0",
+    "external/error-loop/report.json": "2afa0de0568b7f030f78b1295e0772fc1f34fa681d041262e52d9ff1d01a873c",
+    "external/mul-div-ceil/report.json": "4c38775e3f73883fa6326baba6a6e8745dc85c32c5bd766b0c55c26c6d7ab02b",
+    "external/upstream-counter-exact/report.json": "f86beee452742e9ab6aa33268d5d9b8f839ac07811598dece897d636aeeefc57",
+    "external/wide-mul-div/report.json": "409de49ef309ec64e0b660575212d2eed05f59a797f1c7e5fcc4fd87e7b45d3e",
+    "sha256/negative/report.json": "8394c43764a596491635279102c9edde70476dc6df152fac2bd03ec8a1c34bd6",
+    "sha256/positive/report.json": "2cf7ad3297d3cb3c949ee12bb3ac48fd861e6c5f9f970fe94fe92f4bba7da3c4",
+    "sha256/report.json": "01d2df02d34bc2abc04404b6be2d4098cb1e116ca36d223d5787b89337888039",
+    "upgrade/behavior-regression/report.json": "853c83b12241af9d01c81b25ebb47ec725ccd5adcae5869bb0e4a369ae7005b7",
+    "upgrade/compute-budget/report.json": "bf694cd2bfafd8e8f6cb55f2c299a78722fd84ee8454a3811e17b4b46d2725bd",
+    "upgrade/failure-replay/report.json": "5e1997a100483a9484b838cd4b4089d98fc9d02878fbae553b2cf228ed45386f",
+    "upgrade/report.json": "b72d5b35cb3718bf8f24f109a40b2fef0790c92bb3696c6ae0bd0a3d6bbf6e9b",
+    "upgrade/token-replay/report.json": "510aac40e720c279041b9df3704c90c28e8c59ecd25f19d10b004bab74fc8d41",
+    "upgrade/token/report.json": "b148d8c24340a4a7d6ff62d3e8c2e455b6bfc75fb44e4e1b4ef456c31a157672",
+    "upgrade/wrong-expectation/report.json": "ce7b891a2838702307a1978586bf63c578d3c36a7c40216bc5a467ac23df95b9"
+  },
+  "runtime": "LiteSVM 0.18.2 / Agave 4.3.2; default transaction checks",
+  "status": "passed",
+  "target": "sbpf-v3",
+  "upstream_revision": "0b534f9df7dbb53c39579a1c89f827b26ae20e42",
+  "upstream_runtime_groups": 10,
+  "versions": {
+    "lean": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+    "rust": "rustc 1.97.1 (8bab26f4f 2026-07-14)"
+  }
+}

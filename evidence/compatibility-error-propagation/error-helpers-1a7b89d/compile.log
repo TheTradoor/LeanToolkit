@@ -1,0 +1,144 @@
+=== sBPF ASSEMBLY ===
+entrypoint:
+  mov64 r6, r1
+  ldxdw r1, [r6+0]
+  jlt r1, 1, bb1
+  mov64 r2, r6
+  add64 r2, 8
+  ldxb r3, [r6+8]
+  jeq r3, 255, bb5
+  mov64 r3, r6
+  add64 r3, 16
+  ja bb3
+bb5:
+  ldxdw r3, [r6+88]
+  add64 r3, 10343
+  and64 r3, -8
+  add64 r2, r3
+  mov64 r3, r2
+bb3:
+  sub64 r1, 1
+bb8:
+  jeq r1, 0, bb11
+  ldxb r2, [r3+0]
+  jeq r2, 255, bb14
+  mov64 r2, r3
+  add64 r2, 8
+  ja bb12
+bb14:
+  ldxdw r2, [r3+80]
+  add64 r2, 10343
+  and64 r2, -8
+  add64 r2, r3
+bb12:
+  sub64 r1, 1
+  mov64 r3, r2
+  ja bb8
+bb11:
+  ldxdw r1, [r3+0]
+  ldxb r2, [r6+10]
+  jeq r2, 0, bb20
+  ldxdw r2, [r6+88]
+  jlt r2, 16, bb21
+  jeq r1, 17, _e0
+  lddw r1, 0x300000000
+  ja bb32
+_e0:
+  ldxb r1, [r3+8]
+  ldxdw r7, [r3+9]
+  ldxdw r8, [r3+17]
+  stdw [r6+96], 99
+  jeq r1, 0, bb27
+  jeq r1, 1, bb29
+  jeq r1, 2, _e1
+  lddw r1, 0x300000000
+  ja bb32
+_e1:
+  mov64 r1, r7
+  call fn_0_
+  mov64 r9, r0
+  mov64 r1, r8
+  call fn_3_
+  ja bb25
+bb29:
+  mov64 r1, r7
+  call fn_0_
+  mov64 r1, r0
+  mov64 r9, r1
+  ja bb25
+bb27:
+  mov64 r1, r7
+  call fn_3_
+  mov64 r9, 17
+bb25:
+  stxdw [r6+96], r9
+  stdw [r6+104], 48879
+  mov64 r0, 0
+  exit
+bb32:
+  mov64 r0, r1
+  exit
+bb21:
+  lddw r0, 0x500000000
+  exit
+bb20:
+  lddw r0, 0x400000000
+  exit
+bb1:
+  lddw r0, 0xb00000000
+  exit
+fn_2_:
+  jeq r1, 0, fn_2_bb2
+  jeq r1, 1, fn_2_bb4
+  add64 r1, 7
+  stxdw [r2+0], r1
+  mov64 r0, 0
+  exit
+fn_2_bb4:
+  lddw r0, 0x400000000
+  exit
+fn_2_bb2:
+  lddw r0, 0x200000000
+  exit
+fn_1_:
+  mov64 r2, r10
+  add64 r2, -8
+  call fn_2_
+  mov64 r1, r0
+  jne r1, 0, fn_1_bb3
+  ldxdw r1, [r10-8]
+  mov64 r0, r1
+  exit
+fn_1_bb3:
+  mov64 r0, r1
+  exit
+fn_0_:
+  call fn_1_
+  exit
+fn_5_:
+  jeq r1, 0, fn_5_bb2
+  jeq r1, 1, fn_5_bb4
+  mov64 r0, 0
+  exit
+fn_5_bb4:
+  lddw r0, 0x400000000
+  exit
+fn_5_bb2:
+  lddw r0, 0x200000000
+  exit
+fn_4_:
+  call fn_5_
+  exit
+fn_3_:
+  call fn_4_
+  mov64 r0, 0
+  exit
+
+[lean-svm] Compiled UserFixture.entrypoint (sBPF v0)
+  instructions : 116 (helpers: 6)
+  .text size   : 928 bytes
+  .rodata size : 0 bytes
+  stack frame  : 8 bytes (spills: 0)
+  heap alloc   : 0 bytes (zero-allocation)
+  ELF .so size : 1264 bytes
+  output       : /workspace/scratch/6a5f2371ed4a/lean-svm-check/evidence/compatibility-error-propagation/error-helpers-1a7b89d/programs/arithmetic.so

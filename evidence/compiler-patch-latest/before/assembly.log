@@ -1,0 +1,909 @@
+=== RAW SbfIR ===
+fn Conformance.arithmeticEntry(v0) [stack=8B]:
+bb0():
+  v1 = load.LeanSVM.SBPF.MemSize.b8 [v0 + 0]
+  v2 = const 1 (0x1)
+  v3 = cmp.LeanSVM.Compiler.CmpOp.ule v2, v1
+  br.LeanSVM.Compiler.CmpOp.eq v3, 0, bb1(), bb2()
+bb1():
+  v4 = const 47244640256 (0xb00000000)
+  ret v4
+bb2():
+  v5 = const 8 (0x8)
+  v6 = LeanSVM.Compiler.BinOp.add64 v0, v5
+  v9 = load.LeanSVM.SBPF.MemSize.b1 [v6 + 0]
+  v10 = const 255 (0xff)
+  v11 = cmp.LeanSVM.Compiler.CmpOp.eq v9, v10
+  br.LeanSVM.Compiler.CmpOp.eq v11, 0, bb4(), bb5()
+bb3(v7, v8):
+  br.LeanSVM.Compiler.CmpOp.eq v7, 0, bb6(), bb7()
+bb4():
+  v12 = const 8 (0x8)
+  v13 = LeanSVM.Compiler.BinOp.add64 v6, v12
+  v14 = const 0 (0x0)
+  jmp bb3(v14, v13)
+bb5():
+  v15 = const 80 (0x50)
+  v16 = LeanSVM.Compiler.BinOp.add64 v6, v15
+  v17 = load.LeanSVM.SBPF.MemSize.b8 [v16 + 0]
+  v18 = const 10343 (0x2867)
+  v19 = LeanSVM.Compiler.BinOp.add64 v17, v18
+  v20 = const 18446744073709551608 (0xfffffffffffffff8)
+  v21 = LeanSVM.Compiler.BinOp.and64 v19, v20
+  v22 = LeanSVM.Compiler.BinOp.add64 v6, v21
+  v23 = const 0 (0x0)
+  jmp bb3(v23, v22)
+bb6():
+  v24 = LeanSVM.Compiler.BinOp.sub64 v1, v2
+  jmp bb8(v8, v24)
+bb7():
+  ret v8
+bb8(v25, v26):
+  v29 = const 0 (0x0)
+  v30 = cmp.LeanSVM.Compiler.CmpOp.eq v26, v29
+  br.LeanSVM.Compiler.CmpOp.eq v30, 0, bb10(), bb11()
+bb9(v27, v28):
+  br.LeanSVM.Compiler.CmpOp.eq v27, 0, bb17(), bb18()
+bb10():
+  v33 = load.LeanSVM.SBPF.MemSize.b1 [v25 + 0]
+  v34 = const 255 (0xff)
+  v35 = cmp.LeanSVM.Compiler.CmpOp.eq v33, v34
+  br.LeanSVM.Compiler.CmpOp.eq v35, 0, bb13(), bb14()
+bb11():
+  v50 = const 0 (0x0)
+  jmp bb9(v50, v25)
+bb12(v31, v32):
+  br.LeanSVM.Compiler.CmpOp.eq v31, 0, bb15(), bb16()
+bb13():
+  v36 = const 8 (0x8)
+  v37 = LeanSVM.Compiler.BinOp.add64 v25, v36
+  v38 = const 0 (0x0)
+  jmp bb12(v38, v37)
+bb14():
+  v39 = const 80 (0x50)
+  v40 = LeanSVM.Compiler.BinOp.add64 v25, v39
+  v41 = load.LeanSVM.SBPF.MemSize.b8 [v40 + 0]
+  v42 = const 10343 (0x2867)
+  v43 = LeanSVM.Compiler.BinOp.add64 v41, v42
+  v44 = const 18446744073709551608 (0xfffffffffffffff8)
+  v45 = LeanSVM.Compiler.BinOp.and64 v43, v44
+  v46 = LeanSVM.Compiler.BinOp.add64 v25, v45
+  v47 = const 0 (0x0)
+  jmp bb12(v47, v46)
+bb15():
+  v48 = const 1 (0x1)
+  v49 = LeanSVM.Compiler.BinOp.sub64 v26, v48
+  jmp bb8(v32, v49)
+bb16():
+  jmp bb9(v31, v32)
+bb17():
+  v51 = load.LeanSVM.SBPF.MemSize.b8 [v28 + 0]
+  v52 = const 2 (0x2)
+  v53 = LeanSVM.Compiler.BinOp.add64 v6, v52
+  v54 = load.LeanSVM.SBPF.MemSize.b1 [v53 + 0]
+  v55 = const 0 (0x0)
+  v56 = cmp.LeanSVM.Compiler.CmpOp.eq v54, v55
+  br.LeanSVM.Compiler.CmpOp.eq v56, 0, bb19(), bb20()
+bb18():
+  ret v28
+bb19():
+  v57 = const 80 (0x50)
+  v58 = LeanSVM.Compiler.BinOp.add64 v6, v57
+  v59 = load.LeanSVM.SBPF.MemSize.b8 [v58 + 0]
+  v60 = const 16 (0x10)
+  v61 = cmp.LeanSVM.Compiler.CmpOp.ule v60, v59
+  br.LeanSVM.Compiler.CmpOp.eq v61, 0, bb21(), bb22()
+bb20():
+  v132 = const 17179869184 (0x400000000)
+  ret v132
+bb21():
+  v62 = const 21474836480 (0x500000000)
+  ret v62
+bb22():
+  v63 = const 25 (0x19)
+  v64 = cmp.LeanSVM.Compiler.CmpOp.eq v51, v63
+  v65 = const 12884901888 (0x300000000)
+  br.LeanSVM.Compiler.CmpOp.eq v64, 0, bb23(), bb24()
+bb23():
+  ret v65
+bb24():
+  v66 = LeanSVM.Compiler.BinOp.add64 v28, v5
+  v67 = load.LeanSVM.SBPF.MemSize.b1 [v66 + 0]
+  v68 = LeanSVM.Compiler.BinOp.add64 v66, v2
+  v69 = load.LeanSVM.SBPF.MemSize.b8 [v68 + 0]
+  v70 = const 9 (0x9)
+  v71 = LeanSVM.Compiler.BinOp.add64 v66, v70
+  v72 = load.LeanSVM.SBPF.MemSize.b8 [v71 + 0]
+  v73 = const 17 (0x11)
+  v74 = LeanSVM.Compiler.BinOp.add64 v66, v73
+  v75 = load.LeanSVM.SBPF.MemSize.b8 [v74 + 0]
+  v76 = cmp.LeanSVM.Compiler.CmpOp.eq v67, v55
+  br.LeanSVM.Compiler.CmpOp.eq v76, 0, bb25(), bb26()
+bb25():
+  v77 = const 1 (0x1)
+  v78 = cmp.LeanSVM.Compiler.CmpOp.eq v67, v77
+  br.LeanSVM.Compiler.CmpOp.eq v78, 0, bb27(), bb28()
+bb26():
+  v124 = LeanSVM.Compiler.BinOp.add64 v69, v72
+  v125 = cmp.LeanSVM.Compiler.CmpOp.ule v69, v124
+  br.LeanSVM.Compiler.CmpOp.eq v125, 0, bb48(), bb49()
+bb27():
+  v79 = const 2 (0x2)
+  v80 = cmp.LeanSVM.Compiler.CmpOp.eq v67, v79
+  br.LeanSVM.Compiler.CmpOp.eq v80, 0, bb29(), bb30()
+bb28():
+  v116 = cmp.LeanSVM.Compiler.CmpOp.ule v72, v69
+  br.LeanSVM.Compiler.CmpOp.eq v116, 0, bb46(), bb47()
+bb29():
+  v81 = const 4 (0x4)
+  v82 = cmp.LeanSVM.Compiler.CmpOp.eq v67, v81
+  br.LeanSVM.Compiler.CmpOp.eq v82, 0, bb31(), bb32()
+bb30():
+  v91 = const 0 (0x0)
+  v92 = cmp.LeanSVM.Compiler.CmpOp.eq v75, v91
+  br.LeanSVM.Compiler.CmpOp.eq v92, 0, bb34(), bb35()
+bb31():
+  ret v65
+bb32():
+  v83 = const 88 (0x58)
+  v84 = LeanSVM.Compiler.BinOp.add64 v6, v83
+  v85 = const 4 (0x4)
+  v86 = call fn_0_(v69)
+  v87 = LeanSVM.Compiler.BinOp.add64 v84, v85
+  store.LeanSVM.SBPF.MemSize.b8 [v87 + 0], v86
+  v88 = const 0 (0x0)
+  ret v88
+bb33(v89, v90):
+  br.LeanSVM.Compiler.CmpOp.eq v89, 0, bb44(), bb45()
+bb34():
+  v93 = cmp.LeanSVM.Compiler.CmpOp.eq v69, v91
+  br.LeanSVM.Compiler.CmpOp.eq v93, 0, bb36(), bb37()
+bb35():
+  v109 = const 103079215104 (0x1800000000)
+  v110 = const 1 (0x1)
+  jmp bb33(v110, v109)
+bb36():
+  v94 = cmp.LeanSVM.Compiler.CmpOp.eq v72, v91
+  br.LeanSVM.Compiler.CmpOp.eq v94, 0, bb38(), bb39()
+bb37():
+  v108 = const 0 (0x0)
+  jmp bb33(v108, v91)
+bb38():
+  v95 = LeanSVM.Compiler.BinOp.or64 v69, v72
+  v96 = const 4294967295 (0xffffffff)
+  v97 = cmp.LeanSVM.Compiler.CmpOp.ule v95, v96
+  br.LeanSVM.Compiler.CmpOp.eq v97, 0, bb40(), bb41()
+bb39():
+  v107 = const 0 (0x0)
+  jmp bb33(v107, v91)
+bb40():
+  v98 = const 8 (0x8)
+  v99 = r10 + -8
+  v100 = call fn_1_(v69, v72, v75, v99)
+  br.LeanSVM.Compiler.CmpOp.eq v100, 0, bb42(), bb43()
+bb41():
+  v104 = LeanSVM.Compiler.BinOp.mul64 v69, v72
+  v105 = LeanSVM.Compiler.BinOp.div64 v104, v75
+  v106 = const 0 (0x0)
+  jmp bb33(v106, v105)
+bb42():
+  v102 = load.LeanSVM.SBPF.MemSize.b8 [v99 + 0]
+  v103 = const 0 (0x0)
+  jmp bb33(v103, v102)
+bb43():
+  v101 = const 1 (0x1)
+  jmp bb33(v101, v100)
+bb44():
+  v111 = const 88 (0x58)
+  v112 = LeanSVM.Compiler.BinOp.add64 v6, v111
+  v113 = const 4 (0x4)
+  v114 = LeanSVM.Compiler.BinOp.add64 v112, v113
+  store.LeanSVM.SBPF.MemSize.b8 [v114 + 0], v90
+  v115 = const 0 (0x0)
+  ret v115
+bb45():
+  ret v90
+bb46():
+  v117 = const 103079215104 (0x1800000000)
+  ret v117
+bb47():
+  v118 = LeanSVM.Compiler.BinOp.sub64 v69, v72
+  v119 = const 88 (0x58)
+  v120 = LeanSVM.Compiler.BinOp.add64 v6, v119
+  v121 = const 4 (0x4)
+  v122 = LeanSVM.Compiler.BinOp.add64 v120, v121
+  store.LeanSVM.SBPF.MemSize.b8 [v122 + 0], v118
+  v123 = const 0 (0x0)
+  ret v123
+bb48():
+  v126 = const 103079215104 (0x1800000000)
+  ret v126
+bb49():
+  v127 = const 88 (0x58)
+  v128 = LeanSVM.Compiler.BinOp.add64 v6, v127
+  v129 = const 4 (0x4)
+  v130 = LeanSVM.Compiler.BinOp.add64 v128, v129
+  store.LeanSVM.SBPF.MemSize.b8 [v130 + 0], v124
+  v131 = const 0 (0x0)
+  ret v131
+
+fn LeanSVM.Math.isqrt64(v0) [stack=0B]:
+bb0():
+  v2 = const 1 (0x1)
+  v3 = cmp.LeanSVM.Compiler.CmpOp.ule v0, v2
+  br.LeanSVM.Compiler.CmpOp.eq v3, 0, bb2(), bb3()
+bb1(v1):
+  v21 = const 32 (0x20)
+  jmp bb10(v0, v1, v21)
+bb2():
+  v4 = const 4294967296 (0x100000000)
+  v5 = cmp.LeanSVM.Compiler.CmpOp.ule v4, v0
+  br.LeanSVM.Compiler.CmpOp.eq v5, 0, bb4(), bb5()
+bb3():
+  ret v0
+bb4():
+  v6 = const 65536 (0x10000)
+  v7 = cmp.LeanSVM.Compiler.CmpOp.ule v6, v0
+  br.LeanSVM.Compiler.CmpOp.eq v7, 0, bb6(), bb7()
+bb5():
+  v13 = const 281474976710656 (0x1000000000000)
+  v14 = cmp.LeanSVM.Compiler.CmpOp.ule v13, v0
+  br.LeanSVM.Compiler.CmpOp.eq v14, 0, bb8(), bb9()
+bb6():
+  v8 = LeanSVM.Compiler.BinOp.rsh64 v0, v2
+  v9 = LeanSVM.Compiler.BinOp.add64 v8, v2
+  jmp bb1(v9)
+bb7():
+  v10 = const 8 (0x8)
+  v11 = LeanSVM.Compiler.BinOp.rsh64 v0, v10
+  v12 = LeanSVM.Compiler.BinOp.add64 v11, v2
+  jmp bb1(v12)
+bb8():
+  v15 = const 16 (0x10)
+  v16 = LeanSVM.Compiler.BinOp.rsh64 v0, v15
+  v17 = LeanSVM.Compiler.BinOp.add64 v16, v2
+  jmp bb1(v17)
+bb9():
+  v18 = const 24 (0x18)
+  v19 = LeanSVM.Compiler.BinOp.rsh64 v0, v18
+  v20 = LeanSVM.Compiler.BinOp.add64 v19, v2
+  jmp bb1(v20)
+bb10(v22, v23, v24):
+  v25 = const 0 (0x0)
+  v26 = cmp.LeanSVM.Compiler.CmpOp.eq v24, v25
+  br.LeanSVM.Compiler.CmpOp.eq v26, 0, bb11(), bb12()
+bb11():
+  v27 = LeanSVM.Compiler.BinOp.div64 v22, v23
+  v28 = LeanSVM.Compiler.BinOp.add64 v23, v27
+  v29 = const 1 (0x1)
+  v30 = LeanSVM.Compiler.BinOp.rsh64 v28, v29
+  v31 = cmp.LeanSVM.Compiler.CmpOp.ule v23, v30
+  br.LeanSVM.Compiler.CmpOp.eq v31, 0, bb13(), bb14()
+bb12():
+  ret v23
+bb13():
+  v32 = LeanSVM.Compiler.BinOp.sub64 v24, v29
+  jmp bb10(v22, v30, v32)
+bb14():
+  ret v23
+
+fn _private.LeanSVM.Math.0.LeanSVM.Math.div128Loop(v0, v1, v2, v3, v4) [stack=0B]:
+bb0():
+  jmp bb1(v0, v1, v2, v3, v4)
+bb1(v5, v6, v7, v8, v9):
+  v10 = const 0 (0x0)
+  v11 = cmp.LeanSVM.Compiler.CmpOp.eq v9, v10
+  br.LeanSVM.Compiler.CmpOp.eq v11, 0, bb2(), bb3()
+bb2():
+  v12 = const 63 (0x3f)
+  v13 = LeanSVM.Compiler.BinOp.rsh64 v6, v12
+  v14 = LeanSVM.Compiler.BinOp.rsh64 v5, v12
+  v15 = const 1 (0x1)
+  v16 = LeanSVM.Compiler.BinOp.lsh64 v5, v15
+  v17 = LeanSVM.Compiler.BinOp.or64 v16, v13
+  v18 = LeanSVM.Compiler.BinOp.lsh64 v6, v15
+  v19 = LeanSVM.Compiler.BinOp.lsh64 v7, v15
+  v20 = cmp.LeanSVM.Compiler.CmpOp.eq v14, v10
+  br.LeanSVM.Compiler.CmpOp.eq v20, 0, bb5(), bb6()
+bb3():
+  ret v7
+bb4():
+  v23 = LeanSVM.Compiler.BinOp.sub64 v17, v8
+  v24 = LeanSVM.Compiler.BinOp.or64 v19, v15
+  v25 = LeanSVM.Compiler.BinOp.sub64 v9, v15
+  jmp bb1(v23, v18, v24, v8, v25)
+bb5():
+  jmp bb4()
+bb6():
+  v21 = cmp.LeanSVM.Compiler.CmpOp.ule v8, v17
+  br.LeanSVM.Compiler.CmpOp.eq v21, 0, bb7(), bb8()
+bb7():
+  v22 = LeanSVM.Compiler.BinOp.sub64 v9, v15
+  jmp bb1(v17, v18, v19, v8, v22)
+bb8():
+  jmp bb4()
+
+fn _private.LeanSVM.Math.0.LeanSVM.Math.mulDiv128Slow(v0, v1, v2, v3) [stack=0B]:
+bb0():
+  v4 = const 4294967295 (0xffffffff)
+  v5 = LeanSVM.Compiler.BinOp.and64 v0, v4
+  v6 = const 32 (0x20)
+  v7 = LeanSVM.Compiler.BinOp.rsh64 v0, v6
+  v8 = LeanSVM.Compiler.BinOp.and64 v1, v4
+  v9 = LeanSVM.Compiler.BinOp.rsh64 v1, v6
+  v10 = LeanSVM.Compiler.BinOp.mul64 v5, v8
+  v11 = LeanSVM.Compiler.BinOp.mul64 v5, v9
+  v12 = LeanSVM.Compiler.BinOp.mul64 v7, v8
+  v13 = LeanSVM.Compiler.BinOp.mul64 v7, v9
+  v14 = LeanSVM.Compiler.BinOp.rsh64 v10, v6
+  v15 = LeanSVM.Compiler.BinOp.and64 v11, v4
+  v16 = LeanSVM.Compiler.BinOp.add64 v14, v15
+  v17 = LeanSVM.Compiler.BinOp.and64 v12, v4
+  v18 = LeanSVM.Compiler.BinOp.add64 v16, v17
+  v19 = LeanSVM.Compiler.BinOp.and64 v10, v4
+  v20 = LeanSVM.Compiler.BinOp.lsh64 v18, v6
+  v21 = LeanSVM.Compiler.BinOp.or64 v19, v20
+  v22 = LeanSVM.Compiler.BinOp.rsh64 v11, v6
+  v23 = LeanSVM.Compiler.BinOp.add64 v13, v22
+  v24 = LeanSVM.Compiler.BinOp.rsh64 v12, v6
+  v25 = LeanSVM.Compiler.BinOp.add64 v23, v24
+  v26 = LeanSVM.Compiler.BinOp.rsh64 v18, v6
+  v27 = LeanSVM.Compiler.BinOp.add64 v25, v26
+  v28 = const 0 (0x0)
+  v29 = cmp.LeanSVM.Compiler.CmpOp.eq v27, v28
+  br.LeanSVM.Compiler.CmpOp.eq v29, 0, bb1(), bb2()
+bb1():
+  v30 = cmp.LeanSVM.Compiler.CmpOp.ult v27, v2
+  br.LeanSVM.Compiler.CmpOp.eq v30, 0, bb3(), bb4()
+bb2():
+  v35 = LeanSVM.Compiler.BinOp.div64 v21, v2
+  store.LeanSVM.SBPF.MemSize.b8 [v3 + 0], v35
+  v36 = const 0 (0x0)
+  ret v36
+bb3():
+  v31 = const 103079215104 (0x1800000000)
+  ret v31
+bb4():
+  v32 = const 64 (0x40)
+  v33 = call fn_2_(v27, v21, v28, v2, v32)
+  store.LeanSVM.SBPF.MemSize.b8 [v3 + 0], v33
+  v34 = const 0 (0x0)
+  ret v34
+
+=== OPTIMIZED SbfIR ===
+fn Conformance.arithmeticEntry(v0) [stack=8B]:
+bb0():
+  v1 = load.LeanSVM.SBPF.MemSize.b8 [v0 + 0]
+  br.LeanSVM.Compiler.CmpOp.ult v1, 1, bb1(), bb2()
+bb1():
+  v4 = const 47244640256 (0xb00000000)
+  ret v4
+bb2():
+  v6 = LeanSVM.Compiler.BinOp.add64 v0, 8
+  v9 = load.LeanSVM.SBPF.MemSize.b1 [v0 + 8]
+  br.LeanSVM.Compiler.CmpOp.ne v9, 255, bb4(), bb5()
+bb3(v8):
+  jmp bb6()
+bb4():
+  v13 = LeanSVM.Compiler.BinOp.add64 v0, 16
+  jmp bb3(v13)
+bb5():
+  v17 = load.LeanSVM.SBPF.MemSize.b8 [v0 + 88]
+  v19 = LeanSVM.Compiler.BinOp.add64 v17, 10343
+  v21 = LeanSVM.Compiler.BinOp.and64 v19, -8
+  v22 = LeanSVM.Compiler.BinOp.add64 v6, v21
+  jmp bb3(v22)
+bb6():
+  v24 = LeanSVM.Compiler.BinOp.sub64 v1, 1
+  jmp bb8(v8, v24)
+bb8(v25, v26):
+  br.LeanSVM.Compiler.CmpOp.ne v26, 0, bb10(), bb11()
+bb9(v28):
+  jmp bb17()
+bb10():
+  v33 = load.LeanSVM.SBPF.MemSize.b1 [v25 + 0]
+  br.LeanSVM.Compiler.CmpOp.ne v33, 255, bb13(), bb14()
+bb11():
+  jmp bb9(v25)
+bb12(v32):
+  jmp bb15()
+bb13():
+  v37 = LeanSVM.Compiler.BinOp.add64 v25, 8
+  jmp bb12(v37)
+bb14():
+  v41 = load.LeanSVM.SBPF.MemSize.b8 [v25 + 80]
+  v43 = LeanSVM.Compiler.BinOp.add64 v41, 10343
+  v45 = LeanSVM.Compiler.BinOp.and64 v43, -8
+  v46 = LeanSVM.Compiler.BinOp.add64 v25, v45
+  jmp bb12(v46)
+bb15():
+  v49 = LeanSVM.Compiler.BinOp.sub64 v26, 1
+  jmp bb8(v32, v49)
+bb17():
+  v51 = load.LeanSVM.SBPF.MemSize.b8 [v28 + 0]
+  v54 = load.LeanSVM.SBPF.MemSize.b1 [v0 + 10]
+  br.LeanSVM.Compiler.CmpOp.ne v54, 0, bb19(), bb20()
+bb19():
+  v59 = load.LeanSVM.SBPF.MemSize.b8 [v0 + 88]
+  br.LeanSVM.Compiler.CmpOp.ult v59, 16, bb21(), bb22()
+bb20():
+  v132 = const 17179869184 (0x400000000)
+  ret v132
+bb21():
+  v62 = const 21474836480 (0x500000000)
+  ret v62
+bb22():
+  v65 = const 12884901888 (0x300000000)
+  br.LeanSVM.Compiler.CmpOp.ne v51, 25, bb50(v65), bb24()
+bb24():
+  v67 = load.LeanSVM.SBPF.MemSize.b1 [v28 + 8]
+  v69 = load.LeanSVM.SBPF.MemSize.b8 [v28 + 9]
+  v72 = load.LeanSVM.SBPF.MemSize.b8 [v28 + 17]
+  v75 = load.LeanSVM.SBPF.MemSize.b8 [v28 + 25]
+  br.LeanSVM.Compiler.CmpOp.ne v67, 0, bb25(), bb26()
+bb25():
+  br.LeanSVM.Compiler.CmpOp.ne v67, 1, bb27(), bb28()
+bb26():
+  v124 = LeanSVM.Compiler.BinOp.add64 v69, v72
+  br.LeanSVM.Compiler.CmpOp.ugt v69, v124, bb46(), bb49()
+bb27():
+  br.LeanSVM.Compiler.CmpOp.ne v67, 2, bb29(), bb30()
+bb28():
+  br.LeanSVM.Compiler.CmpOp.ugt v72, v69, bb46(), bb47()
+bb29():
+  br.LeanSVM.Compiler.CmpOp.ne v67, 4, bb50(v65), bb32()
+bb30():
+  v91 = const 0 (0x0)
+  br.LeanSVM.Compiler.CmpOp.ne v75, 0, bb34(), bb35()
+bb32():
+  v86 = call fn_0_(v69)
+  store.LeanSVM.SBPF.MemSize.b8 [v0 + 100], v86
+  v88 = const 0 (0x0)
+  ret v88
+bb33(v89, v90):
+  br.LeanSVM.Compiler.CmpOp.eq v89, 0, bb44(), bb50(v90)
+bb34():
+  br.LeanSVM.Compiler.CmpOp.ne v69, 0, bb36(), bb37()
+bb35():
+  v109 = const 103079215104 (0x1800000000)
+  v110 = const 1 (0x1)
+  jmp bb33(v110, v109)
+bb36():
+  br.LeanSVM.Compiler.CmpOp.ne v72, 0, bb38(), bb39()
+bb37():
+  v108 = const 0 (0x0)
+  jmp bb33(v108, v91)
+bb38():
+  v95 = LeanSVM.Compiler.BinOp.or64 v69, v72
+  v96 = const 4294967295 (0xffffffff)
+  br.LeanSVM.Compiler.CmpOp.ugt v95, v96, bb40(), bb41()
+bb39():
+  v107 = const 0 (0x0)
+  jmp bb33(v107, v91)
+bb40():
+  v99 = r10 + -8
+  v100 = call fn_1_(v69, v72, v75, v99)
+  br.LeanSVM.Compiler.CmpOp.eq v100, 0, bb42(), bb43()
+bb41():
+  v104 = LeanSVM.Compiler.BinOp.mul64 v69, v72
+  v105 = LeanSVM.Compiler.BinOp.div64 v104, v75
+  v106 = const 0 (0x0)
+  jmp bb33(v106, v105)
+bb42():
+  v102 = load.LeanSVM.SBPF.MemSize.b8 [r10 + -8]
+  v103 = const 0 (0x0)
+  jmp bb33(v103, v102)
+bb43():
+  v101 = const 1 (0x1)
+  jmp bb33(v101, v100)
+bb44():
+  store.LeanSVM.SBPF.MemSize.b8 [v0 + 100], v90
+  v115 = const 0 (0x0)
+  ret v115
+bb46():
+  v117 = const 103079215104 (0x1800000000)
+  ret v117
+bb47():
+  v118 = LeanSVM.Compiler.BinOp.sub64 v69, v72
+  store.LeanSVM.SBPF.MemSize.b8 [v0 + 100], v118
+  v123 = const 0 (0x0)
+  ret v123
+bb49():
+  store.LeanSVM.SBPF.MemSize.b8 [v0 + 100], v124
+  v131 = const 0 (0x0)
+  ret v131
+bb50(v133):
+  ret v133
+
+fn LeanSVM.Math.isqrt64(v0) [stack=0B]:
+bb0():
+  br.LeanSVM.Compiler.CmpOp.ugt v0, 1, bb2(), bb15(v0)
+bb1(v1):
+  v21 = const 32 (0x20)
+  jmp bb10(v0, v1, v21)
+bb2():
+  v4 = const 4294967296 (0x100000000)
+  br.LeanSVM.Compiler.CmpOp.ugt v4, v0, bb4(), bb5()
+bb4():
+  br.LeanSVM.Compiler.CmpOp.ult v0, 65536, bb6(), bb7()
+bb5():
+  v13 = const 281474976710656 (0x1000000000000)
+  br.LeanSVM.Compiler.CmpOp.ugt v13, v0, bb8(), bb9()
+bb6():
+  v8 = LeanSVM.Compiler.BinOp.rsh64 v0, 1
+  v9 = LeanSVM.Compiler.BinOp.add64 v8, 1
+  jmp bb1(v9)
+bb7():
+  v11 = LeanSVM.Compiler.BinOp.rsh64 v0, 8
+  v12 = LeanSVM.Compiler.BinOp.add64 v11, 1
+  jmp bb1(v12)
+bb8():
+  v16 = LeanSVM.Compiler.BinOp.rsh64 v0, 16
+  v17 = LeanSVM.Compiler.BinOp.add64 v16, 1
+  jmp bb1(v17)
+bb9():
+  v19 = LeanSVM.Compiler.BinOp.rsh64 v0, 24
+  v20 = LeanSVM.Compiler.BinOp.add64 v19, 1
+  jmp bb1(v20)
+bb10(v22, v23, v24):
+  br.LeanSVM.Compiler.CmpOp.ne v24, 0, bb11(), bb15(v23)
+bb11():
+  v27 = LeanSVM.Compiler.BinOp.div64 v22, v23
+  v28 = LeanSVM.Compiler.BinOp.add64 v23, v27
+  v30 = LeanSVM.Compiler.BinOp.rsh64 v28, 1
+  br.LeanSVM.Compiler.CmpOp.ugt v23, v30, bb13(), bb15(v23)
+bb13():
+  v32 = LeanSVM.Compiler.BinOp.sub64 v24, 1
+  jmp bb10(v22, v30, v32)
+bb15(v33):
+  ret v33
+
+fn _private.LeanSVM.Math.0.LeanSVM.Math.div128Loop(v0, v1, v2, v3, v4) [stack=0B]:
+bb0():
+  jmp bb1(v0, v1, v2, v3, v4)
+bb1(v5, v6, v7, v8, v9):
+  br.LeanSVM.Compiler.CmpOp.ne v9, 0, bb2(), bb9(v7)
+bb2():
+  v13 = LeanSVM.Compiler.BinOp.rsh64 v6, 63
+  v14 = LeanSVM.Compiler.BinOp.rsh64 v5, 63
+  v16 = LeanSVM.Compiler.BinOp.lsh64 v5, 1
+  v17 = LeanSVM.Compiler.BinOp.or64 v16, v13
+  v18 = LeanSVM.Compiler.BinOp.lsh64 v6, 1
+  v19 = LeanSVM.Compiler.BinOp.lsh64 v7, 1
+  br.LeanSVM.Compiler.CmpOp.ne v14, 0, bb4(), bb6()
+bb4():
+  v23 = LeanSVM.Compiler.BinOp.sub64 v17, v8
+  v24 = LeanSVM.Compiler.BinOp.or64 v19, 1
+  v25 = LeanSVM.Compiler.BinOp.sub64 v9, 1
+  jmp bb1(v23, v18, v24, v8, v25)
+bb6():
+  br.LeanSVM.Compiler.CmpOp.ugt v8, v17, bb7(), bb4()
+bb7():
+  v22 = LeanSVM.Compiler.BinOp.sub64 v9, 1
+  jmp bb1(v17, v18, v19, v8, v22)
+bb9(v26):
+  ret v26
+
+fn _private.LeanSVM.Math.0.LeanSVM.Math.mulDiv128Slow(v0, v1, v2, v3) [stack=0B]:
+bb0():
+  v4 = const 4294967295 (0xffffffff)
+  v5 = LeanSVM.Compiler.BinOp.and64 v0, v4
+  v7 = LeanSVM.Compiler.BinOp.rsh64 v0, 32
+  v8 = LeanSVM.Compiler.BinOp.and64 v1, v4
+  v9 = LeanSVM.Compiler.BinOp.rsh64 v1, 32
+  v10 = LeanSVM.Compiler.BinOp.mul64 v5, v8
+  v11 = LeanSVM.Compiler.BinOp.mul64 v5, v9
+  v12 = LeanSVM.Compiler.BinOp.mul64 v7, v8
+  v13 = LeanSVM.Compiler.BinOp.mul64 v7, v9
+  v14 = LeanSVM.Compiler.BinOp.rsh64 v10, 32
+  v15 = LeanSVM.Compiler.BinOp.and64 v11, v4
+  v16 = LeanSVM.Compiler.BinOp.add64 v14, v15
+  v17 = LeanSVM.Compiler.BinOp.and64 v12, v4
+  v18 = LeanSVM.Compiler.BinOp.add64 v16, v17
+  v19 = LeanSVM.Compiler.BinOp.and64 v10, v4
+  v20 = LeanSVM.Compiler.BinOp.lsh64 v18, 32
+  v21 = LeanSVM.Compiler.BinOp.or64 v19, v20
+  v22 = LeanSVM.Compiler.BinOp.rsh64 v11, 32
+  v23 = LeanSVM.Compiler.BinOp.add64 v13, v22
+  v24 = LeanSVM.Compiler.BinOp.rsh64 v12, 32
+  v25 = LeanSVM.Compiler.BinOp.add64 v23, v24
+  v26 = LeanSVM.Compiler.BinOp.rsh64 v18, 32
+  v27 = LeanSVM.Compiler.BinOp.add64 v25, v26
+  v28 = const 0 (0x0)
+  br.LeanSVM.Compiler.CmpOp.ne v27, 0, bb1(), bb2()
+bb1():
+  br.LeanSVM.Compiler.CmpOp.uge v27, v2, bb3(), bb4()
+bb2():
+  v35 = LeanSVM.Compiler.BinOp.div64 v21, v2
+  store.LeanSVM.SBPF.MemSize.b8 [v3 + 0], v35
+  v36 = const 0 (0x0)
+  ret v36
+bb3():
+  v31 = const 103079215104 (0x1800000000)
+  ret v31
+bb4():
+  v32 = const 64 (0x40)
+  v33 = call fn_2_(v27, v21, v28, v2, v32)
+  store.LeanSVM.SBPF.MemSize.b8 [v3 + 0], v33
+  v34 = const 0 (0x0)
+  ret v34
+
+=== sBPF ASSEMBLY ===
+entrypoint:
+  mov64 r6, r1
+  ldxdw r1, [r6+0]
+  jlt r1, 1, bb1
+  mov64 r2, r6
+  add64 r2, 8
+  ldxb r3, [r6+8]
+  jeq r3, 255, bb5
+  mov64 r3, r6
+  add64 r3, 16
+  ja bb3
+bb5:
+  ldxdw r3, [r6+88]
+  add64 r3, 10343
+  and64 r3, -8
+  add64 r2, r3
+  mov64 r3, r2
+bb3:
+  sub64 r1, 1
+bb8:
+  jeq r1, 0, bb11
+  ldxb r2, [r3+0]
+  jeq r2, 255, bb14
+  mov64 r2, r3
+  add64 r2, 8
+  ja bb12
+bb14:
+  ldxdw r2, [r3+80]
+  add64 r2, 10343
+  and64 r2, -8
+  add64 r2, r3
+bb12:
+  sub64 r1, 1
+  mov64 r3, r2
+  ja bb8
+bb11:
+  ldxdw r1, [r3+0]
+  ldxb r2, [r6+10]
+  jeq r2, 0, bb20
+  ldxdw r2, [r6+88]
+  jlt r2, 16, bb21
+  jeq r1, 25, _e0
+  lddw r1, 0x300000000
+  ja bb50
+_e0:
+  ldxb r1, [r3+8]
+  ldxdw r7, [r3+9]
+  ldxdw r8, [r3+17]
+  ldxdw r9, [r3+25]
+  jeq r1, 0, bb26
+  jeq r1, 1, bb28
+  jeq r1, 2, bb30
+  jeq r1, 4, _e1
+  lddw r1, 0x300000000
+  ja bb50
+_e1:
+  mov64 r1, r7
+  call fn_0_
+  mov64 r1, r0
+  stxdw [r6+100], r1
+  mov64 r0, 0
+  exit
+bb30:
+  jeq r9, 0, bb35
+  jeq r7, 0, bb37
+  jeq r8, 0, bb39
+  mov64 r1, r7
+  or64 r1, r8
+  mov32 r5, -1
+  jle r1, r5, bb41
+  mov64 r1, r10
+  add64 r1, -8
+  mov64 r2, r8
+  mov64 r3, r9
+  mov64 r4, r1
+  mov64 r1, r7
+  call fn_1_
+  mov64 r1, r0
+  jne r1, 0, bb43
+  ldxdw r2, [r10-8]
+  mov64 r1, 0
+  ja bb33
+bb43:
+  mov64 r2, r1
+  mov64 r1, 1
+  ja bb33
+bb41:
+  mov64 r1, r7
+  mul64 r1, r8
+  div64 r1, r9
+  mov64 r2, r1
+  mov64 r1, 0
+  ja bb33
+bb39:
+  mov64 r1, 0
+  mov64 r2, 0
+  ja bb33
+bb37:
+  mov64 r1, 0
+  mov64 r2, 0
+  ja bb33
+bb35:
+  mov64 r1, 1
+  lddw r2, 0x1800000000
+bb33:
+  jeq r1, 0, bb44
+  mov64 r1, r2
+  ja bb50
+bb44:
+  stxdw [r6+100], r2
+  mov64 r0, 0
+  exit
+bb28:
+  jgt r8, r7, bb46
+  mov64 r1, r7
+  sub64 r1, r8
+  stxdw [r6+100], r1
+  mov64 r0, 0
+  exit
+bb26:
+  mov64 r1, r7
+  add64 r1, r8
+  jle r7, r1, bb49
+bb46:
+  lddw r0, 0x1800000000
+  exit
+bb49:
+  stxdw [r6+100], r1
+  mov64 r0, 0
+  exit
+bb50:
+  mov64 r0, r1
+  exit
+bb21:
+  lddw r0, 0x500000000
+  exit
+bb20:
+  lddw r0, 0x400000000
+  exit
+bb1:
+  lddw r0, 0xb00000000
+  exit
+fn_0_:
+  jle r1, 1, fn_0_bb15
+  lddw r0, 0x100000000
+  jle r0, r1, fn_0_bb5
+  jge r1, 65536, fn_0_bb7
+  mov64 r2, r1
+  rsh64 r2, 1
+  add64 r2, 1
+  ja fn_0_bb1
+fn_0_bb7:
+  mov64 r2, r1
+  rsh64 r2, 8
+  add64 r2, 1
+  ja fn_0_bb1
+fn_0_bb5:
+  lddw r0, 0x1000000000000
+  jle r0, r1, fn_0_bb9
+  mov64 r2, r1
+  rsh64 r2, 16
+  add64 r2, 1
+  ja fn_0_bb1
+fn_0_bb9:
+  mov64 r2, r1
+  rsh64 r2, 24
+  add64 r2, 1
+fn_0_bb1:
+  mov64 r3, 32
+fn_0_bb10:
+  jne r3, 0, fn_0_bb11
+  mov64 r1, r2
+  ja fn_0_bb15
+fn_0_bb11:
+  mov64 r4, r1
+  div64 r4, r2
+  add64 r4, r2
+  rsh64 r4, 1
+  jgt r2, r4, fn_0_bb13
+  mov64 r1, r2
+  ja fn_0_bb15
+fn_0_bb13:
+  sub64 r3, 1
+  mov64 r2, r4
+  ja fn_0_bb10
+fn_0_bb15:
+  mov64 r0, r1
+  exit
+fn_2_:
+fn_2_bb1:
+  jne r5, 0, fn_2_bb2
+  mov64 r1, r3
+  ja fn_2_bb9
+fn_2_bb2:
+  mov64 r6, r2
+  rsh64 r6, 63
+  mov64 r7, r1
+  rsh64 r7, 63
+  lsh64 r1, 1
+  or64 r1, r6
+  lsh64 r2, 1
+  lsh64 r3, 1
+  jne r7, 0, fn_2_bb4
+  jle r4, r1, fn_2_bb4
+  mov64 r6, r5
+  sub64 r6, 1
+  mov64 r5, r6
+  ja fn_2_bb1
+fn_2_bb4:
+  sub64 r1, r4
+  or64 r3, 1
+  sub64 r5, 1
+  ja fn_2_bb1
+fn_2_bb9:
+  mov64 r0, r1
+  exit
+fn_1_:
+  mov64 r6, r3
+  mov64 r7, r4
+  mov32 r5, -1
+  mov64 r3, r1
+  and64 r3, r5
+  rsh64 r1, 32
+  mov64 r4, r2
+  and64 r4, r5
+  rsh64 r2, 32
+  mov64 r5, r3
+  mul64 r5, r4
+  mul64 r3, r2
+  mul64 r4, r1
+  mul64 r1, r2
+  mov64 r2, r5
+  rsh64 r2, 32
+  mov32 r5, -1
+  mov64 r8, r3
+  and64 r8, r5
+  add64 r2, r8
+  mov64 r8, r4
+  and64 r8, r5
+  add64 r2, r8
+  and64 r5, r5
+  mov64 r8, r2
+  lsh64 r8, 32
+  or64 r8, r5
+  rsh64 r3, 32
+  add64 r1, r3
+  rsh64 r4, 32
+  add64 r1, r4
+  rsh64 r2, 32
+  add64 r1, r2
+  jeq r1, 0, fn_1_bb2
+  jlt r1, r6, fn_1_bb4
+  lddw r0, 0x1800000000
+  exit
+fn_1_bb4:
+  mov64 r2, r8
+  mov64 r3, 0
+  mov64 r4, r6
+  mov64 r5, 64
+  call fn_2_
+  mov64 r1, r0
+  stxdw [r7+0], r1
+  mov64 r0, 0
+  exit
+fn_1_bb2:
+  div64 r8, r6
+  stxdw [r7+0], r8
+  mov64 r0, 0
+  exit
+
+[lean-svm] Compiled Conformance.arithmeticEntry (sBPF v0)
+  instructions : 237 (helpers: 3)
+  .text size   : 1896 bytes
+  .rodata size : 0 bytes
+  stack frame  : 8 bytes (spills: 0)
+  heap alloc   : 0 bytes (zero-allocation)
+  ELF .so size : 2232 bytes
+  output       : /workspace/scratch/5916942a9707/lean-svm-check/evidence/compiler-patch-latest/before/programs/arithmetic.so

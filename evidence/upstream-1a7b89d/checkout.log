@@ -1,0 +1,2 @@
+Previous HEAD position was 5e12d4a Add PDA-signed SystemProgram Allocate/Assign and SPL InitializeAccount3 CPIs
+HEAD is now at 1a7b89d Fix 7 compiler bugs and prove compiler soundness (52 Lean 4 theorems)

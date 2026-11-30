@@ -1,0 +1,1507 @@
+﻿2026-11-30T08:32:18.3157291Z Current runner version: '2.338.2'
+2026-11-30T08:32:18.3185565Z ##[group]Runner Image Provisioner
+2026-11-30T08:32:18.3186853Z Hosted Compute Agent
+2026-11-30T08:32:18.3187490Z Version: 20261111.635
+2026-11-30T08:32:18.3188124Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-11-30T08:32:18.3188925Z Build Date: 2026-11-11T01:49:01Z
+2026-11-30T08:32:18.3189669Z Worker ID: {fe4b2e26-e29b-4a62-9723-cf10515cb9ec}
+2026-11-30T08:32:18.3190382Z Region: us-east-1
+2026-11-30T08:32:18.3191052Z Cloud: AWS
+2026-11-30T08:32:18.3191586Z ##[endgroup]
+2026-11-30T08:32:18.3193116Z ##[group]Operating System
+2026-11-30T08:32:18.3193767Z Ubuntu
+2026-11-30T08:32:18.3194242Z 24.04.5
+2026-11-30T08:32:18.3194786Z LTS
+2026-11-30T08:32:18.3195497Z ##[endgroup]
+2026-11-30T08:32:18.3196179Z ##[group]Runner Image
+2026-11-30T08:32:18.3196859Z Image: ubuntu-24.04
+2026-11-30T08:32:18.3197455Z Version: 20261122.23.1
+2026-11-30T08:32:18.3198810Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261122.23/images/ubuntu/Ubuntu2404-Readme.md
+2026-11-30T08:32:18.3200379Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261122.23
+2026-11-30T08:32:18.3201433Z ##[endgroup]
+2026-11-30T08:32:18.3202577Z ##[group]GITHUB_TOKEN Permissions
+2026-11-30T08:32:18.3205164Z Contents: read
+2026-11-30T08:32:18.3206160Z Metadata: read
+2026-11-30T08:32:18.3206759Z ##[endgroup]
+2026-11-30T08:32:18.3209502Z Secret source: Actions
+2026-11-30T08:32:18.3210496Z Cache mode: write
+2026-11-30T08:32:18.3211232Z Prepare workflow directory
+2026-11-30T08:32:18.3557083Z Prepare all required actions
+2026-11-30T08:32:18.3611499Z Getting action download info
+2026-11-30T08:32:18.5353911Z Download action repository 'actions/checkout@11d5960a326750d5838078e36cf38b85af677262' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-11-30T08:32:19.7320479Z Download action repository 'actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-11-30T08:32:20.0728921Z Complete job name: check
+2026-11-30T08:32:20.1360269Z ##[group]Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+2026-11-30T08:32:20.1360883Z with:
+2026-11-30T08:32:20.1361208Z   repository: TheTradoor/lean-svm-check
+2026-11-30T08:32:20.1363332Z   token: ***
+2026-11-30T08:32:20.1363642Z   ssh-strict: true
+2026-11-30T08:32:20.1363926Z   ssh-user: git
+2026-11-30T08:32:20.1364223Z   persist-credentials: true
+2026-11-30T08:32:20.1364533Z   clean: true
+2026-11-30T08:32:20.1364840Z   sparse-checkout-cone-mode: true
+2026-11-30T08:32:20.1365452Z   fetch-depth: 1
+2026-11-30T08:32:20.1365741Z   fetch-tags: false
+2026-11-30T08:32:20.1366025Z   show-progress: true
+2026-11-30T08:32:20.1366332Z   lfs: false
+2026-11-30T08:32:20.1366628Z   submodules: false
+2026-11-30T08:32:20.1366929Z   set-safe-directory: true
+2026-11-30T08:32:20.1367251Z   allow-unsafe-pr-checkout: false
+2026-11-30T08:32:20.1367705Z ##[endgroup]
+2026-11-30T08:32:23.0678935Z Syncing repository: TheTradoor/lean-svm-check
+2026-11-30T08:32:23.0680677Z ##[group]Getting Git version info
+2026-11-30T08:32:23.0681112Z Working directory is '/home/runner/work/lean-svm-check/lean-svm-check'
+2026-11-30T08:32:23.0681696Z [command]/usr/bin/git version
+2026-11-30T08:32:23.3334624Z git version 2.56.1
+2026-11-30T08:32:23.3353812Z ##[endgroup]
+2026-11-30T08:32:23.3366906Z Temporarily overriding HOME='/home/runner/work/_temp/dbf03471-8cfe-4567-ae2b-2f1210de405f' before making global git config changes
+2026-11-30T08:32:23.3368168Z Adding repository directory to the temporary git global config as a safe directory
+2026-11-30T08:32:23.3371574Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/lean-svm-check/lean-svm-check
+2026-11-30T08:32:23.3749450Z Deleting the contents of '/home/runner/work/lean-svm-check/lean-svm-check'
+2026-11-30T08:32:23.3751675Z ##[group]Initializing the repository
+2026-11-30T08:32:23.3757187Z [command]/usr/bin/git init /home/runner/work/lean-svm-check/lean-svm-check
+2026-11-30T08:32:23.4143290Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-11-30T08:32:23.4144632Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-11-30T08:32:23.4146018Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-11-30T08:32:23.4146756Z hint: call:
+2026-11-30T08:32:23.4148313Z hint:
+2026-11-30T08:32:23.4149092Z hint: 	git config --global init.defaultBranch <name>
+2026-11-30T08:32:23.4150436Z hint:
+2026-11-30T08:32:23.4151180Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-11-30T08:32:23.4152164Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-11-30T08:32:23.4152808Z hint:
+2026-11-30T08:32:23.4153500Z hint: 	git branch -m <name>
+2026-11-30T08:32:23.4154933Z hint:
+2026-11-30T08:32:23.4156127Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-11-30T08:32:23.4156846Z Initialized empty Git repository in /home/runner/work/lean-svm-check/lean-svm-check/.git/
+2026-11-30T08:32:23.4164438Z [command]/usr/bin/git remote add origin https://github.com/TheTradoor/lean-svm-check
+2026-11-30T08:32:23.4202143Z ##[endgroup]
+2026-11-30T08:32:23.4202688Z ##[group]Disabling automatic garbage collection
+2026-11-30T08:32:23.4203170Z [command]/usr/bin/git config --local gc.auto 0
+2026-11-30T08:32:23.4234637Z ##[endgroup]
+2026-11-30T08:32:23.4235901Z ##[group]Setting up auth
+2026-11-30T08:32:23.4237320Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-11-30T08:32:23.4264011Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-11-30T08:32:23.8929871Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-11-30T08:32:23.8937873Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-11-30T08:32:23.9085028Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-30T08:32:23.9117109Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-11-30T08:32:23.9283744Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-11-30T08:32:23.9308566Z ##[endgroup]
+2026-11-30T08:32:23.9309214Z ##[group]Fetching the repository
+2026-11-30T08:32:23.9323003Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +40553d3dbc9526912ee42362327c62faf67ad859:refs/remotes/origin/v3-cpi-upgrade-checks-20261130
+2026-11-30T08:32:25.3708190Z From https://github.com/TheTradoor/lean-svm-check
+2026-11-30T08:32:25.3722976Z  * [new ref]         40553d3dbc9526912ee42362327c62faf67ad859 -> origin/v3-cpi-upgrade-checks-20261130
+2026-11-30T08:32:25.3725945Z ##[endgroup]
+2026-11-30T08:32:25.3726785Z ##[group]Determining the checkout info
+2026-11-30T08:32:25.3727530Z ##[endgroup]
+2026-11-30T08:32:25.3728000Z [command]/usr/bin/git sparse-checkout disable
+2026-11-30T08:32:25.3796560Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-11-30T08:32:25.3878163Z ##[group]Checking out the ref
+2026-11-30T08:32:25.3886666Z [command]/usr/bin/git checkout --progress --force -B v3-cpi-upgrade-checks-20261130 refs/remotes/origin/v3-cpi-upgrade-checks-20261130
+2026-11-30T08:32:25.4767557Z Switched to a new branch 'v3-cpi-upgrade-checks-20261130'
+2026-11-30T08:32:25.4774337Z branch 'v3-cpi-upgrade-checks-20261130' set up to track 'origin/v3-cpi-upgrade-checks-20261130'.
+2026-11-30T08:32:25.4787982Z ##[endgroup]
+2026-11-30T08:32:25.4826780Z [command]/usr/bin/git log -1 --format=%H
+2026-11-30T08:32:25.4847924Z 40553d3dbc9526912ee42362327c62faf67ad859
+2026-11-30T08:32:25.5027310Z ##[group]Run set -euo pipefail
+2026-11-30T08:32:25.5027929Z [36;1mset -euo pipefail[0m
+2026-11-30T08:32:25.5028321Z [36;1mrustup toolchain install 1.95.0 --profile minimal --component rustfmt,clippy[0m
+2026-11-30T08:32:25.5028825Z [36;1mcurl --fail --location --retry 3 -o "$RUNNER_TEMP/lean.tar.zst" \[0m
+2026-11-30T08:32:25.5029322Z [36;1m  https://github.com/leanprover/lean4/releases/download/v4.36.0/lean-4.36.0-linux.tar.zst[0m
+2026-11-30T08:32:25.5029921Z [36;1mecho "2b7ab1ed8b92d2e6abfaf41344823b510064dbc9c0260cac73eb496ab2dea6eb  $RUNNER_TEMP/lean.tar.zst" | sha256sum --check[0m
+2026-11-30T08:32:25.5030646Z [36;1mtar --zstd -xf "$RUNNER_TEMP/lean.tar.zst" -C "$RUNNER_TEMP"[0m
+2026-11-30T08:32:25.5031064Z [36;1mecho "$RUNNER_TEMP/lean-4.36.0-linux/bin" >> "$GITHUB_PATH"[0m
+2026-11-30T08:32:26.0122274Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-11-30T08:32:26.0122706Z ##[endgroup]
+2026-11-30T08:32:26.6233291Z info: syncing channel updates for 1.95.0-x86_64-unknown-linux-gnu
+2026-11-30T08:32:26.7361314Z info: latest update on 2026-04-16 for version 1.95.0 (59807616e 2026-04-14)
+2026-11-30T08:32:26.7362064Z info: downloading 5 components
+2026-11-30T08:32:34.1942490Z 
+2026-11-30T08:32:34.2001793Z   1.95.0-x86_64-unknown-linux-gnu installed - rustc 1.95.0 (59807616e 2026-04-14)
+2026-11-30T08:32:34.2002486Z 
+2026-11-30T08:32:34.2138091Z   % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+2026-11-30T08:32:34.2138958Z                                  Dload  Upload   Total   Spent    Left  Speed
+2026-11-30T08:32:34.2139481Z 
+2026-11-30T08:32:34.2341474Z   0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
+2026-11-30T08:32:34.2342189Z   0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
+2026-11-30T08:32:34.6516911Z 
+2026-11-30T08:32:35.6645393Z  21  579M   21  123M    0     0   280M      0  0:00:02 --:--:--  0:00:02  280M
+2026-11-30T08:32:36.1067348Z  77  579M   77  450M    0     0   310M      0  0:00:01  0:00:01 --:--:--  322M
+2026-11-30T08:32:36.1068220Z 100  579M  100  579M    0     0   306M      0  0:00:01  0:00:01 --:--:--  314M
+2026-11-30T08:32:36.5041846Z /home/runner/work/_temp/lean.tar.zst: OK
+2026-11-30T08:33:01.7034557Z ##[group]Run python3 scripts/reproduce.py --preflight-only
+2026-11-30T08:33:01.7035047Z [36;1mpython3 scripts/reproduce.py --preflight-only[0m
+2026-11-30T08:33:01.7035616Z [36;1mpython3 -m unittest discover -s tests -v[0m
+2026-11-30T08:33:01.7036044Z [36;1mcargo fmt --manifest-path runner/Cargo.toml --check[0m
+2026-11-30T08:33:01.7036546Z [36;1mcargo clippy --locked --release --manifest-path runner/Cargo.toml --all-targets -- -D warnings[0m
+2026-11-30T08:33:01.7064813Z shell: /usr/bin/bash -e {0}
+2026-11-30T08:33:01.7065433Z ##[endgroup]
+2026-11-30T08:33:02.2845134Z {
+2026-11-30T08:33:02.2846602Z   "status": "passed",
+2026-11-30T08:33:02.2847250Z   "versions": {
+2026-11-30T08:33:02.2848032Z     "python": "3.12.3",
+2026-11-30T08:33:02.2848638Z     "system": "Linux",
+2026-11-30T08:33:02.2849263Z     "machine": "x86_64",
+2026-11-30T08:33:02.2849985Z     "git": "git version 2.56.1",
+2026-11-30T08:33:02.2850776Z     "lake": "Lake version 5.0.0-src+611c117 (Lean version 4.36.0)",
+2026-11-30T08:33:02.2851613Z     "lean": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+2026-11-30T08:33:02.2852350Z     "cargo": "cargo 1.95.0 (f2d3ce0bd 2026-03-21)",
+2026-11-30T08:33:02.2852968Z     "rustc": "rustc 1.95.0 (59807616e 2026-04-14)",
+2026-11-30T08:33:02.2853407Z     "cc": "cc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0"
+2026-11-30T08:33:02.2853802Z   },
+2026-11-30T08:33:02.2854196Z   "problems": [],
+2026-11-30T08:33:02.2854723Z   "network": "The build needs GitHub and the Cargo registry. Preflight does not test network access."
+2026-11-30T08:33:02.2856018Z }
+2026-11-30T08:33:02.5357366Z test_duplicate_json_key_and_symlink_rejected (test_accounts.AccountContractTests.test_duplicate_json_key_and_symlink_rejected) ... ok
+2026-11-30T08:33:02.5392963Z test_every_account_and_its_metadata_are_compared (test_accounts.AccountContractTests.test_every_account_and_its_metadata_are_compared) ... ok
+2026-11-30T08:33:02.5456642Z test_generated_fixture_contract (test_accounts.AccountContractTests.test_generated_fixture_contract) ... ok
+2026-11-30T08:33:02.5484059Z test_matching_expected_state_passes (test_accounts.AccountContractTests.test_matching_expected_state_passes) ... ok
+2026-11-30T08:33:02.5510196Z test_missing_extra_and_reordered_execution_records_rejected (test_accounts.AccountContractTests.test_missing_extra_and_reordered_execution_records_rejected) ... ok
+2026-11-30T08:33:02.5535777Z test_model_limitations_fail_closed (test_accounts.AccountContractTests.test_model_limitations_fail_closed) ... ok
+2026-11-30T08:33:02.6078487Z test_rejects_ambiguous_and_unsupported_inputs (test_accounts.AccountContractTests.test_rejects_ambiguous_and_unsupported_inputs) ... ok
+2026-11-30T08:33:02.6104222Z test_runtime_fault_is_not_a_program_error (test_accounts.AccountContractTests.test_runtime_fault_is_not_a_program_error) ... ok
+2026-11-30T08:33:02.6130581Z test_wrong_expected_state_cannot_pass_through_agreement (test_accounts.AccountContractTests.test_wrong_expected_state_cannot_pass_through_agreement) ... ok
+2026-11-30T08:33:02.6132104Z test_detects_canary_damage_and_metadata_changes (test_check.ComparisonTests.test_detects_canary_damage_and_metadata_changes) ... ok
+2026-11-30T08:33:02.6133457Z test_detects_shared_wrong_answer (test_check.ComparisonTests.test_detects_shared_wrong_answer) ... ok
+2026-11-30T08:33:02.6134686Z test_error_requires_unchanged_program_state (test_check.ComparisonTests.test_error_requires_unchanged_program_state) ... ok
+2026-11-30T08:33:02.6136129Z test_missing_duplicate_and_unknown_runtime_results_fail (test_check.ComparisonTests.test_missing_duplicate_and_unknown_runtime_results_fail) ... ok
+2026-11-30T08:33:02.6137406Z test_reduction_preserves_equal_prefix_failure (test_check.ComparisonTests.test_reduction_preserves_equal_prefix_failure) ... ok
+2026-11-30T08:33:02.6138428Z test_reordered_results_fail (test_check.ComparisonTests.test_reordered_results_fail) ... ok
+2026-11-30T08:33:02.6249814Z test_corpus_is_deterministic_and_supported (test_check.OracleTests.test_corpus_is_deterministic_and_supported) ... ok
+2026-11-30T08:33:02.6251134Z test_floor_rounding_and_reserved_opcode (test_check.OracleTests.test_floor_rounding_and_reserved_opcode) ... ok
+2026-11-30T08:33:02.6252102Z test_maximum_sqrt (test_check.OracleTests.test_maximum_sqrt) ... ok
+2026-11-30T08:33:02.6252915Z test_signed_byte_difference_and_canaries (test_check.OracleTests.test_signed_byte_difference_and_canaries) ... ok
+2026-11-30T08:33:02.6253955Z test_wide_arithmetic_does_not_wrap_reference (test_check.OracleTests.test_wide_arithmetic_does_not_wrap_reference) ... ok
+2026-11-30T08:33:02.6254976Z test_zero_length_and_ignored_suffix (test_check.OracleTests.test_zero_length_and_ignored_suffix) ... ok
+2026-11-30T08:33:02.6256376Z test_baseline_failure_is_not_a_passing_ci_check (test_check.ReportPolicyTests.test_baseline_failure_is_not_a_passing_ci_check) ... ok
+2026-11-30T08:33:02.6257586Z test_comparison_requires_reproducing_original_failure (test_check.ReportPolicyTests.test_comparison_requires_reproducing_original_failure) ... ok
+2026-11-30T08:33:02.6259018Z test_fixed_execution_failure_cannot_pass (test_check.ReportPolicyTests.test_fixed_execution_failure_cannot_pass) ... ok
+2026-11-30T08:33:02.6260167Z test_strict_policy_rejects_additional_axioms (test_check.ReportPolicyTests.test_strict_policy_rejects_additional_axioms) ... ok
+2026-11-30T08:33:02.6262160Z test_example_has_twelve_valid_cases (test_external.ExternalTests.test_example_has_twelve_valid_cases) ... ok
+2026-11-30T08:33:02.6269767Z test_failed_transaction_expectation_must_roll_back (test_external.ExternalTests.test_failed_transaction_expectation_must_roll_back) ... ok
+2026-11-30T08:33:02.6271229Z test_matching_model_and_runtime_do_not_override_wrong_expectation (test_external.ExternalTests.test_matching_model_and_runtime_do_not_override_wrong_expectation) ... ok
+2026-11-30T08:33:02.6274002Z test_preserves_a_valid_match (test_external.ExternalTests.test_preserves_a_valid_match) ... ok
+2026-11-30T08:33:02.9039796Z test_rejects_boolean_byte_and_oversized_data (test_external.ExternalTests.test_rejects_boolean_byte_and_oversized_data) ... ok
+2026-11-30T08:33:02.9041187Z test_rejects_duplicate_ids (test_external.ExternalTests.test_rejects_duplicate_ids) ... ok
+2026-11-30T08:33:02.9045621Z test_rejects_duplicate_keys (test_external.ExternalTests.test_rejects_duplicate_keys) ... ok
+2026-11-30T08:33:02.9052003Z test_rejects_entrypoint_injection (test_external.ExternalTests.test_rejects_entrypoint_injection) ... ok
+2026-11-30T08:33:02.9055025Z test_rejects_missing_and_duplicate_runtime_rows (test_external.ExternalTests.test_rejects_missing_and_duplicate_runtime_rows) ... ok
+2026-11-30T08:33:02.9061101Z test_rejects_source_symlink (test_external.ExternalTests.test_rejects_source_symlink) ... ok
+2026-11-30T08:33:02.9082508Z test_rejects_source_traversal (test_external.ExternalTests.test_rejects_source_traversal) ... ok
+2026-11-30T08:33:02.9083209Z test_rejects_unknown_fields (test_external.ExternalTests.test_rejects_unknown_fields) ... ok
+2026-11-30T08:33:03.1127770Z test_rejects_unsupported_errors_and_lamports (test_external.ExternalTests.test_rejects_unsupported_errors_and_lamports) ... ok
+2026-11-30T08:33:03.1128946Z test_runtime_error_or_metadata_change_cannot_pass (test_external.ExternalTests.test_runtime_error_or_metadata_change_cannot_pass) ... ok
+2026-11-30T08:33:03.1130311Z test_same_return_code_does_not_hide_changed_state (test_external.ExternalTests.test_same_return_code_does_not_hide_changed_state) ... ok
+2026-11-30T08:33:03.1138746Z test_booleans_cannot_replace_numeric_metadata (test_portable.PortableTests.test_booleans_cannot_replace_numeric_metadata) ... ok
+2026-11-30T08:33:03.1142292Z test_error_state_rollback_is_validated (test_portable.PortableTests.test_error_state_rollback_is_validated) ... ok
+2026-11-30T08:33:03.1154884Z test_fixed_only_report_and_round_trip (test_portable.PortableTests.test_fixed_only_report_and_round_trip) ... ok
+2026-11-30T08:33:03.1157471Z test_fixture_hash_mismatch_rejected (test_portable.PortableTests.test_fixture_hash_mismatch_rejected) ... ok
+2026-11-30T08:33:03.1172294Z test_missing_duplicate_and_reordered_results_rejected (test_portable.PortableTests.test_missing_duplicate_and_reordered_results_rejected) ... ok
+2026-11-30T08:33:03.1912943Z test_payload_checksum_and_canonical_encoding (test_portable.PortableTests.test_payload_checksum_and_canonical_encoding) ... ok
+2026-11-30T08:33:03.1914385Z test_summary_and_overall_status_rejected (test_portable.PortableTests.test_summary_and_overall_status_rejected) ... ok
+2026-11-30T08:33:03.1937114Z test_tampered_reference_and_verdict_rejected (test_portable.PortableTests.test_tampered_reference_and_verdict_rejected) ... ok
+2026-11-30T08:33:03.1938735Z test_unknown_error_code_can_be_recorded_as_failure (test_portable.PortableTests.test_unknown_error_code_can_be_recorded_as_failure) ... ok
+2026-11-30T08:33:03.1940213Z test_unsafe_numbers_and_nonfinite_json_rejected (test_portable.PortableTests.test_unsafe_numbers_and_nonfinite_json_rejected) ... ok
+2026-11-30T08:33:03.1941540Z test_untrusted_mode_cannot_select_arbitrary_result_path (test_portable.PortableTests.test_untrusted_mode_cannot_select_arbitrary_result_path) ... ok
+2026-11-30T08:33:04.0628290Z test_fresh_clone_checks_out_pinned_revision_before_restoring_files (test_prepare.PrepareTests.test_fresh_clone_checks_out_pinned_revision_before_restoring_files) ... ok
+2026-11-30T08:33:05.2059622Z test_reused_checkout_switches_revision_without_duplicating_overlay (test_prepare.PrepareTests.test_reused_checkout_switches_revision_without_duplicating_overlay) ... ok
+2026-11-30T08:33:06.1407336Z test_unrelated_tracked_edits_are_preserved_and_block_revision_switch (test_prepare.PrepareTests.test_unrelated_tracked_edits_are_preserved_and_block_revision_switch) ... ok
+2026-11-30T08:33:06.1421788Z test_known_digest_and_slice_order_are_observable (test_reproduction.ReproductionTests.test_known_digest_and_slice_order_are_observable) ... ok
+2026-11-30T08:33:06.1430794Z test_missing_tools_fail_preflight_without_running_commands (test_reproduction.ReproductionTests.test_missing_tools_fail_preflight_without_running_commands) ... ok
+2026-11-30T08:33:06.1524929Z test_package_is_deterministic_complete_and_excludes_local_files (test_reproduction.ReproductionTests.test_package_is_deterministic_complete_and_excludes_local_files) ... ok
+2026-11-30T08:33:06.1530296Z test_package_rejects_symbolic_links (test_reproduction.ReproductionTests.test_package_rejects_symbolic_links) ... ok
+2026-11-30T08:33:06.1583228Z test_recorded_sha256_manifest_is_valid_and_reproducible (test_reproduction.ReproductionTests.test_recorded_sha256_manifest_is_valid_and_reproducible) ... ok
+2026-11-30T08:33:06.1587473Z test_wrong_toolchain_is_reported_before_build (test_reproduction.ReproductionTests.test_wrong_toolchain_is_reported_before_build) ... ok
+2026-11-30T08:33:06.1588833Z test_ceiling_reference_boundaries (test_revision.RevisionTests.test_ceiling_reference_boundaries) ... ok
+2026-11-30T08:33:06.1590806Z test_native_revision_does_not_apply_historical_model_patch (test_revision.RevisionTests.test_native_revision_does_not_apply_historical_model_patch) ... ok
+2026-11-30T08:33:06.1592391Z test_native_revision_rejects_misleading_corrected_modes_before_writing (test_revision.RevisionTests.test_native_revision_rejects_misleading_corrected_modes_before_writing) ... ok
+2026-11-30T08:33:06.1622624Z test_agreement_does_not_override_wrong_expectation (test_runtime_matrix.RuntimeMatrixTests.test_agreement_does_not_override_wrong_expectation) ... ok
+2026-11-30T08:33:06.2857832Z test_artifact_corruption_is_rejected (test_runtime_matrix.RuntimeMatrixTests.test_artifact_corruption_is_rejected) ... ok
+2026-11-30T08:33:06.2885152Z test_command_preserves_flags_and_full_keys_without_shell (test_runtime_matrix.RuntimeMatrixTests.test_command_preserves_flags_and_full_keys_without_shell) ... ok
+2026-11-30T08:33:06.2916194Z test_compute_units_are_optional_explicit_gate (test_runtime_matrix.RuntimeMatrixTests.test_compute_units_are_optional_explicit_gate) ... ok
+2026-11-30T08:33:06.2942070Z test_diff_preserves_large_integers_and_lengths (test_runtime_matrix.RuntimeMatrixTests.test_diff_preserves_large_integers_and_lengths) ... ok
+2026-11-30T08:33:06.3707960Z test_evidence_outcomes_must_have_exact_order (test_runtime_matrix.RuntimeMatrixTests.test_evidence_outcomes_must_have_exact_order) ... ok
+2026-11-30T08:33:06.4401842Z test_execution_input_must_match_manifest_even_with_new_hash (test_runtime_matrix.RuntimeMatrixTests.test_execution_input_must_match_manifest_even_with_new_hash) ... ok
+2026-11-30T08:33:06.5133534Z test_existing_evidence_is_recomputed (test_runtime_matrix.RuntimeMatrixTests.test_existing_evidence_is_recomputed) ... ok
+2026-11-30T08:33:06.5161254Z test_matching_three_observations_pass (test_runtime_matrix.RuntimeMatrixTests.test_matching_three_observations_pass) ... ok
+2026-11-30T08:33:06.5188603Z test_native_model_gap_fails_closed (test_runtime_matrix.RuntimeMatrixTests.test_native_model_gap_fails_closed) ... ok
+2026-11-30T08:33:06.5220556Z test_owner_lamports_and_executable_changes_are_observed (test_runtime_matrix.RuntimeMatrixTests.test_owner_lamports_and_executable_changes_are_observed) ... ok
+2026-11-30T08:33:06.5251993Z test_program_error_and_raw_fault_are_distinct (test_runtime_matrix.RuntimeMatrixTests.test_program_error_and_raw_fault_are_distinct) ... ok
+2026-11-30T08:33:06.5279538Z test_raw_faults_with_same_state_never_count_as_equivalence (test_runtime_matrix.RuntimeMatrixTests.test_raw_faults_with_same_state_never_count_as_equivalence) ... ok
+2026-11-30T08:33:06.5309843Z test_rejects_duplicate_json_and_nonfinite_numbers (test_runtime_matrix.RuntimeMatrixTests.test_rejects_duplicate_json_and_nonfinite_numbers) ... ok
+2026-11-30T08:33:06.5339151Z test_rejects_missing_accounts_wrong_types_and_inconsistent_status (test_runtime_matrix.RuntimeMatrixTests.test_rejects_missing_accounts_wrong_types_and_inconsistent_status) ... ok
+2026-11-30T08:33:06.5367183Z test_single_runtime_byte_divergence_is_located (test_runtime_matrix.RuntimeMatrixTests.test_single_runtime_byte_divergence_is_located) ... ok
+2026-11-30T08:33:06.6382252Z test_source_lock_rejects_modified_and_extra_source (test_runtime_matrix.RuntimeMatrixTests.test_source_lock_rejects_modified_and_extra_source) ... ok
+2026-11-30T08:33:06.6449670Z test_symlink_evidence_rejected (test_runtime_matrix.RuntimeMatrixTests.test_symlink_evidence_rejected) ... ok
+2026-11-30T08:33:06.6473993Z test_aliases_unknown_programs_and_boolean_budgets_rejected (test_upgrade.UpgradeTests.test_aliases_unknown_programs_and_boolean_budgets_rejected) ... ok
+2026-11-30T08:33:06.6493347Z test_both_binaries_agreeing_with_wrong_expectation_still_fail (test_upgrade.UpgradeTests.test_both_binaries_agreeing_with_wrong_expectation_still_fail) ... ok
+2026-11-30T08:33:06.6521674Z test_compute_budget_checks_absolute_limit_and_increase (test_upgrade.UpgradeTests.test_compute_budget_checks_absolute_limit_and_increase) ... ok
+2026-11-30T08:33:06.7727204Z test_cpi_manifest_rejects_aliases_and_failure_partial_writes (test_upgrade.UpgradeTests.test_cpi_manifest_rejects_aliases_and_failure_partial_writes) ... ok
+2026-11-30T08:33:06.7750982Z test_explicit_candidate_expectation_does_not_relax_baseline (test_upgrade.UpgradeTests.test_explicit_candidate_expectation_does_not_relax_baseline) ... ok
+2026-11-30T08:33:06.7786049Z test_raw_errors_cannot_hide_behind_null_codes (test_upgrade.UpgradeTests.test_raw_errors_cannot_hide_behind_null_codes) ... ok
+2026-11-30T08:33:06.9616281Z test_report_verdict_and_execution_input_tampering_rejected (test_upgrade.UpgradeTests.test_report_verdict_and_execution_input_tampering_rejected) ... ok
+2026-11-30T08:33:06.9634553Z test_state_difference_has_exact_byte_path (test_upgrade.UpgradeTests.test_state_difference_has_exact_byte_path) ... ok
+2026-11-30T08:33:07.0226329Z test_v3_command_uses_new_cli_and_checks_actual_elf_header (test_upgrade.UpgradeTests.test_v3_command_uses_new_cli_and_checks_actual_elf_header) ... ok
+2026-11-30T08:33:07.0227829Z 
+2026-11-30T08:33:07.0228732Z ----------------------------------------------------------------------
+2026-11-30T08:33:07.0229773Z Ran 90 tests in 4.554s
+2026-11-30T08:33:07.0230169Z 
+2026-11-30T08:33:07.0230461Z OK
+2026-11-30T08:33:07.1390084Z     Updating crates.io index
+2026-11-30T08:33:07.8534105Z  Downloading crates ...
+2026-11-30T08:33:07.8837099Z   Downloaded ark-ff-macros v0.4.2
+2026-11-30T08:33:07.8850765Z   Downloaded ark-ff-asm v0.4.2
+2026-11-30T08:33:07.8886263Z   Downloaded five8 v1.0.0
+2026-11-30T08:33:07.8887036Z   Downloaded ark-ff-asm v0.5.0
+2026-11-30T08:33:07.8906105Z   Downloaded fnv v1.0.7
+2026-11-30T08:33:07.8936097Z   Downloaded five8_core v1.0.0
+2026-11-30T08:33:07.8936687Z   Downloaded enum-ordinalize-derive v4.4.2
+2026-11-30T08:33:07.8956214Z   Downloaded cipher v0.4.4
+2026-11-30T08:33:07.8976082Z   Downloaded ark-ff v0.5.0
+2026-11-30T08:33:07.8991331Z   Downloaded ark-ec v0.4.2
+2026-11-30T08:33:07.9015725Z   Downloaded block-buffer v0.9.0
+2026-11-30T08:33:07.9033854Z   Downloaded bv v0.11.1
+2026-11-30T08:33:07.9053453Z   Downloaded ark-poly v0.4.2
+2026-11-30T08:33:07.9079743Z   Downloaded either v1.19.0
+2026-11-30T08:33:07.9095920Z   Downloaded ark-serialize-derive v0.4.2
+2026-11-30T08:33:07.9109149Z   Downloaded borsh-derive v1.8.1
+2026-11-30T08:33:07.9133692Z   Downloaded enum-iterator v1.5.0
+2026-11-30T08:33:07.9148739Z   Downloaded percent-encoding v2.3.2
+2026-11-30T08:33:07.9163333Z   Downloaded libsecp256k1-core v0.2.2
+2026-11-30T08:33:07.9179198Z   Downloaded primeorder v0.14.0
+2026-11-30T08:33:07.9199446Z   Downloaded eager v0.1.0
+2026-11-30T08:33:07.9216460Z   Downloaded solana-address-lookup-table-interface v3.0.1
+2026-11-30T08:33:07.9232285Z   Downloaded num-rational v0.2.4
+2026-11-30T08:33:07.9248741Z   Downloaded hmac v0.13.0
+2026-11-30T08:33:07.9267255Z   Downloaded num-integer v0.1.47
+2026-11-30T08:33:07.9281872Z   Downloaded signature v2.2.0
+2026-11-30T08:33:07.9301696Z   Downloaded num-complex v0.2.4
+2026-11-30T08:33:07.9315875Z   Downloaded bincode v1.3.3
+2026-11-30T08:33:07.9335473Z   Downloaded ahash v0.8.12
+2026-11-30T08:33:07.9354001Z   Downloaded num-derive v0.4.2
+2026-11-30T08:33:07.9374617Z   Downloaded solana-big-mod-exp v3.0.0
+2026-11-30T08:33:07.9387287Z   Downloaded rfc6979 v0.6.0
+2026-11-30T08:33:07.9400810Z   Downloaded libsecp256k1-gen-genmult v0.2.1
+2026-11-30T08:33:07.9410010Z   Downloaded itoa v1.0.19
+2026-11-30T08:33:07.9428449Z   Downloaded shlex v2.0.1
+2026-11-30T08:33:07.9441191Z   Downloaded getrandom v0.1.16
+2026-11-30T08:33:07.9461679Z   Downloaded solana-blake3-hasher v3.1.0
+2026-11-30T08:33:07.9473334Z   Downloaded solana-borsh v3.0.2
+2026-11-30T08:33:07.9486934Z   Downloaded solana-derivation-path v3.0.0
+2026-11-30T08:33:07.9496599Z   Downloaded qualifier_attr v0.2.2
+2026-11-30T08:33:07.9513197Z   Downloaded solana-compute-budget-interface v3.0.0
+2026-11-30T08:33:07.9526396Z   Downloaded solana-address v1.1.0
+2026-11-30T08:33:07.9538484Z   Downloaded solana-fee-structure v3.0.0
+2026-11-30T08:33:07.9548130Z   Downloaded solana-account v3.4.0
+2026-11-30T08:33:07.9561697Z   Downloaded solana-instructions-sysvar v3.0.0
+2026-11-30T08:33:07.9574228Z   Downloaded solana-keccak-hasher v3.1.0
+2026-11-30T08:33:07.9583385Z   Downloaded solana-instruction v4.0.0
+2026-11-30T08:33:07.9594859Z   Downloaded polyval v0.6.2
+2026-11-30T08:33:07.9608182Z   Downloaded solana-loader-v4-interface v3.1.0
+2026-11-30T08:33:07.9619563Z   Downloaded solana-pubkey v3.0.0
+2026-11-30T08:33:07.9631329Z   Downloaded solana-rent v3.1.0
+2026-11-30T08:33:07.9656517Z   Downloaded solana-seed-phrase v3.0.1
+2026-11-30T08:33:07.9696129Z   Downloaded solana-transaction-error v3.0.0
+2026-11-30T08:33:07.9720104Z   Downloaded zeroize_derive v1.5.0
+2026-11-30T08:33:07.9734136Z   Downloaded zeroize v1.9.2
+2026-11-30T08:33:07.9754293Z   Downloaded toml_parser v1.1.6+spec-1.1.0
+2026-11-30T08:33:07.9779680Z   Downloaded unreachable v1.0.0
+2026-11-30T08:33:07.9798780Z   Downloaded typenum v1.20.1
+2026-11-30T08:33:07.9834506Z   Downloaded toml_datetime v1.1.3+spec-1.1.0
+2026-11-30T08:33:07.9856703Z   Downloaded syn v3.0.10
+2026-11-30T08:33:07.9921289Z   Downloaded zmij v1.0.23
+2026-11-30T08:33:07.9939473Z   Downloaded wnaf v0.14.1
+2026-11-30T08:33:07.9954123Z   Downloaded wincode-derive v0.5.1
+2026-11-30T08:33:07.9963495Z   Downloaded solana-vote-interface v4.0.4
+2026-11-30T08:33:07.9979843Z   Downloaded version_check v0.9.5
+2026-11-30T08:33:07.9992078Z   Downloaded solana-zk-token-proof-program v3.1.3
+2026-11-30T08:33:08.0000629Z   Downloaded wincode v0.6.3
+2026-11-30T08:33:08.0028222Z   Downloaded syn v1.0.109
+2026-11-30T08:33:08.0077770Z   Downloaded light-poseidon v0.2.0
+2026-11-30T08:33:08.0117321Z   Downloaded light-poseidon v0.4.1
+2026-11-30T08:33:08.0155982Z   Downloaded void v1.0.2
+2026-11-30T08:33:08.0160593Z   Downloaded uriparse v0.6.4
+2026-11-30T08:33:08.0174987Z   Downloaded unicode-ident v1.0.27
+2026-11-30T08:33:08.0189384Z   Downloaded subtle v2.6.1
+2026-11-30T08:33:08.0197116Z   Downloaded toml_edit v0.25.20+spec-1.1.0
+2026-11-30T08:33:08.0216950Z   Downloaded solana-vote-program v3.1.3
+2026-11-30T08:33:08.0231775Z   Downloaded zerocopy v0.8.64
+2026-11-30T08:33:08.0345108Z   Downloaded litesvm v0.11.0
+2026-11-30T08:33:08.0405578Z   Downloaded solana-stake-interface v2.0.2
+2026-11-30T08:33:08.0416021Z   Downloaded serde_with v3.25.0
+2026-11-30T08:33:08.0478261Z   Downloaded strsim v0.11.1
+2026-11-30T08:33:08.0486099Z   Downloaded solana-zk-elgamal-proof-program v3.1.3
+2026-11-30T08:33:08.0492918Z   Downloaded winnow v1.0.5
+2026-11-30T08:33:08.0536306Z   Downloaded solana-sysvar v3.0.0
+2026-11-30T08:33:08.0545514Z   Downloaded solana-svm-measure v3.1.3
+2026-11-30T08:33:08.0549984Z   Downloaded solana-svm-callback v3.1.3
+2026-11-30T08:33:08.0555020Z   Downloaded solana-stable-layout v3.0.0
+2026-11-30T08:33:08.0560435Z   Downloaded solana-sbpf v0.13.1
+2026-11-30T08:33:08.0593989Z   Downloaded hashbrown v0.17.2
+2026-11-30T08:33:08.0622704Z   Downloaded syn v2.0.119
+2026-11-30T08:33:08.0677093Z   Downloaded solana-system-interface v3.3.0
+2026-11-30T08:33:08.0684172Z   Downloaded solana-system-interface v2.0.0
+2026-11-30T08:33:08.0691496Z   Downloaded sha3 v0.10.9
+2026-11-30T08:33:08.0719286Z   Downloaded libc v0.2.191
+2026-11-30T08:33:08.0909708Z   Downloaded serde_json v1.0.154
+2026-11-30T08:33:08.0943176Z   Downloaded hashbrown v0.15.5
+2026-11-30T08:33:08.0968666Z   Downloaded itertools v0.14.0
+2026-11-30T08:33:08.1000699Z   Downloaded indexmap v2.14.2
+2026-11-30T08:33:08.1021830Z   Downloaded hashbrown v0.13.2
+2026-11-30T08:33:08.1042311Z   Downloaded universal-hash v0.5.1
+2026-11-30T08:33:08.1047897Z   Downloaded thiserror v1.0.69
+2026-11-30T08:33:08.1068208Z   Downloaded solana-sysvar-id v3.0.0
+2026-11-30T08:33:08.1072904Z   Downloaded solana-system-program v3.1.3
+2026-11-30T08:33:08.1081620Z   Downloaded solana-svm-type-overrides v3.1.3
+2026-11-30T08:33:08.1085961Z   Downloaded serde v1.0.229
+2026-11-30T08:33:08.1103669Z   Downloaded rand v0.9.5
+2026-11-30T08:33:08.1127555Z   Downloaded rand v0.7.3
+2026-11-30T08:33:08.1151673Z   Downloaded itertools v0.13.0
+2026-11-30T08:33:08.1184500Z   Downloaded itertools v0.10.5
+2026-11-30T08:33:08.1212814Z   Downloaded tinyvec v1.13.3
+2026-11-30T08:33:08.1229519Z   Downloaded rand v0.10.4
+2026-11-30T08:33:08.1249247Z   Downloaded rand v0.8.8
+2026-11-30T08:33:08.1266933Z   Downloaded thiserror v2.0.21
+2026-11-30T08:33:08.1290773Z   Downloaded solana-sdk-ids v3.0.0
+2026-11-30T08:33:08.1294524Z   Downloaded solana-ed25519 v0.2.4
+2026-11-30T08:33:08.1343586Z   Downloaded serde_derive v1.0.229
+2026-11-30T08:33:08.1359329Z   Downloaded serde_core v1.0.229
+2026-11-30T08:33:08.1373599Z   Downloaded num-traits v0.2.19
+2026-11-30T08:33:08.1387630Z   Downloaded num-bigint v0.4.8
+2026-11-30T08:33:08.1411196Z   Downloaded k256 v0.14.0
+2026-11-30T08:33:08.1434258Z   Downloaded getrandom v0.4.3
+2026-11-30T08:33:08.1451918Z   Downloaded getrandom v0.3.4
+2026-11-30T08:33:08.1468478Z   Downloaded curve25519-dalek v4.1.3
+2026-11-30T08:33:08.1513118Z   Downloaded crypto-bigint v0.7.11
+2026-11-30T08:33:08.1585472Z   Downloaded blake3 v1.8.7
+2026-11-30T08:33:08.1648874Z   Downloaded thiserror-impl v2.0.21
+2026-11-30T08:33:08.1659306Z   Downloaded thiserror-impl v1.0.69
+2026-11-30T08:33:08.1666961Z   Downloaded spki v0.8.1
+2026-11-30T08:33:08.1678754Z   Downloaded spki v0.7.3
+2026-11-30T08:33:08.1686747Z   Downloaded solana-transaction-context v3.1.3
+2026-11-30T08:33:08.1696580Z   Downloaded solana-transaction v3.0.1
+2026-11-30T08:33:08.1709852Z   Downloaded solana-slot-history v3.0.1
+2026-11-30T08:33:08.1713746Z   Downloaded solana-signer v3.0.0
+2026-11-30T08:33:08.1720503Z   Downloaded solana-signature v3.6.0
+2026-11-30T08:33:08.1730360Z   Downloaded solana-short-vec v3.3.0
+2026-11-30T08:33:08.1736186Z   Downloaded solana-serialize-utils v3.1.2
+2026-11-30T08:33:08.1744087Z   Downloaded solana-program-runtime v3.1.3
+2026-11-30T08:33:08.1759225Z   Downloaded solana-bpf-loader-program v3.1.3
+2026-11-30T08:33:08.1777023Z   Downloaded serde_with_macros v3.25.0
+2026-11-30T08:33:08.1790061Z   Downloaded rand_core v0.6.4
+2026-11-30T08:33:08.1798745Z   Downloaded pkcs8 v0.11.0
+2026-11-30T08:33:08.1817525Z   Downloaded solana-zk-sdk v4.0.0
+2026-11-30T08:33:08.1884538Z   Downloaded once_cell v1.21.4
+2026-11-30T08:33:08.1894018Z   Downloaded memchr v2.8.3
+2026-11-30T08:33:08.1918780Z   Downloaded log v0.4.35
+2026-11-30T08:33:08.1932335Z   Downloaded hybrid-array v0.4.15
+2026-11-30T08:33:08.1943319Z   Downloaded hmac v0.12.1
+2026-11-30T08:33:08.1952396Z   Downloaded getrandom v0.2.17
+2026-11-30T08:33:08.1966287Z   Downloaded ed25519-dalek v2.2.0
+2026-11-30T08:33:08.1984948Z   Downloaded der v0.8.3
+2026-11-30T08:33:08.2013907Z   Downloaded der v0.7.10
+2026-11-30T08:33:08.2037180Z   Downloaded darling_core v0.24.1
+2026-11-30T08:33:08.2063858Z   Downloaded combine v3.8.1
+2026-11-30T08:33:08.2085986Z   Downloaded cc v1.11.3
+2026-11-30T08:33:08.2108802Z   Downloaded bytemuck v1.25.2
+2026-11-30T08:33:08.2124061Z   Downloaded borsh v1.8.1
+2026-11-30T08:33:08.2152929Z   Downloaded base64 v0.22.1
+2026-11-30T08:33:08.2172716Z   Downloaded aes v0.8.4
+2026-11-30T08:33:08.2194569Z   Downloaded solana-svm-transaction v3.1.3
+2026-11-30T08:33:08.2200185Z   Downloaded solana-svm-timings v3.1.3
+2026-11-30T08:33:08.2204331Z   Downloaded solana-svm-log-collector v3.1.3
+2026-11-30T08:33:08.2208519Z   Downloaded solana-svm-feature-set v3.1.3
+2026-11-30T08:33:08.2211729Z   Downloaded solana-slot-hashes v3.0.2
+2026-11-30T08:33:08.2216140Z   Downloaded solana-sha256-hasher v3.1.0
+2026-11-30T08:33:08.2220181Z   Downloaded solana-serde-varint v3.0.1
+2026-11-30T08:33:08.2224134Z   Downloaded solana-seed-derivable v3.0.1
+2026-11-30T08:33:08.2227965Z   Downloaded solana-program-error v3.0.1
+2026-11-30T08:33:08.2232085Z   Downloaded solana-message v3.0.1
+2026-11-30T08:33:08.2252646Z   Downloaded solana-builtins v3.1.3
+2026-11-30T08:33:08.2259854Z   Downloaded sha2 v0.11.1
+2026-11-30T08:33:08.2274973Z   Downloaded sha2 v0.10.9
+2026-11-30T08:33:08.2286205Z   Downloaded semver v1.0.28
+2026-11-30T08:33:08.2296988Z   Downloaded rustc-demangle v0.1.28
+2026-11-30T08:33:08.2306325Z   Downloaded rand_core v0.10.1
+2026-11-30T08:33:08.2314180Z   Downloaded rand_core v0.9.5
+2026-11-30T08:33:08.2321157Z   Downloaded rand_core v0.5.1
+2026-11-30T08:33:08.2328096Z   Downloaded rand_chacha v0.9.0
+2026-11-30T08:33:08.2334210Z   Downloaded proc-macro-crate v3.5.0
+2026-11-30T08:33:08.2340830Z   Downloaded primefield v0.14.0
+2026-11-30T08:33:08.2348767Z   Downloaded ppv-lite86 v0.2.21
+2026-11-30T08:33:08.2355922Z   Downloaded paste v1.0.15
+2026-11-30T08:33:08.2368916Z   Downloaded group v0.14.0
+2026-11-30T08:33:08.2376365Z   Downloaded foldhash v0.1.5
+2026-11-30T08:33:08.2394020Z   Downloaded elliptic-curve v0.14.3
+2026-11-30T08:33:08.2401450Z   Downloaded darling_core v0.23.0
+2026-11-30T08:33:08.2424557Z   Downloaded darling v0.24.1
+2026-11-30T08:33:08.2450802Z   Downloaded darling v0.23.0
+2026-11-30T08:33:08.2472369Z   Downloaded const-oid v0.10.3
+2026-11-30T08:33:08.2485664Z   Downloaded bitflags v2.13.2
+2026-11-30T08:33:08.2504339Z   Downloaded ark-std v0.4.0
+2026-11-30T08:33:08.2511798Z   Downloaded ark-ff v0.4.2
+2026-11-30T08:33:08.2529785Z   Downloaded allocator-api2 v0.2.21
+2026-11-30T08:33:08.2544524Z   Downloaded agave-syscalls v3.1.3
+2026-11-30T08:33:08.2556406Z   Downloaded solana-secp256k1-recover v3.3.1
+2026-11-30T08:33:08.2561864Z   Downloaded solana-sdk-macro v3.0.1
+2026-11-30T08:33:08.2565979Z   Downloaded solana-sanitize v3.0.1
+2026-11-30T08:33:08.2569381Z   Downloaded solana-rent v4.5.0
+2026-11-30T08:33:08.2574939Z   Downloaded solana-pubkey v4.4.0
+2026-11-30T08:33:08.2579897Z   Downloaded solana-program-memory v3.1.0
+2026-11-30T08:33:08.2583331Z   Downloaded solana-precompile-error v3.0.0
+2026-11-30T08:33:08.2588952Z   Downloaded solana-poseidon v3.1.3
+2026-11-30T08:33:08.2592900Z   Downloaded solana-packet v3.0.0
+2026-11-30T08:33:08.2598006Z   Downloaded solana-loader-v4-program v3.1.3
+2026-11-30T08:33:08.2604155Z   Downloaded solana-keypair v3.1.2
+2026-11-30T08:33:08.2609864Z   Downloaded solana-epoch-rewards v3.0.2
+2026-11-30T08:33:08.2614777Z   Downloaded solana-define-syscall v4.0.1
+2026-11-30T08:33:08.2618686Z   Downloaded solana-compute-budget-instruction v3.1.3
+2026-11-30T08:33:08.2636478Z   Downloaded solana-builtins-default-costs v3.1.3
+2026-11-30T08:33:08.2638202Z   Downloaded solana-address v2.9.0
+2026-11-30T08:33:08.2646976Z   Downloaded sha2 v0.9.9
+2026-11-30T08:33:08.2657862Z   Downloaded solana-zk-token-sdk v3.1.3
+2026-11-30T08:33:08.2719997Z   Downloaded serdect v0.4.3
+2026-11-30T08:33:08.2727862Z   Downloaded sec1 v0.8.1
+2026-11-30T08:33:08.2736195Z   Downloaded proc-macro2 v1.0.107
+2026-11-30T08:33:08.2750044Z   Downloaded ff v0.14.0
+2026-11-30T08:33:08.2757919Z   Downloaded ecdsa v0.17.0
+2026-11-30T08:33:08.2768201Z   Downloaded digest v0.11.3
+2026-11-30T08:33:08.2778701Z   Downloaded ctutils v0.4.8
+2026-11-30T08:33:08.2789134Z   Downloaded const-oid v0.9.6
+2026-11-30T08:33:08.2799111Z   Downloaded cmov v0.5.4
+2026-11-30T08:33:08.2808123Z   Downloaded agave-feature-set v3.1.3
+2026-11-30T08:33:08.2814264Z   Downloaded solana-program-entrypoint v3.1.1
+2026-11-30T08:33:08.2824154Z   Downloaded solana-nonce-account v3.0.0
+2026-11-30T08:33:08.2824929Z   Downloaded solana-nonce v3.0.0
+2026-11-30T08:33:08.2828778Z   Downloaded solana-native-token v3.0.0
+2026-11-30T08:33:08.2832797Z   Downloaded solana-msg v3.1.0
+2026-11-30T08:33:08.2836789Z   Downloaded solana-loader-v3-interface v6.1.0
+2026-11-30T08:33:08.2842056Z   Downloaded solana-instruction-error v2.5.0
+2026-11-30T08:33:08.2847083Z   Downloaded solana-epoch-schedule v3.0.0
+2026-11-30T08:33:08.2851548Z   Downloaded pkcs8 v0.10.2
+2026-11-30T08:33:08.2863492Z   Downloaded pastey v0.2.3
+2026-11-30T08:33:08.2869833Z   Downloaded digest v0.10.7
+2026-11-30T08:33:08.2878370Z   Downloaded bytes v1.12.2
+2026-11-30T08:33:08.2895924Z   Downloaded ark-ec v0.5.0
+2026-11-30T08:33:08.2918058Z   Downloaded solana-last-restart-slot v3.0.1
+2026-11-30T08:33:08.2918691Z   Downloaded solana-hash v3.1.0
+2026-11-30T08:33:08.2923610Z   Downloaded solana-compute-budget v3.1.3
+2026-11-30T08:33:08.2929208Z   Downloaded quote v1.0.47
+2026-11-30T08:33:08.2941033Z   Downloaded find-msvc-tools v0.1.15
+2026-11-30T08:33:08.2948953Z   Downloaded constant_time_eq v0.4.2
+2026-11-30T08:33:08.2958469Z   Downloaded arrayvec v0.7.8
+2026-11-30T08:33:08.2968831Z   Downloaded solana-instruction v3.5.1
+2026-11-30T08:33:08.2972532Z   Downloaded solana-feature-gate-interface v3.1.0
+2026-11-30T08:33:08.2977871Z   Downloaded ed25519 v2.2.3
+2026-11-30T08:33:08.2985835Z   Downloaded ark-std v0.5.0
+2026-11-30T08:33:08.2993092Z   Downloaded ansi_term v0.12.1
+2026-11-30T08:33:08.3001879Z   Downloaded solana-hash v4.7.0
+2026-11-30T08:33:08.3010072Z   Downloaded solana-curve25519 v3.1.3
+2026-11-30T08:33:08.3014311Z   Downloaded solana-bn254 v3.2.1
+2026-11-30T08:33:08.3020716Z   Downloaded num-iter v0.1.46
+2026-11-30T08:33:08.3025717Z   Downloaded num v0.2.1
+2026-11-30T08:33:08.3030845Z   Downloaded solana-fee v3.1.3
+2026-11-30T08:33:08.3034390Z   Downloaded solana-cpi v3.1.0
+2026-11-30T08:33:08.3039732Z   Downloaded solana-compute-budget-program v3.1.3
+2026-11-30T08:33:08.3043539Z   Downloaded qstring v0.7.2
+2026-11-30T08:33:08.3047062Z   Downloaded darling_macro v0.23.0
+2026-11-30T08:33:08.3050404Z   Downloaded bs58 v0.5.1
+2026-11-30T08:33:08.3060684Z   Downloaded solana-fee-calculator v3.4.0
+2026-11-30T08:33:08.3064889Z   Downloaded rustc_version v0.4.1
+2026-11-30T08:33:08.3070714Z   Downloaded signature v3.0.0
+2026-11-30T08:33:08.3077369Z   Downloaded percentage v0.1.0
+2026-11-30T08:33:08.3080826Z   Downloaded opaque-debug v0.3.1
+2026-11-30T08:33:08.3084918Z   Downloaded generic-array v0.14.7
+2026-11-30T08:33:08.3091741Z   Downloaded five8_const v1.0.0
+2026-11-30T08:33:08.3094961Z   Downloaded equivalent v1.0.3
+2026-11-30T08:33:08.3104647Z   Downloaded enum-iterator-derive v1.5.0
+2026-11-30T08:33:08.3105868Z   Downloaded ark-serialize v0.4.2
+2026-11-30T08:33:08.3110769Z   Downloaded ark-bn254 v0.4.0
+2026-11-30T08:33:08.3117720Z   Downloaded solana-bincode v3.1.0
+2026-11-30T08:33:08.3121604Z   Downloaded solana-atomic-u64 v3.0.1
+2026-11-30T08:33:08.3124395Z   Downloaded serde_bytes v0.11.19
+2026-11-30T08:33:08.3131821Z   Downloaded hash32 v0.3.1
+2026-11-30T08:33:08.3137890Z   Downloaded educe v0.6.0
+2026-11-30T08:33:08.3166840Z   Downloaded byteorder v1.5.0
+2026-11-30T08:33:08.3174647Z   Downloaded ark-ff-macros v0.5.0
+2026-11-30T08:33:08.3181065Z   Downloaded solana-clock v3.0.1
+2026-11-30T08:33:08.3184804Z   Downloaded serde-big-array v0.5.1
+2026-11-30T08:33:08.3200194Z   Downloaded pbkdf2 v0.11.0
+2026-11-30T08:33:08.3204124Z   Downloaded darling_macro v0.24.1
+2026-11-30T08:33:08.3207862Z   Downloaded crypto-common v0.2.2
+2026-11-30T08:33:08.3213608Z   Downloaded cpufeatures v0.3.1
+2026-11-30T08:33:08.3221205Z   Downloaded ark-bn254 v0.5.0
+2026-11-30T08:33:08.3228939Z   Downloaded rand_chacha v0.2.2
+2026-11-30T08:33:08.3234567Z   Downloaded agave-reserved-account-keys v3.1.3
+2026-11-30T08:33:08.3239209Z   Downloaded solana-account-info v3.2.0
+2026-11-30T08:33:08.3243826Z   Downloaded merlin v3.0.0
+2026-11-30T08:33:08.3250026Z   Downloaded enum-ordinalize v4.4.2
+2026-11-30T08:33:08.3253842Z   Downloaded bytemuck_derive v1.12.1
+2026-11-30T08:33:08.3260645Z   Downloaded cpubits v0.1.1
+2026-11-30T08:33:08.3265422Z   Downloaded block-buffer v0.10.4
+2026-11-30T08:33:08.3270182Z   Downloaded ident_case v1.0.1
+2026-11-30T08:33:08.3274834Z   Downloaded aes-gcm-siv v0.11.1
+2026-11-30T08:33:08.3282772Z   Downloaded aead v0.5.2
+2026-11-30T08:33:08.3291882Z   Downloaded feature-probe v0.1.1
+2026-11-30T08:33:08.3294293Z   Downloaded crunchy v0.2.4
+2026-11-30T08:33:08.3298455Z   Downloaded num-bigint v0.2.6
+2026-11-30T08:33:08.3316806Z   Downloaded itertools v0.12.1
+2026-11-30T08:33:08.3347124Z   Downloaded rand_chacha v0.3.1
+2026-11-30T08:33:08.3352960Z   Downloaded libsecp256k1-gen-ecmult v0.2.1
+2026-11-30T08:33:08.3355891Z   Downloaded inout v0.1.4
+2026-11-30T08:33:08.3360994Z   Downloaded cfg_aliases v0.2.2
+2026-11-30T08:33:08.3365677Z   Downloaded cfg-if v1.0.5
+2026-11-30T08:33:08.3371144Z   Downloaded block-buffer v0.12.1
+2026-11-30T08:33:08.3377322Z   Downloaded ark-serialize v0.5.0
+2026-11-30T08:33:08.3389483Z   Downloaded digest v0.9.0
+2026-11-30T08:33:08.3391414Z   Downloaded sha2-const-stable v0.1.0
+2026-11-30T08:33:08.3801964Z   Downloaded ctr v0.9.2
+2026-11-30T08:33:08.3810411Z   Downloaded crypto-common v0.1.7
+2026-11-30T08:33:08.3814711Z   Downloaded cfg_eval v0.1.2
+2026-11-30T08:33:08.3821831Z   Downloaded base64ct v1.8.3
+2026-11-30T08:33:08.3832631Z   Downloaded base16ct v1.0.0
+2026-11-30T08:33:08.3838587Z   Downloaded libsecp256k1 v0.6.0
+2026-11-30T08:33:08.3858489Z   Downloaded lazy_static v1.5.1
+2026-11-30T08:33:08.3859311Z   Downloaded derivative v2.2.0
+2026-11-30T08:33:08.3891093Z   Downloaded curve25519-dalek-derive v0.1.1
+2026-11-30T08:33:08.3914359Z   Downloaded cpufeatures v0.2.17
+2026-11-30T08:33:08.3915733Z   Downloaded ark-serialize-derive v0.5.0
+2026-11-30T08:33:08.3917315Z   Downloaded keccak v0.1.6
+2026-11-30T08:33:08.3917783Z   Downloaded base64 v0.12.3
+2026-11-30T08:33:08.3926130Z   Downloaded autocfg v1.5.1
+2026-11-30T08:33:08.3933714Z   Downloaded ascii v0.9.3
+2026-11-30T08:33:08.3948183Z   Downloaded derivation-path v0.2.0
+2026-11-30T08:33:08.3948823Z   Downloaded ark-poly v0.5.0
+2026-11-30T08:33:08.3960574Z   Downloaded arrayref v0.3.9
+2026-11-30T08:33:08.9123290Z    Compiling proc-macro2 v1.0.107
+2026-11-30T08:33:08.9154938Z    Compiling quote v1.0.47
+2026-11-30T08:33:09.1117692Z    Compiling unicode-ident v1.0.27
+2026-11-30T08:33:09.1718949Z    Compiling libc v0.2.191
+2026-11-30T08:33:09.4214827Z     Checking cfg-if v1.0.5
+2026-11-30T08:33:09.7852264Z     Checking typenum v1.20.1
+2026-11-30T08:33:10.1386671Z    Compiling syn v2.0.119
+2026-11-30T08:33:10.4326612Z    Compiling version_check v0.9.5
+2026-11-30T08:33:10.6042425Z     Checking subtle v2.6.1
+2026-11-30T08:33:10.6726822Z    Compiling generic-array v0.14.7
+2026-11-30T08:33:10.7224401Z    Compiling syn v3.0.10
+2026-11-30T08:33:13.8298209Z    Compiling zeroize_derive v1.5.0
+2026-11-30T08:33:14.1267658Z     Checking zeroize v1.9.2
+2026-11-30T08:33:14.2138095Z     Checking getrandom v0.2.17
+2026-11-30T08:33:14.2970676Z     Checking rand_core v0.6.4
+2026-11-30T08:33:14.3891243Z    Compiling autocfg v1.5.1
+2026-11-30T08:33:14.6337568Z    Compiling serde_core v1.0.229
+2026-11-30T08:33:14.6800925Z     Checking crypto-common v0.1.7
+2026-11-30T08:33:14.7253836Z     Checking block-buffer v0.10.4
+2026-11-30T08:33:14.7767484Z     Checking digest v0.10.7
+2026-11-30T08:33:14.8827854Z    Compiling num-traits v0.2.19
+2026-11-30T08:33:15.3807077Z    Compiling serde v1.0.229
+2026-11-30T08:33:15.5148049Z    Compiling serde_derive v1.0.229
+2026-11-30T08:33:16.1537860Z     Checking cpufeatures v0.2.17
+2026-11-30T08:33:16.1746712Z    Compiling semver v1.0.28
+2026-11-30T08:33:16.3516794Z    Compiling rustc_version v0.4.1
+2026-11-30T08:33:16.5266842Z    Compiling bytemuck_derive v1.12.1
+2026-11-30T08:33:17.2957591Z     Checking five8_core v1.0.0
+2026-11-30T08:33:17.3236798Z     Checking bytemuck v1.25.2
+2026-11-30T08:33:17.4216887Z     Checking solana-sanitize v3.0.1
+2026-11-30T08:33:17.4494876Z     Checking five8 v1.0.0
+2026-11-30T08:33:17.5016690Z    Compiling curve25519-dalek-derive v0.1.1
+2026-11-30T08:33:17.8186904Z     Checking solana-atomic-u64 v3.0.1
+2026-11-30T08:33:17.8376677Z    Compiling curve25519-dalek v4.1.3
+2026-11-30T08:33:17.9390799Z     Checking sha2 v0.10.9
+2026-11-30T08:33:18.0354952Z     Checking solana-hash v4.7.0
+2026-11-30T08:33:18.0941930Z     Checking solana-program-error v3.0.1
+2026-11-30T08:33:18.1306777Z     Checking solana-sha256-hasher v3.1.0
+2026-11-30T08:33:18.1689106Z     Checking five8_const v1.0.0
+2026-11-30T08:33:18.2066633Z     Checking sha2-const-stable v0.1.0
+2026-11-30T08:33:18.2666788Z    Compiling zerocopy v0.8.64
+2026-11-30T08:33:18.8236900Z     Checking solana-address v2.9.0
+2026-11-30T08:33:18.9296775Z     Checking solana-address v1.1.0
+2026-11-30T08:33:18.9506631Z     Checking solana-pubkey v3.0.0
+2026-11-30T08:33:18.9716843Z     Checking rand_core v0.10.1
+2026-11-30T08:33:19.0276550Z     Checking solana-sdk-ids v3.0.0
+2026-11-30T08:33:19.0946647Z     Checking solana-instruction-error v2.5.0
+2026-11-30T08:33:19.1384481Z    Compiling getrandom v0.4.3
+2026-11-30T08:33:19.2226881Z     Checking hybrid-array v0.4.15
+2026-11-30T08:33:19.6616430Z     Checking solana-pubkey v4.4.0
+2026-11-30T08:33:19.6856585Z     Checking cmov v0.5.4
+2026-11-30T08:33:19.7794491Z     Checking ctutils v0.4.8
+2026-11-30T08:33:19.9046589Z     Checking bincode v1.3.3
+2026-11-30T08:33:20.1326643Z     Checking const-oid v0.10.3
+2026-11-30T08:33:20.2286587Z     Checking solana-instruction v4.0.0
+2026-11-30T08:33:20.3037554Z     Checking crypto-common v0.2.2
+2026-11-30T08:33:20.8476565Z     Checking solana-instruction v3.5.1
+2026-11-30T08:33:20.8696843Z     Checking block-buffer v0.12.1
+2026-11-30T08:33:20.9406713Z     Checking digest v0.11.3
+2026-11-30T08:33:21.0245062Z     Checking num-integer v0.1.47
+2026-11-30T08:33:21.1213925Z     Checking ppv-lite86 v0.2.21
+2026-11-30T08:33:21.1763308Z     Checking either v1.19.0
+2026-11-30T08:33:21.2860532Z     Checking solana-sysvar-id v3.0.0
+2026-11-30T08:33:21.3116809Z    Compiling bs58 v0.5.1
+2026-11-30T08:33:21.3220525Z     Checking rand_chacha v0.3.1
+2026-11-30T08:33:21.4037288Z    Compiling solana-sdk-macro v3.0.1
+2026-11-30T08:33:21.4406970Z     Checking rand v0.8.8
+2026-11-30T08:33:21.6347428Z    Compiling getrandom v0.3.4
+2026-11-30T08:33:21.7596931Z     Checking equivalent v1.0.3
+2026-11-30T08:33:21.7856992Z     Checking foldhash v0.1.5
+2026-11-30T08:33:21.8396660Z     Checking allocator-api2 v0.2.21
+2026-11-30T08:33:21.8557377Z     Checking lazy_static v1.5.1
+2026-11-30T08:33:21.9587308Z     Checking solana-hash v3.1.0
+2026-11-30T08:33:21.9779844Z     Checking cpufeatures v0.3.1
+2026-11-30T08:33:21.9996650Z     Checking arrayvec v0.7.8
+2026-11-30T08:33:22.0326820Z     Checking hashbrown v0.15.5
+2026-11-30T08:33:22.0996944Z    Compiling ahash v0.8.12
+2026-11-30T08:33:22.1826978Z     Checking sha2 v0.11.1
+2026-11-30T08:33:22.4550135Z     Checking once_cell v1.21.4
+2026-11-30T08:33:22.5126670Z     Checking solana-program-memory v3.1.0
+2026-11-30T08:33:22.5426650Z    Compiling feature-probe v0.1.1
+2026-11-30T08:33:22.6106812Z     Checking signature v2.2.0
+2026-11-30T08:33:22.6506498Z     Checking log v0.4.35
+2026-11-30T08:33:22.7166594Z     Checking ed25519 v2.2.3
+2026-11-30T08:33:22.7736833Z    Compiling bv v0.11.1
+2026-11-30T08:33:22.8277193Z     Checking solana-account-info v3.2.0
+2026-11-30T08:33:22.9417800Z     Checking solana-epoch-schedule v3.0.0
+2026-11-30T08:33:22.9756774Z    Compiling solana-ed25519 v0.2.4
+2026-11-30T08:33:23.0069503Z    Compiling thiserror v2.0.21
+2026-11-30T08:33:23.2332263Z     Checking solana-clock v3.0.1
+2026-11-30T08:33:23.2986957Z     Checking rand v0.10.4
+2026-11-30T08:33:23.4890266Z    Compiling thiserror-impl v2.0.21
+2026-11-30T08:33:23.5427557Z    Compiling find-msvc-tools v0.1.15
+2026-11-30T08:33:23.6777513Z     Checking base64 v0.22.1
+2026-11-30T08:33:23.8420611Z    Compiling shlex v2.0.1
+2026-11-30T08:33:23.9358905Z    Compiling cc v1.11.3
+2026-11-30T08:33:25.2427335Z     Checking solana-fee-calculator v3.4.0
+2026-11-30T08:33:25.3176990Z     Checking solana-rent v3.1.0
+2026-11-30T08:33:25.3813037Z     Checking solana-slot-hashes v3.0.2
+2026-11-30T08:33:25.4371476Z     Checking num-bigint v0.4.8
+2026-11-30T08:33:25.6397628Z     Checking solana-transaction-error v3.0.0
+2026-11-30T08:33:25.6956756Z     Checking serde-big-array v0.5.1
+2026-11-30T08:33:25.7420909Z     Checking solana-define-syscall v4.0.1
+2026-11-30T08:33:25.7631789Z     Checking solana-program-entrypoint v3.1.1
+2026-11-30T08:33:25.8137627Z     Checking solana-signature v3.6.0
+2026-11-30T08:33:25.8877073Z     Checking solana-slot-history v3.0.1
+2026-11-30T08:33:26.2452589Z    Compiling blake3 v1.8.7
+2026-11-30T08:33:26.3768931Z     Checking solana-last-restart-slot v3.0.1
+2026-11-30T08:33:26.4297100Z     Checking solana-epoch-rewards v3.0.2
+2026-11-30T08:33:26.4947652Z     Checking serde_bytes v0.11.19
+2026-11-30T08:33:26.5860155Z     Checking byteorder v1.5.0
+2026-11-30T08:33:26.7026684Z    Compiling paste v1.0.15
+2026-11-30T08:33:26.8106513Z     Checking solana-sysvar v3.0.0
+2026-11-30T08:33:26.9459925Z     Checking solana-signer v3.0.0
+2026-11-30T08:33:26.9938525Z     Checking memchr v2.8.3
+2026-11-30T08:33:27.2050942Z     Checking solana-msg v3.1.0
+2026-11-30T08:33:27.2227160Z     Checking constant_time_eq v0.4.2
+2026-11-30T08:33:27.2618174Z    Compiling syn v1.0.109
+2026-11-30T08:33:27.5186237Z     Checking solana-short-vec v3.3.0
+2026-11-30T08:33:27.5595865Z    Compiling num-bigint v0.2.6
+2026-11-30T08:33:29.9498342Z     Checking solana-account v3.4.0
+2026-11-30T08:33:30.0338824Z    Compiling num-rational v0.2.4
+2026-11-30T08:33:30.0739181Z    Compiling num-complex v0.2.4
+2026-11-30T08:33:30.1132532Z     Checking void v1.0.2
+2026-11-30T08:33:30.1308340Z    Compiling crunchy v0.2.4
+2026-11-30T08:33:30.1889930Z     Checking unreachable v1.0.0
+2026-11-30T08:33:30.6245863Z     Checking solana-system-interface v2.0.0
+2026-11-30T08:33:30.7486927Z     Checking solana-serialize-utils v3.1.2
+2026-11-30T08:33:30.7808240Z     Checking bitflags v2.13.2
+2026-11-30T08:33:30.8345060Z     Checking ascii v0.9.3
+2026-11-30T08:33:30.9352691Z     Checking solana-svm-feature-set v3.1.3
+2026-11-30T08:33:30.9560359Z     Checking combine v3.8.1
+2026-11-30T08:33:32.6156001Z     Checking hash32 v0.3.1
+2026-11-30T08:33:32.6516531Z     Checking itertools v0.12.1
+2026-11-30T08:33:33.2518497Z     Checking num-iter v0.1.46
+2026-11-30T08:33:33.2802145Z    Compiling enum-ordinalize-derive v4.4.2
+2026-11-30T08:33:33.4907236Z    Compiling enum-iterator-derive v1.5.0
+2026-11-30T08:33:33.8560983Z     Checking cpubits v0.1.1
+2026-11-30T08:33:33.8697286Z     Checking rustc-demangle v0.1.28
+2026-11-30T08:33:33.9888451Z     Checking solana-sbpf v0.13.1
+2026-11-30T08:33:34.8427869Z     Checking crypto-bigint v0.7.11
+2026-11-30T08:33:34.9712510Z     Checking solana-message v3.0.1
+2026-11-30T08:33:35.3636871Z     Checking solana-transaction v3.0.1
+2026-11-30T08:33:35.5470373Z     Checking solana-svm-transaction v3.1.3
+2026-11-30T08:33:35.6215847Z     Checking enum-iterator v1.5.0
+2026-11-30T08:33:36.3535543Z    Compiling enum-ordinalize v4.4.2
+2026-11-30T08:33:36.3723874Z     Checking num v0.2.1
+2026-11-30T08:33:36.3756786Z     Checking solana-instructions-sysvar v3.0.0
+2026-11-30T08:33:36.3936656Z     Checking solana-cpi v3.1.0
+2026-11-30T08:33:36.4262400Z     Checking ark-std v0.5.0
+2026-11-30T08:33:36.4653316Z     Checking der v0.8.3
+2026-11-30T08:33:36.5008025Z     Checking ff v0.14.0
+2026-11-30T08:33:36.5546889Z     Checking solana-precompile-error v3.0.0
+2026-11-30T08:33:36.5886555Z    Compiling ark-serialize-derive v0.5.0
+2026-11-30T08:33:36.7890797Z     Checking opaque-debug v0.3.1
+2026-11-30T08:33:36.8095419Z     Checking solana-fee-structure v3.0.0
+2026-11-30T08:33:36.8526811Z     Checking eager v0.1.0
+2026-11-30T08:33:37.2587130Z     Checking solana-svm-timings v3.1.3
+2026-11-30T08:33:37.3417856Z     Checking ark-serialize v0.5.0
+2026-11-30T08:33:37.4907874Z     Checking solana-svm-callback v3.1.3
+2026-11-30T08:33:37.5246933Z     Checking solana-transaction-context v3.1.3
+2026-11-30T08:33:37.5568162Z     Checking solana-stake-interface v2.0.2
+2026-11-30T08:33:37.7257848Z     Checking percentage v0.1.0
+2026-11-30T08:33:37.7503271Z    Compiling educe v0.6.0
+2026-11-30T08:33:37.9497502Z    Compiling ark-serialize-derive v0.4.2
+2026-11-30T08:33:38.1608099Z    Compiling ark-ff-macros v0.5.0
+2026-11-30T08:33:38.6287385Z     Checking solana-loader-v3-interface v6.1.0
+2026-11-30T08:33:38.7490817Z     Checking solana-svm-log-collector v3.1.3
+2026-11-30T08:33:38.7991400Z     Checking ark-std v0.4.0
+2026-11-30T08:33:38.8637145Z     Checking solana-svm-type-overrides v3.1.3
+2026-11-30T08:33:38.8876664Z     Checking itertools v0.13.0
+2026-11-30T08:33:39.5381092Z     Checking solana-stable-layout v3.0.0
+2026-11-30T08:33:39.5877961Z    Compiling ark-ff-asm v0.5.0
+2026-11-30T08:33:39.7126774Z     Checking keccak v0.1.6
+2026-11-30T08:33:39.7919585Z     Checking solana-svm-measure v3.1.3
+2026-11-30T08:33:39.8278419Z     Checking ark-ff v0.5.0
+2026-11-30T08:33:39.8306973Z     Checking solana-program-runtime v3.1.3
+2026-11-30T08:33:40.3357220Z     Checking ark-serialize v0.4.2
+2026-11-30T08:33:40.4843823Z    Compiling digest v0.9.0
+2026-11-30T08:33:40.5242384Z     Checking spki v0.8.1
+2026-11-30T08:33:40.6134863Z     Checking group v0.14.0
+2026-11-30T08:33:40.6866648Z    Compiling ark-ff-macros v0.4.2
+2026-11-30T08:33:41.1716464Z    Compiling ark-ff-asm v0.4.2
+2026-11-30T08:33:41.4227616Z    Compiling derivative v2.2.0
+2026-11-30T08:33:42.5457001Z     Checking itertools v0.10.5
+2026-11-30T08:33:42.6506529Z    Compiling getrandom v0.1.16
+2026-11-30T08:33:42.7296773Z     Checking base16ct v1.0.0
+2026-11-30T08:33:42.7886906Z     Checking sec1 v0.8.1
+2026-11-30T08:33:42.8966743Z    Compiling libsecp256k1-core v0.2.2
+2026-11-30T08:33:43.1017126Z     Checking ark-ff v0.4.2
+2026-11-30T08:33:43.3776801Z     Checking ark-poly v0.5.0
+2026-11-30T08:33:43.8826743Z     Checking pkcs8 v0.11.0
+2026-11-30T08:33:43.9646610Z     Checking sha3 v0.10.9
+2026-11-30T08:33:44.0943870Z     Checking hashbrown v0.13.2
+2026-11-30T08:33:44.3986839Z    Compiling thiserror v1.0.69
+2026-11-30T08:33:44.5357552Z     Checking elliptic-curve v0.14.3
+2026-11-30T08:33:44.8109841Z     Checking ark-ec v0.5.0
+2026-11-30T08:33:45.7587416Z     Checking ark-poly v0.4.2
+2026-11-30T08:33:46.1096819Z     Checking primefield v0.14.0
+2026-11-30T08:33:46.2156919Z     Checking hmac v0.13.0
+2026-11-30T08:33:46.2456927Z     Checking hmac v0.12.1
+2026-11-30T08:33:46.2954529Z     Checking pbkdf2 v0.11.0
+2026-11-30T08:33:46.3077477Z    Compiling thiserror-impl v1.0.69
+2026-11-30T08:33:46.3263876Z    Compiling strsim v0.11.1
+2026-11-30T08:33:46.5197228Z    Compiling ident_case v1.0.1
+2026-11-30T08:33:46.5650732Z    Compiling darling_core v0.24.1
+2026-11-30T08:33:47.0962399Z     Checking solana-seed-phrase v3.0.1
+2026-11-30T08:33:47.1247388Z     Checking rfc6979 v0.6.0
+2026-11-30T08:33:47.1698215Z     Checking ark-ec v0.4.2
+2026-11-30T08:33:48.2017334Z     Checking wnaf v0.14.1
+2026-11-30T08:33:48.2816866Z     Checking rand_core v0.5.1
+2026-11-30T08:33:48.3717363Z     Checking ark-bn254 v0.5.0
+2026-11-30T08:33:48.5648624Z    Compiling libsecp256k1-gen-ecmult v0.2.1
+2026-11-30T08:33:48.6156887Z    Compiling libsecp256k1-gen-genmult v0.2.1
+2026-11-30T08:33:48.6753041Z     Checking signature v3.0.0
+2026-11-30T08:33:48.7356573Z     Checking inout v0.1.4
+2026-11-30T08:33:48.8185921Z    Compiling num-derive v0.4.2
+2026-11-30T08:33:48.8360958Z    Compiling darling_macro v0.24.1
+2026-11-30T08:33:48.9987113Z     Checking cipher v0.4.4
+2026-11-30T08:33:49.1116717Z     Checking ecdsa v0.17.0
+2026-11-30T08:33:49.4026681Z    Compiling libsecp256k1 v0.6.0
+2026-11-30T08:33:49.4327836Z     Checking rand_chacha v0.2.2
+2026-11-30T08:33:49.4706313Z     Checking primeorder v0.14.0
+2026-11-30T08:33:49.5377648Z     Checking ark-bn254 v0.4.0
+2026-11-30T08:33:49.7140100Z     Checking agave-feature-set v3.1.3
+2026-11-30T08:33:49.7576687Z     Checking solana-curve25519 v3.1.3
+2026-11-30T08:33:49.8376951Z     Checking block-buffer v0.9.0
+2026-11-30T08:33:49.8737136Z    Compiling zmij v1.0.23
+2026-11-30T08:33:49.9666848Z    Compiling hashbrown v0.17.2
+2026-11-30T08:33:50.0737476Z    Compiling winnow v1.0.5
+2026-11-30T08:33:50.3997054Z     Checking percent-encoding v2.3.2
+2026-11-30T08:33:50.4977429Z     Checking fnv v1.0.7
+2026-11-30T08:33:50.5226907Z     Checking uriparse v0.6.4
+2026-11-30T08:33:50.9857417Z    Compiling toml_parser v1.1.6+spec-1.1.0
+2026-11-30T08:33:51.0657026Z    Compiling indexmap v2.14.2
+2026-11-30T08:33:51.4445809Z     Checking qstring v0.7.2
+2026-11-30T08:33:51.5246657Z     Checking sha2 v0.9.9
+2026-11-30T08:33:51.5706233Z     Checking k256 v0.14.0
+2026-11-30T08:33:51.7003042Z     Checking light-poseidon v0.2.0
+2026-11-30T08:33:51.9451858Z     Checking rand v0.7.3
+2026-11-30T08:33:52.5437415Z    Compiling darling v0.24.1
+2026-11-30T08:33:52.5726725Z     Checking light-poseidon v0.4.1
+2026-11-30T08:33:52.8762028Z     Checking solana-packet v3.0.0
+2026-11-30T08:33:52.9586800Z     Checking rand_core v0.9.5
+2026-11-30T08:33:53.0516910Z     Checking solana-bincode v3.1.0
+2026-11-30T08:33:53.0798270Z     Checking universal-hash v0.5.1
+2026-11-30T08:33:53.1268892Z    Compiling toml_datetime v1.1.3+spec-1.1.0
+2026-11-30T08:33:53.1426705Z     Checking derivation-path v0.2.0
+2026-11-30T08:33:53.2126996Z    Compiling serde_json v1.0.154
+2026-11-30T08:33:53.2567903Z     Checking base64 v0.12.3
+2026-11-30T08:33:53.2703043Z     Checking arrayref v0.3.9
+2026-11-30T08:33:53.2966808Z    Compiling toml_edit v0.25.20+spec-1.1.0
+2026-11-30T08:33:54.0397357Z     Checking solana-derivation-path v3.0.0
+2026-11-30T08:33:54.1147537Z     Checking solana-poseidon v3.1.3
+2026-11-30T08:33:54.1686720Z     Checking polyval v0.6.2
+2026-11-30T08:33:54.2480626Z     Checking rand_chacha v0.9.0
+2026-11-30T08:33:54.3606823Z    Compiling serde_with_macros v3.25.0
+2026-11-30T08:33:54.9807297Z     Checking solana-secp256k1-recover v3.3.1
+2026-11-30T08:33:55.1916709Z     Checking aes v0.8.4
+2026-11-30T08:33:55.4876292Z     Checking ctr v0.9.2
+2026-11-30T08:33:55.5696863Z     Checking solana-bn254 v3.2.1
+2026-11-30T08:33:55.7256938Z     Checking solana-keccak-hasher v3.1.0
+2026-11-30T08:33:55.7656465Z     Checking solana-blake3-hasher v3.1.0
+2026-11-30T08:33:55.7956354Z     Checking solana-big-mod-exp v3.0.0
+2026-11-30T08:33:55.8227043Z     Checking aead v0.5.2
+2026-11-30T08:33:55.8556718Z     Checking itoa v1.0.19
+2026-11-30T08:33:55.8816893Z    Compiling cfg_aliases v0.2.2
+2026-11-30T08:33:55.9016601Z    Compiling borsh v1.8.1
+2026-11-30T08:33:55.9896838Z     Checking aes-gcm-siv v0.11.1
+2026-11-30T08:33:56.0566621Z     Checking agave-syscalls v3.1.3
+2026-11-30T08:33:56.4774789Z     Checking serde_with v3.25.0
+2026-11-30T08:33:56.4917779Z     Checking rand v0.9.5
+2026-11-30T08:33:56.8416832Z     Checking solana-seed-derivable v3.0.1
+2026-11-30T08:33:56.8646682Z    Compiling proc-macro-crate v3.5.0
+2026-11-30T08:33:56.9173148Z     Checking merlin v3.0.0
+2026-11-30T08:33:56.9777319Z     Checking solana-loader-v4-interface v3.1.0
+2026-11-30T08:33:57.0856955Z     Checking solana-nonce v3.0.0
+2026-11-30T08:33:57.1880673Z     Checking ed25519-dalek v2.2.0
+2026-11-30T08:33:57.1906325Z     Checking solana-serde-varint v3.0.1
+2026-11-30T08:33:57.2317413Z    Compiling qualifier_attr v0.2.2
+2026-11-30T08:33:57.2905611Z    Compiling cfg_eval v0.1.2
+2026-11-30T08:33:57.5358611Z     Checking solana-bpf-loader-program v3.1.3
+2026-11-30T08:33:57.5376373Z    Compiling borsh-derive v1.8.1
+2026-11-30T08:33:57.8627309Z     Checking solana-vote-interface v4.0.4
+2026-11-30T08:33:58.5184098Z     Checking solana-keypair v3.1.2
+2026-11-30T08:33:58.5947330Z     Checking solana-nonce-account v3.0.0
+2026-11-30T08:33:58.6541805Z     Checking solana-system-program v3.1.3
+2026-11-30T08:33:58.7919634Z     Checking solana-vote-program v3.1.3
+2026-11-30T08:33:59.0070834Z     Checking solana-loader-v4-program v3.1.3
+2026-11-30T08:33:59.1667931Z     Checking solana-compute-budget-program v3.1.3
+2026-11-30T08:33:59.2097692Z     Checking solana-zk-token-sdk v3.1.3
+2026-11-30T08:33:59.3787087Z     Checking solana-zk-sdk v4.0.0
+2026-11-30T08:34:00.2837807Z     Checking solana-zk-token-proof-program v3.1.3
+2026-11-30T08:34:00.3425861Z     Checking solana-zk-elgamal-proof-program v3.1.3
+2026-11-30T08:34:00.3773666Z     Checking solana-compute-budget-interface v3.0.0
+2026-11-30T08:34:00.4347817Z     Checking solana-borsh v3.0.2
+2026-11-30T08:34:00.4471081Z     Checking solana-builtins-default-costs v3.1.3
+2026-11-30T08:34:00.4805543Z     Checking solana-compute-budget v3.1.3
+2026-11-30T08:34:00.5019058Z     Checking solana-system-interface v3.3.0
+2026-11-30T08:34:00.5440309Z     Checking solana-rent v4.5.0
+2026-11-30T08:34:00.7068066Z     Checking solana-feature-gate-interface v3.1.0
+2026-11-30T08:34:00.7795555Z     Checking solana-compute-budget-instruction v3.1.3
+2026-11-30T08:34:00.8604678Z     Checking solana-builtins v3.1.3
+2026-11-30T08:34:00.9406948Z     Checking agave-reserved-account-keys v3.1.3
+2026-11-30T08:34:01.0067306Z     Checking solana-fee v3.1.3
+2026-11-30T08:34:01.0507160Z     Checking solana-address-lookup-table-interface v3.0.1
+2026-11-30T08:34:01.1947108Z     Checking itertools v0.14.0
+2026-11-30T08:34:01.3987190Z     Checking solana-native-token v3.0.0
+2026-11-30T08:34:01.4376990Z     Checking ansi_term v0.12.1
+2026-11-30T08:34:01.9472005Z     Checking litesvm v0.11.0
+2026-11-30T08:34:02.1793951Z     Checking lean-svm-check-runner v0.1.0 (/home/runner/work/lean-svm-check/lean-svm-check/runner)
+2026-11-30T08:34:02.4367363Z     Finished `release` profile [optimized] target(s) in 55.32s
+2026-11-30T08:34:02.5054828Z ##[group]Run node --test web/tests/*.test.mjs
+2026-11-30T08:34:02.5055777Z [36;1mnode --test web/tests/*.test.mjs[0m
+2026-11-30T08:34:02.5079296Z shell: /usr/bin/bash -e {0}
+2026-11-30T08:34:02.5079603Z ##[endgroup]
+2026-11-30T08:34:04.5630174Z TAP version 13
+2026-11-30T08:34:04.8186051Z # Subtest: release totals and identities agree with the imported evidence
+2026-11-30T08:34:04.8196737Z ok 1 - release totals and identities agree with the imported evidence
+2026-11-30T08:34:04.8197411Z   ---
+2026-11-30T08:34:04.8197986Z   duration_ms: 46.232608
+2026-11-30T08:34:04.8198542Z   type: 'test'
+2026-11-30T08:34:04.8199012Z   ...
+2026-11-30T08:34:04.8199581Z # Subtest: known witness preserves the real signed outputs
+2026-11-30T08:34:04.8200193Z ok 2 - known witness preserves the real signed outputs
+2026-11-30T08:34:04.8200729Z   ---
+2026-11-30T08:34:04.8201161Z   duration_ms: 0.793797
+2026-11-30T08:34:04.8201628Z   type: 'test'
+2026-11-30T08:34:04.8202040Z   ...
+2026-11-30T08:34:04.8202615Z # Subtest: 64-bit display does not lose precision
+2026-11-30T08:34:04.8203254Z ok 3 - 64-bit display does not lose precision
+2026-11-30T08:34:04.8203746Z   ---
+2026-11-30T08:34:04.8204223Z   duration_ms: 0.18474
+2026-11-30T08:34:04.8204658Z   type: 'test'
+2026-11-30T08:34:04.8205621Z   ...
+2026-11-30T08:34:04.8206213Z # Subtest: errors show status instead of interpreting rolled-back canary bytes
+2026-11-30T08:34:04.8206965Z ok 4 - errors show status instead of interpreting rolled-back canary bytes
+2026-11-30T08:34:04.8207494Z   ---
+2026-11-30T08:34:04.8207896Z   duration_ms: 0.155702
+2026-11-30T08:34:04.8208323Z   type: 'test'
+2026-11-30T08:34:04.8208730Z   ...
+2026-11-30T08:34:04.8213927Z # Subtest: search and status filters compose with a valid empty state
+2026-11-30T08:34:04.8214559Z ok 5 - search and status filters compose with a valid empty state
+2026-11-30T08:34:04.8215855Z   ---
+2026-11-30T08:34:04.8216266Z   duration_ms: 0.440651
+2026-11-30T08:34:04.8216806Z   type: 'test'
+2026-11-30T08:34:04.8217123Z   ...
+2026-11-30T08:34:04.8217562Z # Subtest: integrity check rejects reordered identities and incorrect summary totals
+2026-11-30T08:34:04.8218174Z ok 6 - integrity check rejects reordered identities and incorrect summary totals
+2026-11-30T08:34:04.8218546Z   ---
+2026-11-30T08:34:04.8218798Z   duration_ms: 156.016688
+2026-11-30T08:34:04.8219043Z   type: 'test'
+2026-11-30T08:34:04.8219262Z   ...
+2026-11-30T08:34:04.9721778Z # Subtest: external recorded Counter: 13 cases and exact u64 boundary
+2026-11-30T08:34:04.9754051Z ok 7 - external recorded Counter: 13 cases and exact u64 boundary
+2026-11-30T08:34:04.9796150Z   ---
+2026-11-30T08:34:04.9887435Z   duration_ms: 13.760373
+2026-11-30T08:34:04.9887947Z   type: 'test'
+2026-11-30T08:34:04.9888525Z   ...
+2026-11-30T08:34:04.9889017Z # Subtest: manifest raw checksum
+2026-11-30T08:34:04.9889927Z ok 8 - manifest raw checksum
+2026-11-30T08:34:04.9890300Z   ---
+2026-11-30T08:34:04.9890656Z   duration_ms: 4.413986
+2026-11-30T08:34:04.9891100Z   type: 'test'
+2026-11-30T08:34:04.9891535Z   ...
+2026-11-30T08:34:04.9928917Z # Subtest: forged total
+2026-11-30T08:34:04.9944526Z ok 9 - forged total
+2026-11-30T08:34:04.9947205Z   ---
+2026-11-30T08:34:04.9949555Z   duration_ms: 11.181129
+2026-11-30T08:34:04.9950078Z   type: 'test'
+2026-11-30T08:34:04.9959733Z   ...
+2026-11-30T08:34:04.9960382Z # Subtest: forged outcome
+2026-11-30T08:34:04.9962309Z ok 10 - forged outcome
+2026-11-30T08:34:04.9962780Z   ---
+2026-11-30T08:34:04.9964291Z   duration_ms: 9.311686
+2026-11-30T08:34:04.9964751Z   type: 'test'
+2026-11-30T08:34:04.9965365Z   ...
+2026-11-30T08:34:05.0006459Z # Subtest: forged reasons
+2026-11-30T08:34:05.0008844Z ok 11 - forged reasons
+2026-11-30T08:34:05.0016191Z   ---
+2026-11-30T08:34:05.0016771Z   duration_ms: 3.263672
+2026-11-30T08:34:05.0017241Z   type: 'test'
+2026-11-30T08:34:05.0019169Z   ...
+2026-11-30T08:34:05.0019655Z # Subtest: reordered results
+2026-11-30T08:34:05.0020121Z ok 12 - reordered results
+2026-11-30T08:34:05.0020681Z   ---
+2026-11-30T08:34:05.0027685Z   duration_ms: 2.145577
+2026-11-30T08:34:05.0028184Z   type: 'test'
+2026-11-30T08:34:05.0028717Z   ...
+2026-11-30T08:34:05.0044607Z # Subtest: changed expectation
+2026-11-30T08:34:05.0045808Z ok 13 - changed expectation
+2026-11-30T08:34:05.0046483Z   ---
+2026-11-30T08:34:05.0047006Z   duration_ms: 2.165797
+2026-11-30T08:34:05.0049186Z   type: 'test'
+2026-11-30T08:34:05.0049758Z   ...
+2026-11-30T08:34:05.0078742Z # Subtest: metadata changed
+2026-11-30T08:34:05.0088067Z ok 14 - metadata changed
+2026-11-30T08:34:05.0088956Z   ---
+2026-11-30T08:34:05.0089632Z   duration_ms: 2.138251
+2026-11-30T08:34:05.0090165Z   type: 'test'
+2026-11-30T08:34:05.0090671Z   ...
+2026-11-30T08:34:05.0129555Z # Subtest: runtime error
+2026-11-30T08:34:05.0132998Z ok 15 - runtime error
+2026-11-30T08:34:05.0133521Z   ---
+2026-11-30T08:34:05.0134069Z   duration_ms: 4.489442
+2026-11-30T08:34:05.0134501Z   type: 'test'
+2026-11-30T08:34:05.0134933Z   ...
+2026-11-30T08:34:05.0135549Z # Subtest: unsafe integer
+2026-11-30T08:34:05.0136086Z ok 16 - unsafe integer
+2026-11-30T08:34:05.0136545Z   ---
+2026-11-30T08:34:05.0136941Z   duration_ms: 2.387006
+2026-11-30T08:34:05.0137376Z   type: 'test'
+2026-11-30T08:34:05.0137867Z   ...
+2026-11-30T08:34:05.0138273Z # Subtest: unsupported scope
+2026-11-30T08:34:05.0138782Z ok 17 - unsupported scope
+2026-11-30T08:34:05.0139206Z   ---
+2026-11-30T08:34:05.0139603Z   duration_ms: 1.287787
+2026-11-30T08:34:05.0140037Z   type: 'test'
+2026-11-30T08:34:05.0140408Z   ...
+2026-11-30T08:34:05.0199043Z # Subtest: duplicate fixture IDs with recomputed checksum
+2026-11-30T08:34:05.0208588Z ok 18 - duplicate fixture IDs with recomputed checksum
+2026-11-30T08:34:05.0224308Z   ---
+2026-11-30T08:34:05.0224823Z   duration_ms: 2.587455
+2026-11-30T08:34:05.0225561Z   type: 'test'
+2026-11-30T08:34:05.0226024Z   ...
+2026-11-30T08:34:05.0226488Z # Subtest: duplicate keys, excessive nesting, invalid UTF8 and BOM
+2026-11-30T08:34:05.0227120Z ok 19 - duplicate keys, excessive nesting, invalid UTF8 and BOM
+2026-11-30T08:34:05.0227858Z   ---
+2026-11-30T08:34:05.0228976Z   duration_ms: 0.837038
+2026-11-30T08:34:05.0229645Z   type: 'test'
+2026-11-30T08:34:05.0230065Z   ...
+2026-11-30T08:34:05.0230475Z # Subtest: file bounds
+2026-11-30T08:34:05.0230934Z ok 20 - file bounds
+2026-11-30T08:34:05.0231323Z   ---
+2026-11-30T08:34:05.0231741Z   duration_ms: 3.53561
+2026-11-30T08:34:05.0232167Z   type: 'test'
+2026-11-30T08:34:05.0232547Z   ...
+2026-11-30T08:34:05.0266169Z # Subtest: consistent negative control remains a failed result
+2026-11-30T08:34:05.0300910Z ok 21 - consistent negative control remains a failed result
+2026-11-30T08:34:05.0301463Z   ---
+2026-11-30T08:34:05.0301749Z   duration_ms: 4.998748
+2026-11-30T08:34:05.0302381Z   type: 'test'
+2026-11-30T08:34:05.0302673Z   ...
+2026-11-30T08:34:05.0356126Z # Subtest: undecoded runtime failure remains visible
+2026-11-30T08:34:05.0396113Z ok 22 - undecoded runtime failure remains visible
+2026-11-30T08:34:05.0421963Z   ---
+2026-11-30T08:34:05.0445895Z   duration_ms: 6.908713
+2026-11-30T08:34:05.0446595Z   type: 'test'
+2026-11-30T08:34:05.0447023Z   ...
+2026-11-30T08:34:05.0447604Z # Subtest: current native-model current-counter sample has 19 valid cases
+2026-11-30T08:34:05.0448382Z ok 23 - current native-model current-counter sample has 19 valid cases
+2026-11-30T08:34:05.0448971Z   ---
+2026-11-30T08:34:05.0449934Z   duration_ms: 8.86026
+2026-11-30T08:34:05.0450792Z   type: 'test'
+2026-11-30T08:34:05.0451825Z   ...
+2026-11-30T08:34:05.0658676Z # Subtest: current native-model ceiling sample has 155 valid cases
+2026-11-30T08:34:05.0662051Z ok 24 - current native-model ceiling sample has 155 valid cases
+2026-11-30T08:34:05.0662861Z   ---
+2026-11-30T08:34:05.0663335Z   duration_ms: 25.389918
+2026-11-30T08:34:05.0663907Z   type: 'test'
+2026-11-30T08:34:05.0664434Z   ...
+2026-11-30T08:34:05.1076966Z # Subtest: current native-model sha256 sample has 154 valid cases
+2026-11-30T08:34:05.1083463Z ok 25 - current native-model sha256 sample has 154 valid cases
+2026-11-30T08:34:05.1084059Z   ---
+2026-11-30T08:34:05.1084949Z   duration_ms: 39.135878
+2026-11-30T08:34:05.1085664Z   type: 'test'
+2026-11-30T08:34:05.1086020Z   ...
+2026-11-30T08:34:05.1086519Z # Subtest: native-model label is rejected for a historical revision
+2026-11-30T08:34:05.1087188Z ok 26 - native-model label is rejected for a historical revision
+2026-11-30T08:34:05.1087694Z   ---
+2026-11-30T08:34:05.1088067Z   duration_ms: 1.25549
+2026-11-30T08:34:05.1088434Z   type: 'test'
+2026-11-30T08:34:05.1088785Z   ...
+2026-11-30T08:34:05.1130691Z # Subtest: v3 native model uses the pinned current revision
+2026-11-30T08:34:05.1131546Z ok 27 - v3 native model uses the pinned current revision
+2026-11-30T08:34:05.1132263Z   ---
+2026-11-30T08:34:05.1132628Z   duration_ms: 5.599242
+2026-11-30T08:34:05.1133041Z   type: 'test'
+2026-11-30T08:34:05.1133386Z   ...
+2026-11-30T08:34:05.4768603Z # Subtest: Python export is accepted and all 771 independent reference calculations agree
+2026-11-30T08:34:05.4769747Z ok 28 - Python export is accepted and all 771 independent reference calculations agree
+2026-11-30T08:34:05.4770291Z   ---
+2026-11-30T08:34:05.4770694Z   duration_ms: 1.111006
+2026-11-30T08:34:05.4771097Z   type: 'test'
+2026-11-30T08:34:05.4771480Z   ...
+2026-11-30T08:34:05.4772029Z # Subtest: real compiler update produces exactly six regressions without model changes
+2026-11-30T08:34:05.4772706Z ok 29 - real compiler update produces exactly six regressions without model changes
+2026-11-30T08:34:05.4773321Z   ---
+2026-11-30T08:34:05.4773669Z   duration_ms: 20.657712
+2026-11-30T08:34:05.4774058Z   type: 'test'
+2026-11-30T08:34:05.4774443Z   ...
+2026-11-30T08:34:05.4774879Z # Subtest: same-revision correction resolves 198 memcmp disagreements
+2026-11-30T08:34:05.4775776Z ok 30 - same-revision correction resolves 198 memcmp disagreements
+2026-11-30T08:34:05.4776354Z   ---
+2026-11-30T08:34:05.4776688Z   duration_ms: 18.335602
+2026-11-30T08:34:05.4777107Z   type: 'test'
+2026-11-30T08:34:05.4777439Z   ...
+2026-11-30T08:34:05.6422247Z # Subtest: fixed-only portable reports are supported
+2026-11-30T08:34:05.6425985Z ok 31 - fixed-only portable reports are supported
+2026-11-30T08:34:05.6426568Z   ---
+2026-11-30T08:34:05.6427118Z   duration_ms: 169.341833
+2026-11-30T08:34:05.6427613Z   type: 'test'
+2026-11-30T08:34:05.6428019Z   ...
+2026-11-30T08:34:05.8055828Z # Subtest: baseline-only failed reports are supported
+2026-11-30T08:34:05.8057018Z ok 32 - baseline-only failed reports are supported
+2026-11-30T08:34:05.8057563Z   ---
+2026-11-30T08:34:05.8058009Z   duration_ms: 170.829743
+2026-11-30T08:34:05.8058485Z   type: 'test'
+2026-11-30T08:34:05.8058924Z   ...
+2026-11-30T08:34:05.8543400Z # Subtest: checksum detects changed bytes before ingestion
+2026-11-30T08:34:05.8544745Z ok 33 - checksum detects changed bytes before ingestion
+2026-11-30T08:34:05.8545727Z   ---
+2026-11-30T08:34:05.8546414Z   duration_ms: 27.252262
+2026-11-30T08:34:05.8546846Z   type: 'test'
+2026-11-30T08:34:05.8547334Z   ...
+2026-11-30T08:34:06.1408838Z # Subtest: a forged pass and forged reference fail even with a recalculated checksum
+2026-11-30T08:34:06.1409997Z ok 34 - a forged pass and forged reference fail even with a recalculated checksum
+2026-11-30T08:34:06.1410692Z   ---
+2026-11-30T08:34:06.1411228Z   duration_ms: 286.680109
+2026-11-30T08:34:06.1411783Z   type: 'test'
+2026-11-30T08:34:06.1412145Z   ...
+2026-11-30T08:34:06.4897186Z # Subtest: reordered identities, duplicates, unsafe integers and malformed bytes fail closed
+2026-11-30T08:34:06.4898307Z ok 35 - reordered identities, duplicates, unsafe integers and malformed bytes fail closed
+2026-11-30T08:34:06.4899314Z   ---
+2026-11-30T08:34:06.4899741Z   duration_ms: 320.654523
+2026-11-30T08:34:06.4900264Z   type: 'test'
+2026-11-30T08:34:06.4900675Z   ...
+2026-11-30T08:34:06.5527610Z # Subtest: duplicate envelope and embedded fixture keys are rejected
+2026-11-30T08:34:06.5531058Z ok 36 - duplicate envelope and embedded fixture keys are rejected
+2026-11-30T08:34:06.5531835Z   ---
+2026-11-30T08:34:06.5532298Z   duration_ms: 92.909388
+2026-11-30T08:34:06.5533224Z   type: 'test'
+2026-11-30T08:34:06.5533638Z   ...
+2026-11-30T08:34:06.9150208Z # Subtest: strict proof policy is reflected in overall report status
+2026-11-30T08:34:06.9206410Z ok 37 - strict proof policy is reflected in overall report status
+2026-11-30T08:34:06.9224822Z   ---
+2026-11-30T08:34:06.9236702Z   duration_ms: 211.61918
+2026-11-30T08:34:06.9260567Z   type: 'test'
+2026-11-30T08:34:06.9263626Z   ...
+2026-11-30T08:34:06.9264152Z # Subtest: different runtime or oracle source withholds comparison
+2026-11-30T08:34:06.9264955Z ok 38 - different runtime or oracle source withholds comparison
+2026-11-30T08:34:06.9265783Z   ---
+2026-11-30T08:34:06.9266261Z   duration_ms: 21.617624
+2026-11-30T08:34:06.9266712Z   type: 'test'
+2026-11-30T08:34:06.9267107Z   ...
+2026-11-30T08:34:06.9267731Z # Subtest: same IDs with different fixture bytes are excluded, added and removed cases counted
+2026-11-30T08:34:06.9268572Z ok 39 - same IDs with different fixture bytes are excluded, added and removed cases counted
+2026-11-30T08:34:06.9269258Z   ---
+2026-11-30T08:34:06.9269656Z   duration_ms: 35.204497
+2026-11-30T08:34:06.9270076Z   type: 'test'
+2026-11-30T08:34:06.9270502Z   ...
+2026-11-30T08:34:06.9271115Z # Subtest: runner differences withhold CU deltas without hiding correctness results
+2026-11-30T08:34:06.9271878Z ok 40 - runner differences withhold CU deltas without hiding correctness results
+2026-11-30T08:34:06.9272505Z   ---
+2026-11-30T08:34:06.9272894Z   duration_ms: 31.360361
+2026-11-30T08:34:06.9273497Z   type: 'test'
+2026-11-30T08:34:06.9273921Z   ...
+2026-11-30T08:34:06.9274433Z # Subtest: 64-bit reference is precise and reserved operation 3 is rejected
+2026-11-30T08:34:06.9275356Z ok 41 - 64-bit reference is precise and reserved operation 3 is rejected
+2026-11-30T08:34:06.9275960Z   ---
+2026-11-30T08:34:06.9276396Z   duration_ms: 0.228995
+2026-11-30T08:34:06.9276840Z   type: 'test'
+2026-11-30T08:34:06.9277258Z   ...
+2026-11-30T08:34:06.9277841Z # Subtest: historical pre-fix upstream retains the six arithmetic regressions
+2026-11-30T08:34:06.9278625Z ok 42 - historical pre-fix upstream retains the six arithmetic regressions
+2026-11-30T08:34:06.9279249Z   ---
+2026-11-30T08:34:06.9279644Z   duration_ms: 19.461864
+2026-11-30T08:34:06.9280056Z   type: 'test'
+2026-11-30T08:34:06.9280478Z   ...
+2026-11-30T08:34:06.9281114Z # Subtest: external reports are rejected instead of being interpreted as built-in evidence
+2026-11-30T08:34:06.9281976Z ok 43 - external reports are rejected instead of being interpreted as built-in evidence
+2026-11-30T08:34:06.9282571Z   ---
+2026-11-30T08:34:06.9283100Z   duration_ms: 0.218918
+2026-11-30T08:34:06.9283566Z   type: 'test'
+2026-11-30T08:34:06.9284396Z   ...
+2026-11-30T08:34:06.9285029Z # Subtest: upstream correction resolves exactly six regressions with identical inputs
+2026-11-30T08:34:06.9286077Z ok 44 - upstream correction resolves exactly six regressions with identical inputs
+2026-11-30T08:34:06.9286580Z   ---
+2026-11-30T08:34:06.9286983Z   duration_ms: 18.965292
+2026-11-30T08:34:06.9287421Z   type: 'test'
+2026-11-30T08:34:06.9287786Z   ...
+2026-11-30T08:34:06.9288295Z # Subtest: native upstream memcmp resolves 198 historical mismatches without a model patch
+2026-11-30T08:34:06.9288996Z ok 45 - native upstream memcmp resolves 198 historical mismatches without a model patch
+2026-11-30T08:34:06.9289564Z   ---
+2026-11-30T08:34:06.9289957Z   duration_ms: 18.704852
+2026-11-30T08:34:06.9290333Z   type: 'test'
+2026-11-30T08:34:06.9290706Z   ...
+2026-11-30T08:34:07.0540623Z # Subtest: v3 reports are accepted and different targets withhold comparisons
+2026-11-30T08:34:07.0541907Z ok 46 - v3 reports are accepted and different targets withhold comparisons
+2026-11-30T08:34:07.0542595Z   ---
+2026-11-30T08:34:07.0543130Z   duration_ms: 176.826592
+2026-11-30T08:34:07.0543552Z   type: 'test'
+2026-11-30T08:34:07.0543919Z   ...
+2026-11-30T08:34:07.0699928Z 1..46
+2026-11-30T08:34:07.0700555Z # tests 46
+2026-11-30T08:34:07.0700925Z # suites 0
+2026-11-30T08:34:07.0701363Z # pass 46
+2026-11-30T08:34:07.0702220Z # fail 0
+2026-11-30T08:34:07.0702514Z # cancelled 0
+2026-11-30T08:34:07.0702749Z # skipped 0
+2026-11-30T08:34:07.0702947Z # todo 0
+2026-11-30T08:34:07.0703176Z # duration_ms 2552.091439
+2026-11-30T08:34:07.0784598Z ##[group]Run python3 check.py run --mode both --revision 29a39bbc88291bf2954b85514329bfade264b77f --output evidence/ci-reference --upstream-examples
+2026-11-30T08:34:07.0786065Z [36;1mpython3 check.py run --mode both --revision 29a39bbc88291bf2954b85514329bfade264b77f --output evidence/ci-reference --upstream-examples[0m
+2026-11-30T08:34:07.0818706Z shell: /usr/bin/bash -e {0}
+2026-11-30T08:34:07.0819096Z ##[endgroup]
+2026-11-30T08:34:07.4618864Z building the pinned LiteSVM runner
+2026-11-30T08:35:59.0565660Z baseline: building Lean source, proofs, and native evaluator
+2026-11-30T08:36:29.0057052Z baseline: evaluating 771 fixtures in Lean and LiteSVM
+2026-11-30T08:36:35.1876742Z baseline: 573/771 fixtures passed; 198 failed
+2026-11-30T08:36:35.1934819Z fixed: building Lean source, proofs, and native evaluator
+2026-11-30T08:36:53.2031819Z fixed: evaluating 771 fixtures in Lean and LiteSVM
+2026-11-30T08:36:59.0786860Z fixed: 771/771 fixtures passed; 0 failed
+2026-11-30T08:36:59.0788284Z running upstream runtime tests; Rust comparisons explicitly disabled
+2026-11-30T08:39:16.4840450Z report: /home/runner/work/lean-svm-check/lean-svm-check/evidence/ci-reference/REPORT.md
+2026-11-30T08:39:16.4968899Z ##[group]Run set +e
+2026-11-30T08:39:16.4969413Z [36;1mset +e[0m
+2026-11-30T08:39:16.4970114Z [36;1mpython3 check.py run --mode both --revision 3362ad7e9ee77a16002aa3b4e32886e3081de2e4 --output evidence/ci-candidate --upstream-examples[0m
+2026-11-30T08:39:16.4970988Z [36;1mcandidate_exit=$?[0m
+2026-11-30T08:39:16.4971317Z [36;1mset -e[0m
+2026-11-30T08:39:16.4971611Z [36;1mtest "$candidate_exit" -eq 1[0m
+2026-11-30T08:39:16.4972122Z [36;1mpython3 scripts/check_known_candidate.py evidence/ci-candidate[0m
+2026-11-30T08:39:16.4972712Z [36;1mpython3 check.py validate --input evidence/ci-candidate/portable-report.json[0m
+2026-11-30T08:39:16.5057987Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-11-30T08:39:16.5058375Z ##[endgroup]
+2026-11-30T08:39:16.7052078Z building the pinned LiteSVM runner
+2026-11-30T08:39:16.9337606Z baseline: building Lean source, proofs, and native evaluator
+2026-11-30T08:39:44.5751019Z baseline: evaluating 771 fixtures in Lean and LiteSVM
+2026-11-30T08:39:51.3978664Z baseline: 567/771 fixtures passed; 204 failed
+2026-11-30T08:39:51.4014985Z fixed: building Lean source, proofs, and native evaluator
+2026-11-30T08:40:10.4640432Z fixed: evaluating 771 fixtures in Lean and LiteSVM
+2026-11-30T08:40:15.7816999Z fixed: 765/771 fixtures passed; 6 failed
+2026-11-30T08:40:15.7819495Z running upstream runtime tests; Rust comparisons explicitly disabled
+2026-11-30T08:40:22.0580433Z report: /home/runner/work/lean-svm-check/lean-svm-check/evidence/ci-candidate/REPORT.md
+2026-11-30T08:40:22.0840427Z Reproduced all six known candidate regressions; candidate execution status remains FAILED.
+2026-11-30T08:40:22.2007029Z Valid portable report: 771 cases; integrity and consistency checked, execution origin not authenticated
+2026-11-30T08:40:22.2109003Z ##[group]Run python3 scripts/check_compiler_patch.py --output evidence/ci-compiler-patch --source .work/upstream
+2026-11-30T08:40:22.2109906Z [36;1mpython3 scripts/check_compiler_patch.py --output evidence/ci-compiler-patch --source .work/upstream[0m
+2026-11-30T08:40:22.2143968Z shell: /usr/bin/bash -e {0}
+2026-11-30T08:40:22.2144797Z ##[endgroup]
+2026-11-30T08:40:23.8407843Z baseline: building Lean source, proofs, and native evaluator
+2026-11-30T08:40:57.9173600Z baseline: evaluating 771 fixtures in Lean and LiteSVM
+2026-11-30T08:41:03.8414696Z baseline: 765/771 fixtures passed; 6 failed
+2026-11-30T08:41:04.4654363Z baseline: building Lean source, proofs, and native evaluator
+2026-11-30T08:41:20.1143472Z baseline: evaluating 771 fixtures in Lean and LiteSVM
+2026-11-30T08:41:25.4873605Z baseline: 771/771 fixtures passed; 0 failed
+2026-11-30T08:41:26.1093818Z running upstream runtime tests; Rust comparisons explicitly disabled
+2026-11-30T08:43:46.8975506Z 6 failures before; 0 after; 8 patched examples passed
+2026-11-30T08:43:46.9078868Z ##[group]Run python3 external.py --manifest examples/capped-counter/manifest.json --output evidence/ci-external-counter --source .work/upstream
+2026-11-30T08:43:46.9080093Z [36;1mpython3 external.py --manifest examples/capped-counter/manifest.json --output evidence/ci-external-counter --source .work/upstream[0m
+2026-11-30T08:43:46.9081067Z [36;1mpython3 scripts/check_external_negative.py --output evidence/ci-external-negative --source .work/upstream[0m
+2026-11-30T08:43:46.9112969Z shell: /usr/bin/bash -e {0}
+2026-11-30T08:43:46.9113384Z ##[endgroup]
+2026-11-30T08:43:47.0994211Z building UserFixture.entrypoint at 29a39bbc88291bf2954b85514329bfade264b77f
+2026-11-30T08:44:10.2574078Z 12/12 passed; report: /home/runner/work/lean-svm-check/lean-svm-check/evidence/ci-external-counter/report.json
+2026-11-30T08:44:10.4559129Z building UserFixture.entrypoint at 29a39bbc88291bf2954b85514329bfade264b77f
+2026-11-30T08:44:11.6187797Z 11/12 passed; report: /home/runner/work/lean-svm-check/lean-svm-check/evidence/ci-external-negative/run/report.json
+2026-11-30T08:44:11.6746592Z Negative control passed: matching executions did not override an incorrect expectation.
+2026-11-30T08:44:11.6842884Z ##[group]Run python3 external.py --manifest examples/upstream-counter/manifest.json --revision 5e12d4a00f62edc2f6d0b8d72b154fc786dd64b7 --output evidence/ci-upstream-counter --source .work/upstream
+2026-11-30T08:44:11.6844130Z [36;1mpython3 external.py --manifest examples/upstream-counter/manifest.json --revision 5e12d4a00f62edc2f6d0b8d72b154fc786dd64b7 --output evidence/ci-upstream-counter --source .work/upstream[0m
+2026-11-30T08:44:11.6874560Z shell: /usr/bin/bash -e {0}
+2026-11-30T08:44:11.6874806Z ##[endgroup]
+2026-11-30T08:44:11.8487398Z building UserFixture.entrypoint at 5e12d4a00f62edc2f6d0b8d72b154fc786dd64b7
+2026-11-30T08:44:32.6125037Z 13/13 passed; report: /home/runner/work/lean-svm-check/lean-svm-check/evidence/ci-upstream-counter/report.json
+2026-11-30T08:44:32.6220278Z ##[group]Run python3 scripts/compiler_impact.py evidence/ci-compiler-patch
+2026-11-30T08:44:32.6220893Z [36;1mpython3 scripts/compiler_impact.py evidence/ci-compiler-patch[0m
+2026-11-30T08:44:32.6247021Z shell: /usr/bin/bash -e {0}
+2026-11-30T08:44:32.6247259Z ##[endgroup]
+2026-11-30T08:44:32.6787906Z {
+2026-11-30T08:44:32.6788852Z   "upstream_revision": "5e12d4a00f62edc2f6d0b8d72b154fc786dd64b7",
+2026-11-30T08:44:32.6789604Z   "runner_sha256": "a2d6066c81bd5b12a30971cf65a01192fadfffb6a57b8da157c7d5233f1287ec",
+2026-11-30T08:44:32.6790634Z   "fixture_sha256": "3517ad97a8c5f064c24e20801510616cb2b6c3290d675bff832f3fe7b60eec94",
+2026-11-30T08:44:32.6791118Z   "paired_cases": 771,
+2026-11-30T08:44:32.6791412Z   "passed_before": 765,
+2026-11-30T08:44:32.6791700Z   "passed_after": 771,
+2026-11-30T08:44:32.6791964Z   "compute_units": {
+2026-11-30T08:44:32.6792220Z     "increased": 0,
+2026-11-30T08:44:32.6792504Z     "decreased": 67,
+2026-11-30T08:44:32.6792764Z     "unchanged": 704,
+2026-11-30T08:44:32.6793275Z     "min_delta": -1,
+2026-11-30T08:44:32.6793688Z     "max_delta": 0
+2026-11-30T08:44:32.6794080Z   },
+2026-11-30T08:44:32.6794355Z   "artifacts": {
+2026-11-30T08:44:32.6794624Z     "arithmetic.so": {
+2026-11-30T08:44:32.6794899Z       "before": 2232,
+2026-11-30T08:44:32.6795382Z       "after": 2224,
+2026-11-30T08:44:32.6795726Z       "executed": true
+2026-11-30T08:44:32.6796020Z     },
+2026-11-30T08:44:32.6796287Z     "ceiling-probe.so": {
+2026-11-30T08:44:32.6796599Z       "before": 2200,
+2026-11-30T08:44:32.6796899Z       "after": 2192,
+2026-11-30T08:44:32.6797165Z       "executed": false
+2026-11-30T08:44:32.6797431Z     },
+2026-11-30T08:44:32.6797677Z     "memcmp.so": {
+2026-11-30T08:44:32.6797939Z       "before": 1440,
+2026-11-30T08:44:32.6798221Z       "after": 1440,
+2026-11-30T08:44:32.6798492Z       "executed": true
+2026-11-30T08:44:32.6798770Z     }
+2026-11-30T08:44:32.6799012Z   },
+2026-11-30T08:44:32.6799571Z   "limitation": "One recorded bounded corpus with a shared runner; not a universal performance guarantee."
+2026-11-30T08:44:32.6800352Z }
+2026-11-30T08:44:32.6873019Z ##[group]Run python3 check.py run --mode both --revision 1a7b89d57008e2e5cd60a1400cb9ba8dbf0cfc08 --output evidence/ci-upstream-fixed --upstream-examples
+2026-11-30T08:44:32.6874380Z [36;1mpython3 check.py run --mode both --revision 1a7b89d57008e2e5cd60a1400cb9ba8dbf0cfc08 --output evidence/ci-upstream-fixed --upstream-examples[0m
+2026-11-30T08:44:32.6876014Z [36;1mpython3 scripts/check_upstream_fixed.py evidence/ci-upstream-fixed[0m
+2026-11-30T08:44:32.6876765Z [36;1mpython3 scripts/check_scratch_reservation.py --checkout .work/upstream[0m
+2026-11-30T08:44:32.6877782Z [36;1mpython3 external.py --manifest examples/upstream-counter/manifest.json --revision 1a7b89d57008e2e5cd60a1400cb9ba8dbf0cfc08 --output evidence/ci-counter-fixed --source .work/upstream[0m
+2026-11-30T08:44:32.6878893Z [36;1mpython3 scripts/check_external_negative.py --revision 1a7b89d57008e2e5cd60a1400cb9ba8dbf0cfc08 --output evidence/ci-negative-fixed --source .work/upstream[0m
+2026-11-30T08:44:32.6880194Z [36;1mpython3 external.py --manifest examples/wide-mul-div/manifest.json --revision 1a7b89d57008e2e5cd60a1400cb9ba8dbf0cfc08 --output evidence/ci-wide-fixed --source .work/upstream[0m
+2026-11-30T08:44:32.6913120Z shell: /usr/bin/bash -e {0}
+2026-11-30T08:44:32.6913444Z ##[endgroup]
+2026-11-30T08:44:32.8634461Z building the pinned LiteSVM runner
+2026-11-30T08:44:33.0906487Z baseline: building Lean source, proofs, and native evaluator
+2026-11-30T08:45:11.1973151Z baseline: evaluating 771 fixtures in Lean and LiteSVM
+2026-11-30T08:45:17.9793596Z baseline: 573/771 fixtures passed; 198 failed
+2026-11-30T08:45:17.9830396Z fixed: building Lean source, proofs, and native evaluator
+2026-11-30T08:45:37.1920720Z fixed: evaluating 771 fixtures in Lean and LiteSVM
+2026-11-30T08:45:43.0141493Z fixed: 771/771 fixtures passed; 0 failed
+2026-11-30T08:45:43.0142943Z running upstream runtime tests; Rust comparisons explicitly disabled
+2026-11-30T08:45:49.4957823Z report: /home/runner/work/lean-svm-check/lean-svm-check/evidence/ci-upstream-fixed/REPORT.md
+2026-11-30T08:45:49.6241029Z Upstream 1a7b89d verified: 771/771 corrected-model cases and 8 examples; 198 baseline memcmp failures retained.
+2026-11-30T08:45:49.7986935Z Build completed successfully (34 jobs).
+2026-11-30T08:45:50.0926682Z PASS binary RHS
+2026-11-30T08:45:50.0927182Z PASS comparison RHS
+2026-11-30T08:45:50.0927601Z PASS store value
+2026-11-30T08:45:50.0927889Z PASS branch RHS
+2026-11-30T08:45:50.0928168Z PASS first-operand-only constant
+2026-11-30T08:45:50.0928958Z PASS unused constant
+2026-11-30T08:45:50.2715102Z building UserFixture.entrypoint at 1a7b89d57008e2e5cd60a1400cb9ba8dbf0cfc08
+2026-11-30T08:46:18.4588799Z 13/13 passed; report: /home/runner/work/lean-svm-check/lean-svm-check/evidence/ci-counter-fixed/report.json
+2026-11-30T08:46:18.6586886Z building UserFixture.entrypoint at 1a7b89d57008e2e5cd60a1400cb9ba8dbf0cfc08
+2026-11-30T08:46:22.1315799Z 11/12 passed; report: /home/runner/work/lean-svm-check/lean-svm-check/evidence/ci-negative-fixed/run/report.json
+2026-11-30T08:46:22.1857165Z Negative control passed: matching executions did not override an incorrect expectation.
+2026-11-30T08:46:22.3447487Z building UserFixture.entrypoint at 1a7b89d57008e2e5cd60a1400cb9ba8dbf0cfc08
+2026-11-30T08:46:25.5680007Z 6/6 passed; report: /home/runner/work/lean-svm-check/lean-svm-check/evidence/ci-wide-fixed/report.json
+2026-11-30T08:46:25.5773933Z ##[group]Run python3 check.py run --mode both --revision 3b8be71ca38256d53f7887c7329eec2fb3b0a83c --output evidence/ci-error-update --upstream-examples
+2026-11-30T08:46:25.5774718Z [36;1mpython3 check.py run --mode both --revision 3b8be71ca38256d53f7887c7329eec2fb3b0a83c --output evidence/ci-error-update --upstream-examples[0m
+2026-11-30T08:46:25.5775733Z [36;1mpython3 scripts/check_upstream_fixed.py evidence/ci-error-update --revision 3b8be71ca38256d53f7887c7329eec2fb3b0a83c[0m
+2026-11-30T08:46:25.5776248Z [36;1mpython3 scripts/check_scratch_reservation.py --checkout .work/upstream[0m
+2026-11-30T08:46:25.5776928Z [36;1mpython3 external.py --manifest examples/upstream-counter/manifest.json --revision 3b8be71ca38256d53f7887c7329eec2fb3b0a83c --output evidence/ci-counter-error-update --source .work/upstream[0m
+2026-11-30T08:46:25.5777837Z [36;1mpython3 scripts/check_external_negative.py --revision 3b8be71ca38256d53f7887c7329eec2fb3b0a83c --output evidence/ci-negative-error-update --source .work/upstream[0m
+2026-11-30T08:46:25.5778675Z [36;1mpython3 external.py --manifest examples/wide-mul-div/manifest.json --revision 3b8be71ca38256d53f7887c7329eec2fb3b0a83c --output evidence/ci-wide-error-update --source .work/upstream[0m
+2026-11-30T08:46:25.5803299Z shell: /usr/bin/bash -e {0}
+2026-11-30T08:46:25.5803509Z ##[endgroup]
+2026-11-30T08:46:25.7524956Z building the pinned LiteSVM runner
+2026-11-30T08:46:25.9294558Z baseline: building Lean source, proofs, and native evaluator
+2026-11-30T08:46:59.3052623Z baseline: evaluating 771 fixtures in Lean and LiteSVM
+2026-11-30T08:47:06.1384055Z baseline: 573/771 fixtures passed; 198 failed
+2026-11-30T08:47:06.1421763Z fixed: building Lean source, proofs, and native evaluator
+2026-11-30T08:47:25.7520274Z fixed: evaluating 771 fixtures in Lean and LiteSVM
+2026-11-30T08:47:31.0204502Z fixed: 771/771 fixtures passed; 0 failed
+2026-11-30T08:47:31.0207187Z running upstream runtime tests; Rust comparisons explicitly disabled
+2026-11-30T08:47:37.5423900Z report: /home/runner/work/lean-svm-check/lean-svm-check/evidence/ci-error-update/REPORT.md
+2026-11-30T08:47:37.6696142Z Upstream 3b8be71 verified: 771/771 corrected-model cases and 8 examples; 198 baseline memcmp failures retained.
+2026-11-30T08:47:37.8451288Z Build completed successfully (34 jobs).
+2026-11-30T08:47:38.1376749Z PASS binary RHS
+2026-11-30T08:47:38.1377297Z PASS comparison RHS
+2026-11-30T08:47:38.1377780Z PASS store value
+2026-11-30T08:47:38.1378105Z PASS branch RHS
+2026-11-30T08:47:38.1378401Z PASS first-operand-only constant
+2026-11-30T08:47:38.1378763Z PASS unused constant
+2026-11-30T08:47:38.3106850Z building UserFixture.entrypoint at 3b8be71ca38256d53f7887c7329eec2fb3b0a83c
+2026-11-30T08:48:01.1285374Z 13/13 passed; report: /home/runner/work/lean-svm-check/lean-svm-check/evidence/ci-counter-error-update/report.json
+2026-11-30T08:48:01.3211310Z building UserFixture.entrypoint at 3b8be71ca38256d53f7887c7329eec2fb3b0a83c
+2026-11-30T08:48:04.6423986Z 11/12 passed; report: /home/runner/work/lean-svm-check/lean-svm-check/evidence/ci-negative-error-update/run/report.json
+2026-11-30T08:48:04.6495696Z Negative control passed: matching executions did not override an incorrect expectation.
+2026-11-30T08:48:04.8009766Z building UserFixture.entrypoint at 3b8be71ca38256d53f7887c7329eec2fb3b0a83c
+2026-11-30T08:48:07.8688419Z 6/6 passed; report: /home/runner/work/lean-svm-check/lean-svm-check/evidence/ci-wide-error-update/report.json
+2026-11-30T08:48:07.8779816Z ##[group]Run python3 scripts/check_error_propagation.py --output evidence/ci-error-propagation --source .work/upstream
+2026-11-30T08:48:07.8780713Z [36;1mpython3 scripts/check_error_propagation.py --output evidence/ci-error-propagation --source .work/upstream[0m
+2026-11-30T08:48:07.8809282Z shell: /usr/bin/bash -e {0}
+2026-11-30T08:48:07.8809512Z ##[endgroup]
+2026-11-30T08:48:08.1115142Z building UserFixture.entrypoint at 1a7b89d57008e2e5cd60a1400cb9ba8dbf0cfc08
+2026-11-30T08:48:28.5577274Z 11/21 passed; report: /home/runner/work/lean-svm-check/lean-svm-check/evidence/ci-error-propagation/error-helpers-1a7b89d/report.json
+2026-11-30T08:48:28.7248593Z building UserFixture.entrypoint at 1a7b89d57008e2e5cd60a1400cb9ba8dbf0cfc08
+2026-11-30T08:48:31.8999650Z 17/17 passed; report: /home/runner/work/lean-svm-check/lean-svm-check/evidence/ci-error-propagation/error-loop-1a7b89d/report.json
+2026-11-30T08:48:32.1032859Z building UserFixture.entrypoint at 3b8be71ca38256d53f7887c7329eec2fb3b0a83c
+2026-11-30T08:48:53.8013736Z 21/21 passed; report: /home/runner/work/lean-svm-check/lean-svm-check/evidence/ci-error-propagation/error-helpers-3b8be71/report.json
+2026-11-30T08:48:53.9594272Z building UserFixture.entrypoint at 3b8be71ca38256d53f7887c7329eec2fb3b0a83c
+2026-11-30T08:48:57.1319798Z 17/17 passed; report: /home/runner/work/lean-svm-check/lean-svm-check/evidence/ci-error-propagation/error-loop-3b8be71/report.json
+2026-11-30T08:48:57.1463799Z Verified: helper errors 11/21 before, 21/21 after; recursive-loop controls 17/17 at both revisions.
+2026-11-30T08:48:57.1554560Z ##[group]Run python3 scripts/ceiling_fixtures.py --check
+2026-11-30T08:48:57.1555109Z [36;1mpython3 scripts/ceiling_fixtures.py --check[0m
+2026-11-30T08:48:57.1556395Z [36;1mpython3 check.py run --mode baseline --revision dd409de0246dbf6ca132a1c615575f659d00e64c --output evidence/ci-dd409de --upstream-examples[0m
+2026-11-30T08:48:57.1557152Z [36;1mpython3 scripts/check_native_memcmp.py evidence/ci-dd409de[0m
+2026-11-30T08:48:57.1557635Z [36;1mpython3 scripts/check_current_upstream.py --output evidence/ci-current-dd409de --source .work/upstream[0m
+2026-11-30T08:48:57.1584443Z shell: /usr/bin/bash -e {0}
+2026-11-30T08:48:57.1584673Z ##[endgroup]
+2026-11-30T08:48:57.1882674Z 155 ceiling fixtures match the integer reference.
+2026-11-30T08:48:57.3583852Z building the pinned LiteSVM runner
+2026-11-30T08:48:57.5350628Z baseline: building Lean source, proofs, and native evaluator
+2026-11-30T08:50:03.2804099Z baseline: evaluating 771 fixtures in Lean and LiteSVM
+2026-11-30T08:50:08.6524689Z baseline: 771/771 fixtures passed; 0 failed
+2026-11-30T08:50:08.6526521Z running upstream runtime tests; Rust comparisons explicitly disabled
+2026-11-30T08:50:16.0694145Z report: /home/runner/work/lean-svm-check/lean-svm-check/evidence/ci-dd409de/REPORT.md
+2026-11-30T08:50:16.1638634Z Verified dd409de: 771 native-model cases and 10 upstream runtime groups.
+2026-11-30T08:50:16.3573227Z building UserFixture.entrypoint at dd409de0246dbf6ca132a1c615575f659d00e64c
+2026-11-30T08:51:15.4674532Z 19/19 passed; report: /home/runner/work/lean-svm-check/lean-svm-check/evidence/ci-current-dd409de/upstream-counter-exact/report.json
+2026-11-30T08:51:15.6818352Z building UserFixture.entrypoint at dd409de0246dbf6ca132a1c615575f659d00e64c
+2026-11-30T08:51:19.0540979Z 21/21 passed; report: /home/runner/work/lean-svm-check/lean-svm-check/evidence/ci-current-dd409de/error-helpers/report.json
+2026-11-30T08:51:19.2517266Z building UserFixture.entrypoint at dd409de0246dbf6ca132a1c615575f659d00e64c
+2026-11-30T08:51:22.4219298Z 17/17 passed; report: /home/runner/work/lean-svm-check/lean-svm-check/evidence/ci-current-dd409de/error-loop/report.json
+2026-11-30T08:51:22.5802621Z building UserFixture.entrypoint at dd409de0246dbf6ca132a1c615575f659d00e64c
+2026-11-30T08:51:25.6521775Z 6/6 passed; report: /home/runner/work/lean-svm-check/lean-svm-check/evidence/ci-current-dd409de/wide-mul-div/report.json
+2026-11-30T08:51:25.8137219Z building UserFixture.entrypoint at dd409de0246dbf6ca132a1c615575f659d00e64c
+2026-11-30T08:51:29.9461891Z 155/155 passed; report: /home/runner/work/lean-svm-check/lean-svm-check/evidence/ci-current-dd409de/mul-div-ceil/report.json
+2026-11-30T08:51:30.1401970Z building UserFixture.entrypoint at dd409de0246dbf6ca132a1c615575f659d00e64c
+2026-11-30T08:51:33.2640932Z 12/12 passed; report: /home/runner/work/lean-svm-check/lean-svm-check/evidence/ci-current-dd409de/capped-counter/report.json
+2026-11-30T08:51:33.4542781Z building UserFixture.entrypoint at dd409de0246dbf6ca132a1c615575f659d00e64c
+2026-11-30T08:51:34.6184028Z 11/12 passed; report: /home/runner/work/lean-svm-check/lean-svm-check/evidence/ci-current-dd409de/negative/run/report.json
+2026-11-30T08:51:34.6697047Z Negative control passed: matching executions did not override an incorrect expectation.
+2026-11-30T08:51:35.2188887Z Verified 230 external fixtures, six allocator checks, and the negative control.
+2026-11-30T08:51:35.2282966Z ##[group]Run python3 scripts/check_loop_join.py --output evidence/ci-loop-join --source .work/upstream
+2026-11-30T08:51:35.2283794Z [36;1mpython3 scripts/check_loop_join.py --output evidence/ci-loop-join --source .work/upstream[0m
+2026-11-30T08:51:35.2317326Z shell: /usr/bin/bash -e {0}
+2026-11-30T08:51:35.2317652Z ##[endgroup]
+2026-11-30T08:51:35.3831427Z checking loop join at 1a7b89d
+2026-11-30T08:51:55.0538774Z checking loop join at 3b8be71
+2026-11-30T08:52:08.7575817Z checking loop join at dd409de
+2026-11-30T08:52:49.4063667Z Verified join width: 1 before, 2 after, 2 at dd409de.
+2026-11-30T08:52:49.4157689Z ##[group]Run python3 scripts/sha256_fixtures.py --check
+2026-11-30T08:52:49.4158163Z [36;1mpython3 scripts/sha256_fixtures.py --check[0m
+2026-11-30T08:52:49.4158677Z [36;1mpython3 scripts/check_sha256.py --output evidence/ci-sha256 --source .work/upstream[0m
+2026-11-30T08:52:49.4195172Z shell: /usr/bin/bash -e {0}
+2026-11-30T08:52:49.4195695Z ##[endgroup]
+2026-11-30T08:52:49.4634485Z Verified 154 SHA-256 fixture expectations.
+2026-11-30T08:52:49.6596411Z building UserFixture.entrypoint at dd409de0246dbf6ca132a1c615575f659d00e64c
+2026-11-30T08:52:53.8392321Z 154/154 passed; report: /home/runner/work/lean-svm-check/lean-svm-check/evidence/ci-sha256/positive/report.json
+2026-11-30T08:52:54.0441376Z building UserFixture.entrypoint at dd409de0246dbf6ca132a1c615575f659d00e64c
+2026-11-30T08:52:56.2164285Z 153/154 passed; report: /home/runner/work/lean-svm-check/lean-svm-check/evidence/ci-sha256/negative/report.json
+2026-11-30T08:52:56.2796980Z Verified 154 SHA-256 cases and exactly one rejected incorrect digest.
+2026-11-30T08:52:56.2888690Z ##[group]Run python3 scripts/account_fixtures.py --check
+2026-11-30T08:52:56.2889162Z [36;1mpython3 scripts/account_fixtures.py --check[0m
+2026-11-30T08:52:56.2889721Z [36;1mpython3 scripts/check_accounts.py --output evidence/ci-accounts --source .work/upstream[0m
+2026-11-30T08:52:56.2921496Z shell: /usr/bin/bash -e {0}
+2026-11-30T08:52:56.2921738Z ##[endgroup]
+2026-11-30T08:52:56.3352976Z 41 account fixtures
+2026-11-30T08:52:56.5258186Z Building account model and compiled entrypoint
+2026-11-30T08:53:55.3705845Z 41/41 passed; report: /home/runner/work/lean-svm-check/lean-svm-check/evidence/ci-accounts/positive/report.json
+2026-11-30T08:53:55.5866968Z Building account model and compiled entrypoint
+2026-11-30T08:53:56.6020899Z 0/1 passed; report: /home/runner/work/lean-svm-check/lean-svm-check/evidence/ci-accounts/wrong-expectation/report.json
+2026-11-30T08:53:56.8010740Z Building account model and compiled entrypoint
+2026-11-30T08:53:57.8307323Z 0/2 passed; report: /home/runner/work/lean-svm-check/lean-svm-check/evidence/ci-accounts/runtime-faults/report.json
+2026-11-30T08:53:57.8811051Z {
+2026-11-30T08:53:57.8812110Z   "format": "lean-svm-check/account-suite-v1",
+2026-11-30T08:53:57.8812746Z   "status": "passed",
+2026-11-30T08:53:57.8813333Z   "upstream_revision": "dd409de0246dbf6ca132a1c615575f659d00e64c",
+2026-11-30T08:53:57.8814016Z   "positive_cases": 41,
+2026-11-30T08:53:57.8814313Z   "wrong_expectation_detected": true,
+2026-11-30T08:53:57.8814652Z   "raw_runtime_faults_detected": 2,
+2026-11-30T08:53:57.8815575Z   "scope": "One/two writable data accounts; up to three distinct accounts including preserved extras. No CPI or executable-account loader model.",
+2026-11-30T08:53:57.8816274Z   "reports": {
+2026-11-30T08:53:57.8816711Z     "positive/report.json": "02a928ee104972f9d2ebea1a97fe357468c9df7e44337f368c0a7db429f084d3",
+2026-11-30T08:53:57.8817395Z     "wrong-expectation/report.json": "2463ae0e1c7c4c6229f3004ae910aedd7faed47490f492fb946ec36afd702656",
+2026-11-30T08:53:57.8818109Z     "runtime-faults/report.json": "b462c3929b4807e389d6a40dc4147b27a5065079bf4a3e119621ba57f754d6a7"
+2026-11-30T08:53:57.8818580Z   }
+2026-11-30T08:53:57.8818816Z }
+2026-11-30T08:53:57.8904659Z ##[group]Run git clone https://github.com/MidTermDev/lean-Solana-client .work/lean-solana-client
+2026-11-30T08:53:57.8905627Z [36;1mgit clone https://github.com/MidTermDev/lean-Solana-client .work/lean-solana-client[0m
+2026-11-30T08:53:57.8906198Z [36;1mgit -C .work/lean-solana-client checkout --detach 496af7456abcf56e7a470251a87cf042de4913b5[0m
+2026-11-30T08:53:57.8906839Z [36;1mpython3 scripts/check_runtime_matrix.py --accounts-suite evidence/ci-accounts --runtime-source .work/lean-solana-client --output evidence/ci-runtime-matrix[0m
+2026-11-30T08:53:57.8934264Z shell: /usr/bin/bash -e {0}
+2026-11-30T08:53:57.8934517Z ##[endgroup]
+2026-11-30T08:53:57.8991396Z Cloning into '.work/lean-solana-client'...
+2026-11-30T08:53:58.2768557Z HEAD is now at 496af74 Cross-program invocation: Lean programs call the real SPL token programs
+2026-11-30T08:54:00.3821415Z 41/41 passed; report: /home/runner/work/lean-svm-check/lean-svm-check/evidence/ci-runtime-matrix/positive/REPORT.md
+2026-11-30T08:54:02.2797410Z 0/1 passed; report: /home/runner/work/lean-svm-check/lean-svm-check/evidence/ci-runtime-matrix/wrong-expectation/REPORT.md
+2026-11-30T08:54:04.1486957Z 0/2 passed; report: /home/runner/work/lean-svm-check/lean-svm-check/evidence/ci-runtime-matrix/runtime-faults/REPORT.md
+2026-11-30T08:54:04.1654662Z Runtime matrix: 41 positives, one wrong expectation, two raw-fault controls verified; /home/runner/work/lean-svm-check/lean-svm-check/evidence/ci-runtime-matrix
+2026-11-30T08:54:04.1765008Z ##[group]Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+2026-11-30T08:54:04.1765628Z with:
+2026-11-30T08:54:04.1765805Z   name: conformance-evidence
+2026-11-30T08:54:04.1767305Z   path: evidence/ci-reference
+evidence/ci-candidate
+evidence/ci-compiler-patch
+evidence/ci-external-counter
+evidence/ci-external-negative
+evidence/ci-upstream-counter
+evidence/ci-upstream-fixed
+evidence/ci-counter-fixed
+evidence/ci-negative-fixed
+evidence/ci-wide-fixed
+evidence/ci-error-update
+evidence/ci-counter-error-update
+evidence/ci-negative-error-update
+evidence/ci-wide-error-update
+evidence/ci-error-propagation
+evidence/ci-dd409de
+evidence/ci-current-dd409de
+evidence/ci-loop-join
+evidence/ci-sha256
+evidence/ci-accounts
+evidence/ci-runtime-matrix
+
+2026-11-30T08:54:04.1768858Z   if-no-files-found: warn
+2026-11-30T08:54:04.1769050Z   compression-level: 6
+2026-11-30T08:54:04.1769236Z   overwrite: false
+2026-11-30T08:54:04.1769410Z   include-hidden-files: false
+2026-11-30T08:54:04.1769622Z ##[endgroup]
+2026-11-30T08:54:04.3188136Z (node:28456) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-11-30T08:54:04.3194783Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-11-30T08:54:04.6083992Z Multiple search paths detected. Calculating the least common ancestor of all paths
+2026-11-30T08:54:04.6094570Z The least common ancestor is /home/runner/work/lean-svm-check/lean-svm-check/evidence. This will be the root directory of the artifact
+2026-11-30T08:54:04.6096114Z With the provided path, there will be 836 files uploaded
+2026-11-30T08:54:04.6096680Z Artifact name is valid!
+2026-11-30T08:54:04.6096956Z Root directory input is valid!
+2026-11-30T08:54:04.8970433Z Beginning upload of artifact content to blob storage
+2026-11-30T08:54:05.4891704Z (node:28456) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-11-30T08:54:05.6209630Z Uploaded bytes 1915645
+2026-11-30T08:54:05.6390138Z Finished uploading artifact content to blob storage!
+2026-11-30T08:54:05.6391325Z SHA256 digest of uploaded artifact zip is b0aa2949396edbdc16a606d2548825c3ebea5e1e996f3ab8308d0a88464f43af
+2026-11-30T08:54:05.6392007Z Finalizing artifact upload
+2026-11-30T08:54:06.0107388Z Artifact conformance-evidence.zip successfully finalized. Artifact ID 15360467628
+2026-11-30T08:54:06.0108311Z Artifact conformance-evidence has been successfully uploaded! Final size is 1915645 bytes. Artifact ID is 15360467628
+2026-11-30T08:54:06.0114654Z Artifact download URL: https://github.com/TheTradoor/lean-svm-check/actions/runs/46382546780/artifacts/15360467628
+2026-11-30T08:54:06.0358278Z Post job cleanup.
+2026-11-30T08:54:06.1099223Z [command]/usr/bin/git version
+2026-11-30T08:54:06.1166159Z git version 2.56.1
+2026-11-30T08:54:06.1214435Z Temporarily overriding HOME='/home/runner/work/_temp/13d1c336-69be-407c-9fba-d3f0086bf022' before making global git config changes
+2026-11-30T08:54:06.1215757Z Adding repository directory to the temporary git global config as a safe directory
+2026-11-30T08:54:06.1216555Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/lean-svm-check/lean-svm-check
+2026-11-30T08:54:06.1264459Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-11-30T08:54:06.1318436Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-11-30T08:54:06.1686818Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-11-30T08:54:06.1694663Z http.https://github.com/.extraheader
+2026-11-30T08:54:06.1707348Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-11-30T08:54:06.1749004Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-11-30T08:54:06.2088565Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-30T08:54:06.2116465Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-11-30T08:54:06.2391996Z Cleaning up orphan processes
+2026-11-30T08:54:06.2679107Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@11d5960a326750d5838078e36cf38b85af677262, actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
+

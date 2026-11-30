@@ -1,0 +1,38 @@
+{
+  "cases": {
+    "native": 771,
+    "sha256": 154,
+    "upstream_counter": 19
+  },
+  "finished_at": "2026-11-26T19:44:02.578559+00:00",
+  "format": "lean-svm-check/reproduction-v1",
+  "independent_developer_pilot": false,
+  "negative_control": {
+    "expected_failures": 1,
+    "observed_failures": 1
+  },
+  "preflight": {
+    "network": "The build needs GitHub and the Cargo registry. Preflight does not test network access.",
+    "problems": [],
+    "status": "passed",
+    "versions": {
+      "cargo": "cargo 1.95.0 (f2d3ce0bd 2026-03-21)",
+      "cc": "cc (Debian 14.2.0-19) 14.2.0",
+      "git": "git version 2.56.1",
+      "lake": "Lake version 5.0.0-src+611c117 (Lean version 4.36.0)",
+      "lean": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+      "machine": "x86_64",
+      "python": "3.12.14",
+      "rustc": "rustc 1.95.0 (59807616e 2026-04-14)",
+      "system": "Linux"
+    }
+  },
+  "reports": {
+    "counter/report.json": "33bd759ea85aae973fc2d0fb5e7fa6dd88ac386781004a38aaf14e0e8afd2215",
+    "native/report.json": "622c7bdc3b22beede77a4dc38fefb1c4c653912abc565600d7b62331a13cd03b",
+    "sha256/report.json": "15c31a5125148fb48c308766033ee61af558642dfd832cefd7fa2a5ae9c50f50"
+  },
+  "started_at": "2026-11-26T19:41:59.119022+00:00",
+  "status": "passed",
+  "upstream_revision": "dd409de0246dbf6ca132a1c615575f659d00e64c"
+}

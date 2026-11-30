@@ -1,0 +1,17 @@
+   Compiling svm-runner v0.1.0 (/workspace/scratch/5916942a9707/lean-svm-check/.work/upstream/svm-runner)
+    Finished `release` profile [optimized] target(s) in 5.43s
+     Running `/workspace/scratch/5916942a9707/toolchains/cargo-target/release/svm-runner --skip-rust-benchmarks`
+==================================================================================
+  lean-svm Full LiteSVM Verification & CU Benchmarks (SPL Token + Token-2022)
+==================================================================================
+[PASS] Noop         | .so =    352 B | CUs =     2
+[PASS] Counter      | .so =   1016 B | CUs: init=25, inc=30, add=32
+[PASS] Vault        | .so =   1976 B | CUs =   168 (incl. 100 CU sol_log_)
+[PASS] HashCheck    | .so =   1744 B | CUs =   395 (sha256 + clock + log)
+[PASS] AMM (SPL+2022)| .so =  11792 B | CUs: init=132, addLiq=4563, swap=4561, remLiq=4569
+[PASS] Lending      | .so =  14512 B | CUs: init=301, dep=1659, bor=3384, liq=4862, rep=3280
+[PASS] DutchAuction | .so =   7024 B | CUs: create=3090, buyNow=4600
+[PASS] BondingCurve | .so =   8304 B | CUs: init=101, buy=5007, sell=3741
+[SKIP] Rust comparison benchmarks (explicitly disabled)
+  All 8 example runtime tests passed.
+==================================================================================

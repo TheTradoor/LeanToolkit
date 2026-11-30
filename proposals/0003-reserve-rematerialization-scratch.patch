@@ -1,0 +1,15 @@
+diff --git a/LeanSVM/Compiler/RegAlloc.lean b/LeanSVM/Compiler/RegAlloc.lean
+index 6da90d9..ecfcf14 100644
+--- a/LeanSVM/Compiler/RegAlloc.lean
++++ b/LeanSVM/Compiler/RegAlloc.lean
+@@ -441,7 +441,9 @@ def allocateRegisters (f : Func) : AllocResult :=
+   let callee := #[SBPF.Reg.r6, SBPF.Reg.r7, SBPF.Reg.r8, SBPF.Reg.r9]
+   let callerFull := #[SBPF.Reg.r1, SBPF.Reg.r2, SBPF.Reg.r3, SBPF.Reg.r4, SBPF.Reg.r5]
+   let (locs1, stack1, spills1) := runLinearScan intervals callerFull callee f.stackAllocBytes
+-  if spills1 == 0 then
++  -- CodeGen also uses r5 to materialize constants, even when no values spill.
++  -- Keep live allocations out of that scratch register in either case.
++  if spills1 == 0 && rematConsts.isEmpty then
+     { locs := addImmLocs locs1, orderedBlocks := ordered, totalStackBytes := stack1, spillCount := 0, usesScratch := false }
+   else
+     let callerSpill := #[SBPF.Reg.r1, SBPF.Reg.r2, SBPF.Reg.r3, SBPF.Reg.r4]

@@ -1,0 +1,7 @@
+Build completed successfully (38 jobs).
+PASS binary RHS
+PASS comparison RHS
+PASS store value
+PASS branch RHS
+PASS first-operand-only constant
+PASS unused constant

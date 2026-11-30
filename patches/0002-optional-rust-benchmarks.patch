@@ -1,0 +1,58 @@
+diff --git a/scripts/build-and-test.sh b/scripts/build-and-test.sh
+index 69be40a..f8bb269 100755
+--- a/scripts/build-and-test.sh
++++ b/scripts/build-and-test.sh
+@@ -17,6 +17,7 @@ lake exe lean-svm build Examples.BondingCurve Examples.BondingCurve.entrypoint -
+ 
+ echo "=== 3. Compile hand-rolled #![no_std] Rust baselines (if Solana platform-tools installed) ==="
+ SOLANA_TOOLS="${SOLANA_TOOLS:-$HOME/.cache/solana/v1.58/platform-tools}"
++RUNNER_ARGS=()
+ if [ -x "$SOLANA_TOOLS/rust/bin/rustc" ]; then
+   mkdir -p build/rust
+   for name in noop counter vault dutch_auction; do
+@@ -29,7 +30,10 @@ if [ -x "$SOLANA_TOOLS/rust/bin/rustc" ]; then
+       -C link-arg=--no-rosegment -C link-arg=-z -C link-arg=notext \
+       "$dir/src/lib.rs" -o "build/rust/rust_${name}.so"
+   done
++else
++  echo "[SKIP] Rust comparisons: Solana platform-tools are not installed"
++  RUNNER_ARGS+=(--skip-rust-benchmarks)
+ fi
+ 
+ echo "=== 4. Execute all programs & benchmarks on real LiteSVM (Agave 3.1.3) ==="
+-cargo run --manifest-path svm-runner/Cargo.toml --release
++cargo run --locked --manifest-path svm-runner/Cargo.toml --release -- "${RUNNER_ARGS[@]}"
+diff --git a/svm-runner/src/main.rs b/svm-runner/src/main.rs
+index 200ed8f..7c9dc92 100644
+--- a/svm-runner/src/main.rs
++++ b/svm-runner/src/main.rs
+@@ -875,6 +875,15 @@ fn bench_vs_rust() {
+ }
+ 
+ fn main() {
++    let args: Vec<String> = std::env::args().skip(1).collect();
++    let skip_rust = match args.as_slice() {
++        [] => false,
++        [flag] if flag == "--skip-rust-benchmarks" => true,
++        _ => {
++            eprintln!("usage: svm-runner [--skip-rust-benchmarks]");
++            std::process::exit(2);
++        }
++    };
+     println!("==================================================================================");
+     println!("  lean-svm Full LiteSVM Verification & CU Benchmarks (SPL Token + Token-2022)");
+     println!("==================================================================================");
+@@ -886,7 +895,11 @@ fn main() {
+     test_lending();
+     test_dutch_auction();
+     test_bonding_curve();
+-    bench_vs_rust();
+-    println!("  ALL 8 FORMALLY VERIFIED LEAN 4 PROGRAMS + HEAD-TO-HEAD RUST BENCHMARKS PASSED!");
++    if skip_rust {
++        println!("[SKIP] Rust comparison benchmarks (explicitly disabled)");
++    } else {
++        bench_vs_rust();
++    }
++    println!("  All 8 example runtime tests passed.");
+     println!("==================================================================================");
+ }

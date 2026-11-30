@@ -1,0 +1,8 @@
+[lean-svm] Compiled Conformance.arithmeticEntry (sBPF v0)
+  instructions : 236 (helpers: 3)
+  .text size   : 1888 bytes
+  .rodata size : 0 bytes
+  stack frame  : 8 bytes (spills: 0)
+  heap alloc   : 0 bytes (zero-allocation)
+  ELF .so size : 2224 bytes
+  output       : /workspace/scratch/5916942a9707/lean-svm-check/evidence/upstream-1a7b89d/baseline/programs/arithmetic.so

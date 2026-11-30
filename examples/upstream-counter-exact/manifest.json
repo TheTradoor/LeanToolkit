@@ -1,0 +1,722 @@
+{
+  "format": "lean-svm-check/external-v1",
+  "source": "UserFixture.lean",
+  "entrypoint": "UserFixture.entrypoint",
+  "fixtures": [
+    {
+      "id": "counter-exact/init",
+      "data": [
+        0
+      ],
+      "state": [
+        40,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "writable": true,
+      "expected": {
+        "code": 0,
+        "data": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "lamports": 2000000
+      }
+    },
+    {
+      "id": "counter-exact/increment",
+      "data": [
+        1
+      ],
+      "state": [
+        40,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "writable": true,
+      "expected": {
+        "code": 0,
+        "data": [
+          41,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "lamports": 2000000
+      }
+    },
+    {
+      "id": "counter-exact/add",
+      "data": [
+        2,
+        5,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "state": [
+        40,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "writable": true,
+      "expected": {
+        "code": 0,
+        "data": [
+          45,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "lamports": 2000000
+      }
+    },
+    {
+      "id": "counter-exact/zero-delta",
+      "data": [
+        2,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "state": [
+        40,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "writable": true,
+      "expected": {
+        "code": 0,
+        "data": [
+          40,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "lamports": 2000000
+      }
+    },
+    {
+      "id": "counter-exact/maximum-result",
+      "data": [
+        2,
+        215,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255
+      ],
+      "state": [
+        40,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "writable": true,
+      "expected": {
+        "code": 0,
+        "data": [
+          255,
+          255,
+          255,
+          255,
+          255,
+          255,
+          255,
+          255
+        ],
+        "lamports": 2000000
+      }
+    },
+    {
+      "id": "counter-exact/increment-overflow",
+      "data": [
+        1
+      ],
+      "state": [
+        255,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255
+      ],
+      "writable": true,
+      "expected": {
+        "code": 103079215104,
+        "data": [
+          255,
+          255,
+          255,
+          255,
+          255,
+          255,
+          255,
+          255
+        ],
+        "lamports": 2000000
+      }
+    },
+    {
+      "id": "counter-exact/add-overflow",
+      "data": [
+        2,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255
+      ],
+      "state": [
+        40,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "writable": true,
+      "expected": {
+        "code": 103079215104,
+        "data": [
+          40,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "lamports": 2000000
+      }
+    },
+    {
+      "id": "counter-exact/read-only",
+      "data": [
+        1
+      ],
+      "state": [
+        40,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "writable": false,
+      "expected": {
+        "code": 17179869184,
+        "data": [
+          40,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "lamports": 2000000
+      }
+    },
+    {
+      "id": "counter-exact/empty-instruction",
+      "data": [],
+      "state": [
+        40,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "writable": true,
+      "expected": {
+        "code": 12884901888,
+        "data": [
+          40,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "lamports": 2000000
+      }
+    },
+    {
+      "id": "counter-exact/short-add",
+      "data": [
+        2,
+        1
+      ],
+      "state": [
+        40,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "writable": true,
+      "expected": {
+        "code": 12884901888,
+        "data": [
+          40,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "lamports": 2000000
+      }
+    },
+    {
+      "id": "counter-exact/invalid-operation",
+      "data": [
+        255
+      ],
+      "state": [
+        40,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "writable": true,
+      "expected": {
+        "code": 12884901888,
+        "data": [
+          40,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "lamports": 2000000
+      }
+    },
+    {
+      "id": "counter-exact/short-state",
+      "data": [
+        1
+      ],
+      "state": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "writable": true,
+      "expected": {
+        "code": 17179869184,
+        "data": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "lamports": 2000000
+      }
+    },
+    {
+      "id": "counter-exact/trailing-instruction",
+      "data": [
+        1,
+        255
+      ],
+      "state": [
+        40,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "writable": true,
+      "expected": {
+        "code": 0,
+        "data": [
+          41,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "lamports": 2000000
+      }
+    },
+    {
+      "id": "counter-exact/reject-size/0",
+      "data": [
+        1
+      ],
+      "state": [],
+      "writable": true,
+      "expected": {
+        "code": 17179869184,
+        "data": [],
+        "lamports": 2000000
+      }
+    },
+    {
+      "id": "counter-exact/reject-size/1",
+      "data": [
+        1
+      ],
+      "state": [
+        165
+      ],
+      "writable": true,
+      "expected": {
+        "code": 17179869184,
+        "data": [
+          165
+        ],
+        "lamports": 2000000
+      }
+    },
+    {
+      "id": "counter-exact/reject-size/7",
+      "data": [
+        1
+      ],
+      "state": [
+        165,
+        165,
+        165,
+        165,
+        165,
+        165,
+        165
+      ],
+      "writable": true,
+      "expected": {
+        "code": 17179869184,
+        "data": [
+          165,
+          165,
+          165,
+          165,
+          165,
+          165,
+          165
+        ],
+        "lamports": 2000000
+      }
+    },
+    {
+      "id": "counter-exact/reject-size/9",
+      "data": [
+        1
+      ],
+      "state": [
+        165,
+        165,
+        165,
+        165,
+        165,
+        165,
+        165,
+        165,
+        165
+      ],
+      "writable": true,
+      "expected": {
+        "code": 17179869184,
+        "data": [
+          165,
+          165,
+          165,
+          165,
+          165,
+          165,
+          165,
+          165,
+          165
+        ],
+        "lamports": 2000000
+      }
+    },
+    {
+      "id": "counter-exact/reject-size/16",
+      "data": [
+        1
+      ],
+      "state": [
+        165,
+        165,
+        165,
+        165,
+        165,
+        165,
+        165,
+        165,
+        165,
+        165,
+        165,
+        165,
+        165,
+        165,
+        165,
+        165
+      ],
+      "writable": true,
+      "expected": {
+        "code": 17179869184,
+        "data": [
+          165,
+          165,
+          165,
+          165,
+          165,
+          165,
+          165,
+          165,
+          165,
+          165,
+          165,
+          165,
+          165,
+          165,
+          165,
+          165
+        ],
+        "lamports": 2000000
+      }
+    },
+    {
+      "id": "counter-exact/reject-size/64",
+      "data": [
+        1
+      ],
+      "state": [
+        165,
+        165,
+        165,
+        165,
+        165,
+        165,
+        165,
+        165,
+        165,
+        165,
+        165,
+        165,
+        165,
+        165,
+        165,
+        165,
+        165,
+        165,
+        165,
+        165,
+        165,
+        165,
+        165,
+        165,
+        165,
+        165,
+        165,
+        165,
+        165,
+        165,
+        165,
+        165,
+        165,
+        165,
+        165,
+        165,
+        165,
+        165,
+        165,
+        165,
+        165,
+        165,
+        165,
+        165,
+        165,
+        165,
+        165,
+        165,
+        165,
+        165,
+        165,
+        165,
+        165,
+        165,
+        165,
+        165,
+        165,
+        165,
+        165,
+        165,
+        165,
+        165,
+        165,
+        165
+      ],
+      "writable": true,
+      "expected": {
+        "code": 17179869184,
+        "data": [
+          165,
+          165,
+          165,
+          165,
+          165,
+          165,
+          165,
+          165,
+          165,
+          165,
+          165,
+          165,
+          165,
+          165,
+          165,
+          165,
+          165,
+          165,
+          165,
+          165,
+          165,
+          165,
+          165,
+          165,
+          165,
+          165,
+          165,
+          165,
+          165,
+          165,
+          165,
+          165,
+          165,
+          165,
+          165,
+          165,
+          165,
+          165,
+          165,
+          165,
+          165,
+          165,
+          165,
+          165,
+          165,
+          165,
+          165,
+          165,
+          165,
+          165,
+          165,
+          165,
+          165,
+          165,
+          165,
+          165,
+          165,
+          165,
+          165,
+          165,
+          165,
+          165,
+          165,
+          165
+        ],
+        "lamports": 2000000
+      }
+    }
+  ]
+}

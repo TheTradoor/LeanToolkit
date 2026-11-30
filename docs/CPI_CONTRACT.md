@@ -1,0 +1,56 @@
+# Bounded caller/callee CPI
+
+Status: implemented on the pinned sBPF v3 profile. See `examples/cpi/README.md` and
+`docs/SBPF_V3.md` for commands and the native privilege-fault limitation.
+
+The implementation uses upstream `0b534f9` and a separate `cpi-v1` report
+contract. `SvmState.cpiHandler` provides a native callee-model hook at that pin.
+`sysInvokeSignedC` decodes the invocation and limits writeback, but this does not
+by itself establish equivalence to Agave's signer, owner, or privilege checks.
+Those checks must be explicit in the bounded model and verified against runtime.
+
+## Programs and observations
+
+Use a small caller and a small callee, with sources, compilation logs, binaries,
+and hashes retained for both. Load the callee as an actual executable program
+through LiteSVM's program loader. Do not bypass the account adapter's rejection
+of arbitrary executable-account fixtures or pretend those fixtures are programs.
+
+The caller owns one counter account and the callee owns a second. The caller's
+operation records an attempt, calls the callee to add an unsigned amount, and
+records completion only on success. Explicit fixture expectations define both
+final counters and all unchanged metadata before execution. One caller mode
+returns a deliberate error after a successful CPI. One callee mode writes then
+returns a deliberate error. Both must produce the appropriate transaction-level
+rollback in the runtime and native observations.
+
+The native model must specify the callee operation independently of fixture
+expected outputs. It must bind the callee identity and implement the chosen
+account order, signer propagation, ownership checks, and writable privileges.
+Record the handler's source/hash and reject unknown programs, extra operations,
+unsupported seeds, duplicate accounts, nested CPI and account resizing.
+
+## Acceptance matrix
+
+| Case | Required observation |
+| --- | --- |
+| Successful call | Both expected counter updates commit |
+| Callee rejects before a write | Caller and callee state roll back |
+| Callee writes and rejects | Neither partial write commits |
+| Caller rejects after successful CPI | Both programs' account state rolls back |
+| Valid propagated signer | Callee accepts the authorized signer |
+| Missing signer | Callee rejects without committed writes |
+| Attempted signer escalation | Runtime rejects; model reproduces or explicitly reports a gap |
+| Read-only callee account | Write is rejected and transaction state is unchanged |
+| Attempted writable escalation | Runtime rejects; never mapped to program success |
+| Wrong callee program/owner | Explicit rejection under the selected contract |
+| Wrong fixture expectation | Gate detects it even if model and runtime agree |
+
+Use normal signature and transaction checks and a separate fee payer, as in the
+account runner. Preserve raw runtime errors distinctly from program return codes.
+A mismatch in native CPI permission behavior is useful evidence and must remain
+visible; do not edit expectations merely to obtain a passing result.
+
+A completed milestone establishes only this bounded pair and its observed
+cases. General CPI, SPL Token semantics, PDAs with signer seeds, nested calls,
+and arbitrary applications require separate contracts and evidence.

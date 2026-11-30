@@ -1,0 +1,43 @@
+name: sBPF v3 and program upgrades
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  evaluate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - name: Install pinned toolchains
+        shell: bash
+        run: |
+          set -euo pipefail
+          rustup toolchain install 1.97.1 --profile minimal --component rustfmt,clippy
+          curl --fail --location --retry 3 -o "$RUNNER_TEMP/lean.tar.zst" \
+            https://github.com/leanprover/lean4/releases/download/v4.36.0/lean-4.36.0-linux.tar.zst
+          echo "2b7ab1ed8b92d2e6abfaf41344823b510064dbc9c0260cac73eb496ab2dea6eb  $RUNNER_TEMP/lean.tar.zst" | sha256sum --check
+          tar --zstd -xf "$RUNNER_TEMP/lean.tar.zst" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-4.36.0-linux/bin" >> "$GITHUB_PATH"
+      - name: Check fixtures, validation, and runner
+        run: |
+          python3 -m unittest discover -s tests -v
+          python3 scripts/cpi_fixtures.py --check
+          python3 scripts/token_upgrade_fixtures.py --check
+          cargo +1.97.1 fmt --manifest-path runner-v3/Cargo.toml --check
+          cargo +1.97.1 clippy --locked --release --manifest-path runner-v3/Cargo.toml --all-targets -- -D warnings
+          node --test web/tests/*.test.mjs
+      - name: Execute v3, CPI, and upgrade gates
+        run: python3 scripts/validate_v3.py --output evidence/ci-v3
+      - name: Preserve execution evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: sbpf-v3-evidence
+          path: evidence/ci-v3
+          if-no-files-found: warn

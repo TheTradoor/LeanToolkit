@@ -1,0 +1,8 @@
+[lean-svm] Compiled Examples.BondingCurve.entrypoint (sBPF v0)
+  instructions : 830 (helpers: 11)
+  .text size   : 6640 bytes
+  .rodata size : 0 bytes
+  stack frame  : 304 bytes (spills: 40)
+  heap alloc   : 0 bytes (zero-allocation)
+  ELF .so size : 7600 bytes
+  output       : build/bonding_curve.so

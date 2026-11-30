@@ -1,0 +1,8 @@
+[lean-svm] Compiled Conformance.ceilingProbe (sBPF v0)
+  instructions : 233 (helpers: 3)
+  .text size   : 1864 bytes
+  .rodata size : 0 bytes
+  stack frame  : 8 bytes (spills: 0)
+  heap alloc   : 0 bytes (zero-allocation)
+  ELF .so size : 2200 bytes
+  output       : /workspace/scratch/5916942a9707/lean-svm-check/evidence/latest-5e12d4a/baseline/programs/ceiling-probe.so

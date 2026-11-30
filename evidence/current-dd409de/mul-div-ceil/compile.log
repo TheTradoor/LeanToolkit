@@ -1,0 +1,286 @@
+=== sBPF ASSEMBLY ===
+entrypoint:
+  mov64 r6, r1
+  ldxdw r1, [r6+0]
+  jlt r1, 1, bb1
+  mov64 r2, r6
+  add64 r2, 8
+  ldxb r3, [r6+8]
+  jeq r3, 255, bb5
+  mov64 r3, r6
+  add64 r3, 16
+  ja bb3
+bb5:
+  ldxdw r3, [r6+88]
+  add64 r3, 10343
+  and64 r3, -8
+  add64 r2, r3
+  mov64 r3, r2
+bb3:
+  add64 r1, -1
+bb8:
+  jeq r1, 0, bb17
+  ldxb r2, [r3+0]
+  jeq r2, 255, bb14
+  mov64 r2, r3
+  add64 r2, 8
+  ja bb12
+bb14:
+  ldxdw r2, [r3+80]
+  add64 r2, 10343
+  and64 r2, -8
+  add64 r2, r3
+bb12:
+  add64 r1, -1
+  mov64 r3, r2
+  ja bb8
+bb17:
+  ldxdw r1, [r3+0]
+  ldxb r2, [r6+10]
+  jeq r2, 0, bb20
+  ldxdw r2, [r6+88]
+  jlt r2, 8, bb21
+  jne r1, 24, bb23
+  ldxdw r1, [r3+8]
+  ldxdw r2, [r3+16]
+  ldxdw r3, [r3+24]
+  mov64 r4, r10
+  add64 r4, -8
+  call fn_0_
+  jne r0, 0, bb37__r0
+  ldxdw r1, [r10-8]
+  stxdw [r6+96], r1
+  mov64 r0, 0
+  exit
+bb37__r0:
+  exit
+bb23:
+  lddw r0, 0x300000000
+  exit
+bb21:
+  lddw r0, 0x500000000
+  exit
+bb20:
+  lddw r0, 0x400000000
+  exit
+bb1:
+  lddw r0, 0xb00000000
+  exit
+fn_2_:
+fn_2_bb1:
+  jne r5, 0, fn_2_bb2
+  mov64 r1, r3
+  ja fn_2_bb20
+fn_2_bb2:
+  mov64 r6, r2
+  rsh64 r6, 63
+  mov64 r7, r1
+  rsh64 r7, 63
+  lsh64 r1, 1
+  or64 r1, r6
+  lsh64 r2, 1
+  lsh64 r3, 1
+  jne r7, 0, fn_2_bb4
+  jle r4, r1, fn_2_bb4
+  mov64 r6, r5
+  add64 r6, -1
+  mov64 r5, r6
+  ja fn_2_bb1
+fn_2_bb4:
+  sub64 r1, r4
+  or64 r3, 1
+  add64 r5, -1
+  ja fn_2_bb1
+fn_2_bb20:
+  mov64 r0, r1
+  exit
+fn_1_:
+  mov64 r6, r3
+  mov64 r7, r4
+  mov32 r5, -1
+  mov64 r3, r1
+  and64 r3, r5
+  rsh64 r1, 32
+  mov64 r4, r2
+  and64 r4, r5
+  rsh64 r2, 32
+  mov64 r8, r3
+  mul64 r8, r4
+  mul64 r3, r2
+  mul64 r4, r1
+  mul64 r1, r2
+  mov64 r2, r8
+  rsh64 r2, 32
+  mov64 r9, r3
+  and64 r9, r5
+  add64 r2, r9
+  mov64 r9, r4
+  and64 r9, r5
+  add64 r2, r9
+  and64 r8, r5
+  mov64 r9, r2
+  lsh64 r9, 32
+  or64 r8, r9
+  rsh64 r3, 32
+  add64 r1, r3
+  rsh64 r4, 32
+  add64 r1, r4
+  rsh64 r2, 32
+  add64 r1, r2
+  jeq r1, 0, fn_1_bb2
+  jlt r1, r6, fn_1_bb4
+  lddw r0, 0x1800000000
+  exit
+fn_1_bb4:
+  mov64 r2, r8
+  mov64 r3, 0
+  mov64 r4, r6
+  mov64 r5, 64
+  call fn_2_
+  mov64 r1, r0
+  stxdw [r7+0], r1
+  mov64 r0, 0
+  exit
+fn_1_bb2:
+  jeq r6, 0, fn_1_bb6
+  div64 r8, r6
+  ja fn_1_bb7
+fn_1_bb6:
+  mov64 r8, 0
+fn_1_bb7:
+  stxdw [r7+0], r8
+  mov64 r0, 0
+  exit
+fn_0_:
+  mov64 r6, r1
+  mov64 r7, r2
+  mov64 r8, r3
+  mov64 r9, r4
+  jeq r8, 0, fn_0_bb2
+  jeq r6, 0, fn_0_bb4
+  jeq r7, 0, fn_0_bb6
+  jeq r8, 0, fn_0_bb9
+  jeq r6, 0, fn_0_bb11
+  jeq r7, 0, fn_0_bb13
+  mov64 r1, r6
+  or64 r1, r7
+  mov32 r5, -1
+  jle r1, r5, fn_0_bb15
+  mov64 r4, r10
+  add64 r4, -8
+  mov64 r1, r6
+  mov64 r2, r7
+  mov64 r3, r8
+  call fn_1_
+  mov64 r1, r0
+  jne r1, 0, fn_0_bb17
+  ldxdw r2, [r10-8]
+  mov64 r1, 0
+  ja fn_0_bb7
+fn_0_bb17:
+  mov64 r2, r1
+  mov64 r1, 1
+  ja fn_0_bb7
+fn_0_bb15:
+  mov64 r1, r6
+  mul64 r1, r7
+  jeq r8, 0, fn_0_bb19
+  div64 r1, r8
+  ja fn_0_bb20
+fn_0_bb19:
+  mov64 r1, 0
+fn_0_bb20:
+  mov64 r2, r1
+  mov64 r1, 0
+  ja fn_0_bb7
+fn_0_bb13:
+  mov64 r1, 0
+  mov64 r2, 0
+  ja fn_0_bb7
+fn_0_bb11:
+  mov64 r1, 0
+  mov64 r2, 0
+  ja fn_0_bb7
+fn_0_bb9:
+  mov64 r1, 1
+  lddw r2, 0x1800000000
+fn_0_bb7:
+  jne r1, 0, fn_0_bb22
+  mov64 r3, r6
+  or64 r3, r7
+  mov32 r5, -1
+  jle r3, r5, fn_0_bb24
+  mov64 r3, r2
+  mul64 r3, r8
+  mov64 r4, r6
+  mul64 r4, r7
+  jeq r3, r4, fn_0_bb26
+  mov64 r3, r2
+  add64 r3, 1
+  jgt r2, r3, fn_0_bb2
+  stxdw [r9+0], r3
+  mov64 r0, 0
+  exit
+fn_0_bb26:
+  jeq r1, 0, fn_0_bb29
+  mov64 r1, r2
+  ja fn_0_bb53
+fn_0_bb29:
+  stxdw [r9+0], r2
+  mov64 r0, 0
+  exit
+fn_0_bb24:
+  mul64 r6, r7
+  jeq r8, 0, fn_0_bb32
+  mov64 r3, r6
+  mod64 r3, r8
+  ja fn_0_bb33
+fn_0_bb32:
+  mov64 r3, r6
+fn_0_bb33:
+  jeq r3, 0, fn_0_bb35
+  mov64 r3, r2
+  add64 r3, 1
+  jgt r2, r3, fn_0_bb2
+  stxdw [r9+0], r3
+  mov64 r0, 0
+  exit
+fn_0_bb35:
+  jeq r1, 0, fn_0_bb38
+  mov64 r1, r2
+  ja fn_0_bb53
+fn_0_bb38:
+  stxdw [r9+0], r2
+  mov64 r0, 0
+  exit
+fn_0_bb22:
+  jeq r1, 0, fn_0_bb40
+  mov64 r1, r2
+  ja fn_0_bb53
+fn_0_bb40:
+  stxdw [r9+0], r2
+  mov64 r0, 0
+  exit
+fn_0_bb53:
+  mov64 r0, r1
+  exit
+fn_0_bb6:
+  stdw [r9+0], 0
+  mov64 r0, 0
+  exit
+fn_0_bb4:
+  stdw [r9+0], 0
+  mov64 r0, 0
+  exit
+fn_0_bb2:
+  lddw r0, 0x1800000000
+  exit
+
+[lean-svm] Compiled UserFixture.entrypoint (sBPF v0)
+  instructions : 239 (helpers: 3)
+  .text size   : 1912 bytes
+  .rodata size : 0 bytes
+  stack frame  : 8 bytes (spills: 0)
+  heap alloc   : 0 bytes (zero-allocation)
+  ELF .so size : 2248 bytes
+  output       : /workspace/scratch/6a5f2371ed4a/lean-svm-check/evidence/current-dd409de/mul-div-ceil/programs/arithmetic.so

@@ -1,0 +1,113 @@
+=== sBPF ASSEMBLY ===
+entrypoint:
+  call fn_0_
+  exit
+fn_0_:
+  ldxdw r2, [r1+0]
+  jlt r2, 1, fn_0_bb1
+  mov64 r3, r1
+  add64 r3, 8
+  ldxb r4, [r1+8]
+  jeq r4, 255, fn_0_bb5
+  mov64 r4, r1
+  add64 r4, 16
+  ja fn_0_bb3
+fn_0_bb5:
+  ldxdw r4, [r1+88]
+  add64 r4, 10343
+  and64 r4, -8
+  add64 r3, r4
+  mov64 r4, r3
+fn_0_bb3:
+  sub64 r2, 1
+fn_0_bb8:
+  jeq r2, 0, fn_0_bb11
+  ldxb r3, [r4+0]
+  jeq r3, 255, fn_0_bb14
+  mov64 r3, r4
+  add64 r3, 8
+  ja fn_0_bb12
+fn_0_bb14:
+  ldxdw r3, [r4+80]
+  add64 r3, 10343
+  and64 r3, -8
+  add64 r3, r4
+fn_0_bb12:
+  sub64 r2, 1
+  mov64 r4, r3
+  ja fn_0_bb8
+fn_0_bb11:
+  ldxdw r2, [r4+0]
+  ldxb r3, [r1+10]
+  jeq r3, 0, fn_0_bb20
+  ldxdw r3, [r1+88]
+  jlt r3, 8, fn_0_bb21
+  jge r2, 1, fn_0__e0
+  lddw r1, 0x300000000
+  ja fn_0_bb41
+fn_0__e0:
+  ldxb r3, [r4+8]
+  jeq r3, 0, fn_0_bb26
+  jeq r3, 1, fn_0_bb28
+  jeq r3, 2, fn_0_bb30
+  jeq r3, 3, fn_0__e1
+  lddw r1, 0x300000000
+  ja fn_0_bb41
+fn_0__e1:
+  ldxb r3, [r1+9]
+  jeq r3, 0, fn_0_bb34
+  stdw [r1+96], 0
+  mov64 r0, 0
+  exit
+fn_0_bb34:
+  lddw r0, 0x800000000
+  exit
+fn_0_bb30:
+  jge r2, 9, fn_0__e2
+  lddw r1, 0x300000000
+  ja fn_0_bb41
+fn_0__e2:
+  ldxdw r2, [r4+9]
+  ldxdw r3, [r1+96]
+  add64 r2, r3
+  jgt r3, r2, fn_0_bb37
+  stxdw [r1+96], r2
+  mov64 r0, 0
+  exit
+fn_0_bb28:
+  ldxdw r2, [r1+96]
+  mov64 r3, r2
+  add64 r3, 1
+  jle r2, r3, fn_0_bb40
+fn_0_bb37:
+  lddw r0, 0x1800000000
+  exit
+fn_0_bb40:
+  stxdw [r1+96], r3
+  mov64 r0, 0
+  exit
+fn_0_bb26:
+  stdw [r1+96], 0
+  mov64 r0, 0
+  exit
+fn_0_bb41:
+  mov64 r0, r1
+  exit
+fn_0_bb21:
+  lddw r0, 0x500000000
+  exit
+fn_0_bb20:
+  lddw r0, 0x400000000
+  exit
+fn_0_bb1:
+  lddw r0, 0xb00000000
+  exit
+
+[lean-svm] Compiled UserFixture.entrypoint (sBPF v0)
+  instructions : 90 (helpers: 1)
+  .text size   : 720 bytes
+  .rodata size : 0 bytes
+  stack frame  : 0 bytes (spills: 0)
+  heap alloc   : 0 bytes (zero-allocation)
+  ELF .so size : 1056 bytes
+  output       : /workspace/scratch/5916942a9707/lean-svm-check/evidence/external-upstream-counter/programs/arithmetic.so

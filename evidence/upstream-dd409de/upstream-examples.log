@@ -1,0 +1,84 @@
+   Compiling sha2 v0.10.9
+   Compiling solana-sha256-hasher v3.1.0
+   Compiling solana-seed-phrase v3.0.1
+   Compiling ed25519-dalek v2.2.0
+   Compiling solana-address v2.9.0
+   Compiling solana-address v1.1.0
+   Compiling solana-pubkey v4.4.0
+   Compiling solana-account-info v3.2.0
+   Compiling solana-instruction v4.0.0
+   Compiling solana-pubkey v3.0.0
+   Compiling solana-program-entrypoint v3.1.1
+   Compiling solana-serialize-utils v3.1.2
+   Compiling solana-sdk-ids v3.0.0
+   Compiling solana-instruction v3.5.1
+   Compiling solana-sysvar-id v3.0.0
+   Compiling solana-signer v3.0.0
+   Compiling solana-epoch-schedule v3.0.0
+   Compiling solana-clock v3.0.1
+   Compiling solana-rent v3.1.0
+   Compiling solana-slot-hashes v3.0.2
+   Compiling solana-last-restart-slot v3.0.1
+   Compiling solana-epoch-rewards v3.0.2
+   Compiling solana-slot-history v3.0.1
+   Compiling solana-system-interface v2.0.0
+   Compiling solana-message v3.0.1
+   Compiling solana-instructions-sysvar v3.0.0
+   Compiling solana-cpi v3.1.0
+   Compiling solana-stable-layout v3.0.0
+   Compiling solana-loader-v3-interface v6.1.0
+   Compiling solana-svm-timings v3.1.3
+   Compiling solana-sysvar v3.0.0
+   Compiling agave-feature-set v3.1.3
+   Compiling solana-nonce v3.0.0
+   Compiling solana-keypair v3.1.2
+   Compiling solana-zk-sdk v4.0.0
+   Compiling solana-account v3.4.0
+   Compiling solana-stake-interface v2.0.2
+   Compiling solana-transaction v3.0.1
+   Compiling solana-transaction-context v3.1.3
+   Compiling solana-svm-callback v3.1.3
+   Compiling solana-loader-v4-interface v3.1.0
+   Compiling solana-nonce-account v3.0.0
+   Compiling solana-vote-interface v4.0.4
+   Compiling solana-zk-token-sdk v3.1.3
+   Compiling solana-svm-transaction v3.1.3
+   Compiling solana-program-runtime v3.1.3
+   Compiling solana-system-interface v3.3.0
+   Compiling solana-compute-budget-interface v3.0.0
+   Compiling solana-fee v3.1.3
+   Compiling solana-feature-gate-interface v3.1.0
+   Compiling agave-reserved-account-keys v3.1.3
+   Compiling solana-address-lookup-table-interface v3.0.1
+   Compiling agave-syscalls v3.1.3
+   Compiling solana-system-program v3.1.3
+   Compiling solana-bpf-loader-program v3.1.3
+   Compiling solana-vote-program v3.1.3
+   Compiling solana-compute-budget-program v3.1.3
+   Compiling solana-compute-budget v3.1.3
+   Compiling solana-loader-v4-program v3.1.3
+   Compiling solana-builtins-default-costs v3.1.3
+   Compiling solana-compute-budget-instruction v3.1.3
+   Compiling solana-zk-elgamal-proof-program v3.1.3
+   Compiling solana-zk-token-proof-program v3.1.3
+   Compiling solana-builtins v3.1.3
+   Compiling litesvm v0.11.0
+   Compiling svm-runner v0.1.0 (/workspace/scratch/6a5f2371ed4a/lean-svm-check/.work/upstream/svm-runner)
+    Finished `release` profile [optimized] target(s) in 25.14s
+     Running `/workspace/scratch/9cbcf7e16640/toolchains/cargo-target/release/svm-runner --skip-rust-benchmarks`
+==================================================================================
+  lean-svm Full LiteSVM Verification & CU Benchmarks (SPL Token + Token-2022)
+==================================================================================
+[PASS] Noop         | .so =    352 B | CUs =     2
+[PASS] Counter      | .so =   1256 B | CUs: init=45, inc=50, add=52
+[PASS] Vault        | .so =   2472 B | CUs =   195 (incl. 100 CU sol_log_)
+[PASS] HashCheck    | .so =   1936 B | CUs =   413 (sha256 + 3x NIST vectors + clock + log)
+[PASS] AMM (SPL+2022)| .so =  11728 B | CUs: init=292, addLiq=4690, swap=4690, remLiq=4708
+[PASS] Lending      | .so =  12368 B | CUs: init=463, dep=1812, bor=3498, liq=5013, rep=3372
+[PASS] DutchAuction | .so =   8504 B | CUs: create=3296, buyNow=4672
+[PASS] BondingCurve | .so =   8888 B | CUs: init=227, buy=4980, sell=3701
+[PASS] Security     | Dirty-init zeroing, owner pinning, exact-size, self-transfer & noop.so CPI guards verified!
+[PASS] CompilerOpt  | .so =   2784 B | CUs =   429 (ALU32 bit-31 + VRange + 3x memset + Nat.sub + total div/mod0 + shift32 + validator!)
+[SKIP] Rust comparison benchmarks (explicitly disabled)
+  All 10 runtime test groups passed.
+==================================================================================

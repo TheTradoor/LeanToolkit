@@ -1,0 +1,8 @@
+[lean-svm] Compiled Examples.HashCheck.entrypoint (sBPF v0)
+  instructions : 75 (helpers: 0)
+  .text size   : 600 bytes
+  .rodata size : 25 bytes
+  stack frame  : 56 bytes (spills: 0)
+  heap alloc   : 0 bytes (zero-allocation)
+  ELF .so size : 1736 bytes
+  output       : build/hashcheck.so

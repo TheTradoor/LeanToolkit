@@ -1,0 +1,2 @@
+LOOP_JOIN_PARAMS=2
+PASS non-tail recursive join retains tag and payload

@@ -1,0 +1,2 @@
+Previous HEAD position was 29a39bb Initial native Lean 4 to Solana sBPF optimizing compiler toolchain
+HEAD is now at 5e12d4a Add PDA-signed SystemProgram Allocate/Assign and SPL InitializeAccount3 CPIs

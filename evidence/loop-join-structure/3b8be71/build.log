@@ -1,0 +1,6 @@
+✔ [24/34] Built LeanSVM.Compiler.CodeGen (1.0s)
+✔ [26/34] Built LeanSVM.Compiler.Lower (6.0s)
+✔ [28/34] Built LeanSVM.Compiler.Driver (1.4s)
+✔ [30/34] Built LeanSVM.Compiler.Proofs (9.8s)
+✔ [32/34] Built LeanSVM (1.1s)
+Build completed successfully (34 jobs).

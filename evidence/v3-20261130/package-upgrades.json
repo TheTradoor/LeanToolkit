@@ -1,0 +1,19 @@
+{
+  "compiled_regression_detected": true,
+  "compute_budget_detected": true,
+  "failure_replay": true,
+  "format": "lean-svm-check/upgrade-suite-v1",
+  "independent_developer_pilot": "pending",
+  "reports": {
+    "behavior-regression": "d1829e49c1075dff87e496f82462a7673abd02602f0e055dfc5ac3d4014cf49f",
+    "compute-budget": "dcf83d7ed0becc355f7031c661c11dc81029405b8136e9fb31783f37cf6933fe",
+    "failure-replay": "e9201b647bfde8ab641dc2a4c2d53d97405bf2394f8e818197f9b29dcd2ff9c3",
+    "token": "5e800a7b9845cc243b848e14a06e2fe0e33a35b2a2886c3b9a7fd86b701d49cb",
+    "token-replay": "d88338b3f989bd88856f9c3a554be44d1918f1bef2d06c51c80956dc377eee44",
+    "wrong-expectation": "fe4cd30829e459c20ad82d22a2ecb1c6ac31dcf1547d55d1b62cc20caed95ef7"
+  },
+  "status": "passed",
+  "successful_replay": true,
+  "token_cases": 6,
+  "wrong_expectation_detected": true
+}

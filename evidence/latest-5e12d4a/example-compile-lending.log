@@ -1,0 +1,8 @@
+[lean-svm] Compiled Examples.Lending.entrypoint (sBPF v0)
+  instructions : 1247 (helpers: 12)
+  .text size   : 9976 bytes
+  .rodata size : 0 bytes
+  stack frame  : 384 bytes (spills: 59)
+  heap alloc   : 0 bytes (zero-allocation)
+  ELF .so size : 11032 bytes
+  output       : build/lending.so

@@ -1,0 +1,10 @@
+{
+  "byte_identical": true,
+  "fixtures_sha256": "b788d396a898597a9da3714d8937161f88c5040c019f6deb5070a3a34c0f01a7",
+  "fresh_reference_execution": true,
+  "prior_sha256": "31645bf9ab7e147aadfc14f5b74873022665ccccd701349237c4f5840183d8a9",
+  "program_sha256": "d8dda90496e70b6a0c785e2828fd85898da334525e0589b72b52b947fe3e1917",
+  "replay_sha256": "31645bf9ab7e147aadfc14f5b74873022665ccccd701349237c4f5840183d8a9",
+  "runner_sha256": "9f544af41af7ac379b870690c731d01af1ace82d06ee886e747c0b0d315e4f80",
+  "runtime": "LiteSVM 0.11.0 / Agave 3.1.3"
+}

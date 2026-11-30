@@ -1,0 +1,152 @@
+{
+  "run": {
+    "id": 45887797104,
+    "head_sha": "31d24bbdcd57674e53fa3aa233851f5bef84dc8d",
+    "status": "completed",
+    "conclusion": "success",
+    "html_url": "https://github.com/TheTradoor/lean-svm-check/actions/runs/45887797104",
+    "run_started_at": "2026-11-26T20:00:18Z",
+    "updated_at": "2026-11-26T20:21:06Z"
+  },
+  "jobs": {
+    "jobs": [
+      {
+        "id": 140142752828,
+        "name": "check",
+        "status": "completed",
+        "conclusion": "success",
+        "run_id": 45887797104,
+        "logs_url": null,
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1
+          },
+          {
+            "name": "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2
+          },
+          {
+            "name": "Install pinned toolchains",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3
+          },
+          {
+            "name": "Check the harness",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4
+          },
+          {
+            "name": "Check portable viewer and recorded comparison",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 5
+          },
+          {
+            "name": "Reproduce baseline and check correction",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 6
+          },
+          {
+            "name": "Reproduce known candidate failures",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 7
+          },
+          {
+            "name": "Reproduce the historical compiler correction",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 8
+          },
+          {
+            "name": "Execute an external program and a negative control",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 9
+          },
+          {
+            "name": "Execute the upstream Counter through the external adapter",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 10
+          },
+          {
+            "name": "Check recorded compiler impact",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 11
+          },
+          {
+            "name": "Verify upstream scratch correction without our compiler patch",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 12
+          },
+          {
+            "name": "Validate the upstream error-propagation update",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 13
+          },
+          {
+            "name": "Reproduce dropped helper errors and verify recursive-loop controls",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 14
+          },
+          {
+            "name": "Validate the native upstream model and bounded external suites",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 15
+          },
+          {
+            "name": "Exercise the changed recursive-loop join branch",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 16
+          },
+          {
+            "name": "Check independent SHA-256 expectations and wrong-digest control",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 17
+          },
+          {
+            "name": "Check account authorization, rollback, and runtime fault boundaries",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 18
+          },
+          {
+            "name": "Preserve evidence",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 19
+          },
+          {
+            "name": "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 38
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 39
+          }
+        ]
+      }
+    ]
+  },
+  "validated_scope": "Full conformance workflow at account source commit, including all developer reproduction/SHA gates and the account authorization, rollback and runtime-fault gate. Later package/site commits do not change runtime sources."
+}

@@ -1,0 +1,33 @@
+{
+  "upstream_revision": "5e12d4a00f62edc2f6d0b8d72b154fc786dd64b7",
+  "runner_sha256": "772fc9e2259af270e84040feaad5927c52efe00756547913977a88f13fcd8677",
+  "fixture_sha256": "3517ad97a8c5f064c24e20801510616cb2b6c3290d675bff832f3fe7b60eec94",
+  "paired_cases": 771,
+  "passed_before": 765,
+  "passed_after": 771,
+  "compute_units": {
+    "increased": 0,
+    "decreased": 67,
+    "unchanged": 704,
+    "min_delta": -1,
+    "max_delta": 0
+  },
+  "artifacts": {
+    "arithmetic.so": {
+      "before": 2232,
+      "after": 2224,
+      "executed": true
+    },
+    "ceiling-probe.so": {
+      "before": 2200,
+      "after": 2192,
+      "executed": false
+    },
+    "memcmp.so": {
+      "before": 1440,
+      "after": 1440,
+      "executed": true
+    }
+  },
+  "limitation": "One recorded bounded corpus with a shared runner; not a universal performance guarantee."
+}

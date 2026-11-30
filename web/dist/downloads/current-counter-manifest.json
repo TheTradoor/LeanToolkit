@@ -1,0 +1,722 @@
+{
+  "entrypoint": "UserFixture.entrypoint",
+  "fixtures": [
+    {
+      "data": [
+        0
+      ],
+      "expected": {
+        "code": 0,
+        "data": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "lamports": 2000000
+      },
+      "id": "counter-exact/init",
+      "state": [
+        40,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "writable": true
+    },
+    {
+      "data": [
+        1
+      ],
+      "expected": {
+        "code": 0,
+        "data": [
+          41,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "lamports": 2000000
+      },
+      "id": "counter-exact/increment",
+      "state": [
+        40,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "writable": true
+    },
+    {
+      "data": [
+        2,
+        5,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "expected": {
+        "code": 0,
+        "data": [
+          45,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "lamports": 2000000
+      },
+      "id": "counter-exact/add",
+      "state": [
+        40,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "writable": true
+    },
+    {
+      "data": [
+        2,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "expected": {
+        "code": 0,
+        "data": [
+          40,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "lamports": 2000000
+      },
+      "id": "counter-exact/zero-delta",
+      "state": [
+        40,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "writable": true
+    },
+    {
+      "data": [
+        2,
+        215,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255
+      ],
+      "expected": {
+        "code": 0,
+        "data": [
+          255,
+          255,
+          255,
+          255,
+          255,
+          255,
+          255,
+          255
+        ],
+        "lamports": 2000000
+      },
+      "id": "counter-exact/maximum-result",
+      "state": [
+        40,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "writable": true
+    },
+    {
+      "data": [
+        1
+      ],
+      "expected": {
+        "code": 103079215104,
+        "data": [
+          255,
+          255,
+          255,
+          255,
+          255,
+          255,
+          255,
+          255
+        ],
+        "lamports": 2000000
+      },
+      "id": "counter-exact/increment-overflow",
+      "state": [
+        255,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255
+      ],
+      "writable": true
+    },
+    {
+      "data": [
+        2,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255
+      ],
+      "expected": {
+        "code": 103079215104,
+        "data": [
+          40,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "lamports": 2000000
+      },
+      "id": "counter-exact/add-overflow",
+      "state": [
+        40,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "writable": true
+    },
+    {
+      "data": [
+        1
+      ],
+      "expected": {
+        "code": 17179869184,
+        "data": [
+          40,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "lamports": 2000000
+      },
+      "id": "counter-exact/read-only",
+      "state": [
+        40,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "writable": false
+    },
+    {
+      "data": [],
+      "expected": {
+        "code": 12884901888,
+        "data": [
+          40,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "lamports": 2000000
+      },
+      "id": "counter-exact/empty-instruction",
+      "state": [
+        40,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "writable": true
+    },
+    {
+      "data": [
+        2,
+        1
+      ],
+      "expected": {
+        "code": 12884901888,
+        "data": [
+          40,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "lamports": 2000000
+      },
+      "id": "counter-exact/short-add",
+      "state": [
+        40,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "writable": true
+    },
+    {
+      "data": [
+        255
+      ],
+      "expected": {
+        "code": 12884901888,
+        "data": [
+          40,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "lamports": 2000000
+      },
+      "id": "counter-exact/invalid-operation",
+      "state": [
+        40,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "writable": true
+    },
+    {
+      "data": [
+        1
+      ],
+      "expected": {
+        "code": 17179869184,
+        "data": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "lamports": 2000000
+      },
+      "id": "counter-exact/short-state",
+      "state": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "writable": true
+    },
+    {
+      "data": [
+        1,
+        255
+      ],
+      "expected": {
+        "code": 0,
+        "data": [
+          41,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "lamports": 2000000
+      },
+      "id": "counter-exact/trailing-instruction",
+      "state": [
+        40,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "writable": true
+    },
+    {
+      "data": [
+        1
+      ],
+      "expected": {
+        "code": 17179869184,
+        "data": [],
+        "lamports": 2000000
+      },
+      "id": "counter-exact/reject-size/0",
+      "state": [],
+      "writable": true
+    },
+    {
+      "data": [
+        1
+      ],
+      "expected": {
+        "code": 17179869184,
+        "data": [
+          165
+        ],
+        "lamports": 2000000
+      },
+      "id": "counter-exact/reject-size/1",
+      "state": [
+        165
+      ],
+      "writable": true
+    },
+    {
+      "data": [
+        1
+      ],
+      "expected": {
+        "code": 17179869184,
+        "data": [
+          165,
+          165,
+          165,
+          165,
+          165,
+          165,
+          165
+        ],
+        "lamports": 2000000
+      },
+      "id": "counter-exact/reject-size/7",
+      "state": [
+        165,
+        165,
+        165,
+        165,
+        165,
+        165,
+        165
+      ],
+      "writable": true
+    },
+    {
+      "data": [
+        1
+      ],
+      "expected": {
+        "code": 17179869184,
+        "data": [
+          165,
+          165,
+          165,
+          165,
+          165,
+          165,
+          165,
+          165,
+          165
+        ],
+        "lamports": 2000000
+      },
+      "id": "counter-exact/reject-size/9",
+      "state": [
+        165,
+        165,
+        165,
+        165,
+        165,
+        165,
+        165,
+        165,
+        165
+      ],
+      "writable": true
+    },
+    {
+      "data": [
+        1
+      ],
+      "expected": {
+        "code": 17179869184,
+        "data": [
+          165,
+          165,
+          165,
+          165,
+          165,
+          165,
+          165,
+          165,
+          165,
+          165,
+          165,
+          165,
+          165,
+          165,
+          165,
+          165
+        ],
+        "lamports": 2000000
+      },
+      "id": "counter-exact/reject-size/16",
+      "state": [
+        165,
+        165,
+        165,
+        165,
+        165,
+        165,
+        165,
+        165,
+        165,
+        165,
+        165,
+        165,
+        165,
+        165,
+        165,
+        165
+      ],
+      "writable": true
+    },
+    {
+      "data": [
+        1
+      ],
+      "expected": {
+        "code": 17179869184,
+        "data": [
+          165,
+          165,
+          165,
+          165,
+          165,
+          165,
+          165,
+          165,
+          165,
+          165,
+          165,
+          165,
+          165,
+          165,
+          165,
+          165,
+          165,
+          165,
+          165,
+          165,
+          165,
+          165,
+          165,
+          165,
+          165,
+          165,
+          165,
+          165,
+          165,
+          165,
+          165,
+          165,
+          165,
+          165,
+          165,
+          165,
+          165,
+          165,
+          165,
+          165,
+          165,
+          165,
+          165,
+          165,
+          165,
+          165,
+          165,
+          165,
+          165,
+          165,
+          165,
+          165,
+          165,
+          165,
+          165,
+          165,
+          165,
+          165,
+          165,
+          165,
+          165,
+          165,
+          165,
+          165
+        ],
+        "lamports": 2000000
+      },
+      "id": "counter-exact/reject-size/64",
+      "state": [
+        165,
+        165,
+        165,
+        165,
+        165,
+        165,
+        165,
+        165,
+        165,
+        165,
+        165,
+        165,
+        165,
+        165,
+        165,
+        165,
+        165,
+        165,
+        165,
+        165,
+        165,
+        165,
+        165,
+        165,
+        165,
+        165,
+        165,
+        165,
+        165,
+        165,
+        165,
+        165,
+        165,
+        165,
+        165,
+        165,
+        165,
+        165,
+        165,
+        165,
+        165,
+        165,
+        165,
+        165,
+        165,
+        165,
+        165,
+        165,
+        165,
+        165,
+        165,
+        165,
+        165,
+        165,
+        165,
+        165,
+        165,
+        165,
+        165,
+        165,
+        165,
+        165,
+        165,
+        165
+      ],
+      "writable": true
+    }
+  ],
+  "format": "lean-svm-check/external-v1",
+  "source": "UserFixture.lean"
+}

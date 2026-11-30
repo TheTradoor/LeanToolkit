@@ -1,0 +1,14 @@
+{
+  "format": "lean-svm-check/account-suite-v1",
+  "positive_cases": 41,
+  "raw_runtime_faults_detected": 2,
+  "reports": {
+    "positive/report.json": "7df7864dceca4944cdf7a0ce5b64db436bef6a857b9d18492a0cd211ecbc05e5",
+    "runtime-faults/report.json": "df4a7bba457ce8bc8d306088f222ca13968ef6a5efcaef473780b4827e00d93b",
+    "wrong-expectation/report.json": "48b2d716947e57dcd0efb954d0714ee5978026825b82b543c3d38d40fd4df51c"
+  },
+  "scope": "One/two writable data accounts; up to three distinct accounts including preserved extras. No CPI or executable-account loader model.",
+  "status": "passed",
+  "upstream_revision": "dd409de0246dbf6ca132a1c615575f659d00e64c",
+  "wrong_expectation_detected": true
+}

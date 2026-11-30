@@ -1,0 +1,12 @@
+{"id":"counter/add","data":[2,0,0,0,0,0,0,0],"state":[40,0,0,0,0,0,0,0,100,0,0,0,0,0,0,0,165,90,165,90],"writable":true,"kind":"arithmetic"}
+{"id":"counter/exact-cap","data":[2,0,0,0,0,0,0,0],"state":[98,0,0,0,0,0,0,0,100,0,0,0,0,0,0,0,165,90,165,90],"writable":true,"kind":"arithmetic"}
+{"id":"counter/zero","data":[0,0,0,0,0,0,0,0],"state":[40,0,0,0,0,0,0,0,100,0,0,0,0,0,0,0,165,90,165,90],"writable":true,"kind":"arithmetic"}
+{"id":"counter/over-cap","data":[2,0,0,0,0,0,0,0],"state":[99,0,0,0,0,0,0,0,100,0,0,0,0,0,0,0,165,90,165,90],"writable":true,"kind":"arithmetic"}
+{"id":"counter/max","data":[1,0,0,0,0,0,0,0],"state":[254,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,165,90,165,90],"writable":true,"kind":"arithmetic"}
+{"id":"counter/overflow","data":[1,0,0,0,0,0,0,0],"state":[255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,165,90,165,90],"writable":true,"kind":"arithmetic"}
+{"id":"counter/read-only","data":[2,0,0,0,0,0,0,0],"state":[40,0,0,0,0,0,0,0,100,0,0,0,0,0,0,0,165,90,165,90],"writable":false,"kind":"arithmetic"}
+{"id":"counter/short-state","data":[2,0,0,0,0,0,0,0],"state":[165,165,165,165,165,165,165,165,165,165,165,165,165,165,165],"writable":true,"kind":"arithmetic"}
+{"id":"counter/short-instruction","data":[2],"state":[40,0,0,0,0,0,0,0,100,0,0,0,0,0,0,0,165,90,165,90],"writable":true,"kind":"arithmetic"}
+{"id":"counter/long-instruction","data":[2,0,0,0,0,0,0,0,0],"state":[40,0,0,0,0,0,0,0,100,0,0,0,0,0,0,0,165,90,165,90],"writable":true,"kind":"arithmetic"}
+{"id":"counter/invalid-initial-balance","data":[0,0,0,0,0,0,0,0],"state":[101,0,0,0,0,0,0,0,100,0,0,0,0,0,0,0,165,90,165,90],"writable":true,"kind":"arithmetic"}
+{"id":"counter/empty-state","data":[2,0,0,0,0,0,0,0],"state":[],"writable":true,"kind":"arithmetic"}

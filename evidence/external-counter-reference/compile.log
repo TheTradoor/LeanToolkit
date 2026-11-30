@@ -1,0 +1,78 @@
+=== sBPF ASSEMBLY ===
+entrypoint:
+  ldxdw r2, [r1+0]
+  jlt r2, 1, bb1
+  mov64 r3, r1
+  add64 r3, 8
+  ldxb r4, [r1+8]
+  jeq r4, 255, bb5
+  mov64 r4, r1
+  add64 r4, 16
+  ja bb3
+bb5:
+  ldxdw r4, [r1+88]
+  add64 r4, 10343
+  and64 r4, -8
+  add64 r3, r4
+  mov64 r4, r3
+bb3:
+  sub64 r2, 1
+bb8:
+  jeq r2, 0, bb11
+  ldxb r3, [r4+0]
+  jeq r3, 255, bb14
+  mov64 r3, r4
+  add64 r3, 8
+  ja bb12
+bb14:
+  ldxdw r3, [r4+80]
+  add64 r3, 10343
+  and64 r3, -8
+  add64 r3, r4
+bb12:
+  sub64 r2, 1
+  mov64 r4, r3
+  ja bb8
+bb11:
+  ldxdw r2, [r4+0]
+  ldxb r3, [r1+10]
+  jeq r3, 0, bb20
+  ldxdw r3, [r1+88]
+  jlt r3, 16, bb21
+  jne r2, 8, bb23
+  ldxdw r2, [r1+96]
+  ldxdw r3, [r1+104]
+  ldxdw r4, [r4+8]
+  add64 r4, r2
+  jgt r2, r4, bb25
+  jle r4, r3, bb28
+  lddw r0, 0x200000000
+  exit
+bb28:
+  stxdw [r1+96], r4
+  mov64 r0, 0
+  exit
+bb25:
+  lddw r0, 0x1800000000
+  exit
+bb23:
+  lddw r0, 0x300000000
+  exit
+bb21:
+  lddw r0, 0x500000000
+  exit
+bb20:
+  lddw r0, 0x400000000
+  exit
+bb1:
+  lddw r0, 0xb00000000
+  exit
+
+[lean-svm] Compiled UserFixture.entrypoint (sBPF v0)
+  instructions : 61 (helpers: 0)
+  .text size   : 488 bytes
+  .rodata size : 0 bytes
+  stack frame  : 0 bytes (spills: 0)
+  heap alloc   : 0 bytes (zero-allocation)
+  ELF .so size : 824 bytes
+  output       : /workspace/scratch/5916942a9707/lean-svm-check/evidence/external-counter-reference/programs/arithmetic.so

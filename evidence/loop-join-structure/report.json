@@ -1,0 +1,32 @@
+{
+  "fixture_sha256": "9a734223ed452bce2c23ba508f23015a4159a8eeb62c70492b7ca11ca97c0bc2",
+  "format": "lean-svm-check/loop-join-structure-v1",
+  "results": [
+    {
+      "exit_code": 1,
+      "join_parameters": 1,
+      "lean": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+      "log_sha256": "163884f89ac00de4dfb0063d6eac3f6732f7f563bb4238004ed168789d80f89a",
+      "lower_source_sha256": "6573337ced78334506a282b182afd25347224cb5ce926fdf7af736a557edbe3a",
+      "upstream_revision": "1a7b89d57008e2e5cd60a1400cb9ba8dbf0cfc08"
+    },
+    {
+      "exit_code": 0,
+      "join_parameters": 2,
+      "lean": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+      "log_sha256": "107bcf2c03191010bf50ca7fda6ba58761f4d9f8329573d074c9dfc3e87ffb59",
+      "lower_source_sha256": "d2a6c3f2cd04d473e9f61d6b95ae4d5f2b5ca781e4d39ebb1efe5277a82d480b",
+      "upstream_revision": "3b8be71ca38256d53f7887c7329eec2fb3b0a83c"
+    },
+    {
+      "exit_code": 0,
+      "join_parameters": 2,
+      "lean": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+      "log_sha256": "107bcf2c03191010bf50ca7fda6ba58761f4d9f8329573d074c9dfc3e87ffb59",
+      "lower_source_sha256": "b657c0979ee715464e6e69e40e23fc23c0e97154d5c60149f4a65b78cb9ae5e1",
+      "upstream_revision": "dd409de0246dbf6ca132a1c615575f659d00e64c"
+    }
+  ],
+  "scope": "Synthetic LCNF exercises the non-tail return branch. It establishes tag/payload retention in lowered IR, not a source-program runtime failure or binary refinement.",
+  "status": "passed"
+}

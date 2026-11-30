@@ -1,0 +1,13 @@
+{"id":"upstream-counter/init","data":[0],"state":[40,0,0,0,0,0,0,0,165,90,165,90],"writable":true,"kind":"arithmetic"}
+{"id":"upstream-counter/increment","data":[1],"state":[40,0,0,0,0,0,0,0,165,90,165,90],"writable":true,"kind":"arithmetic"}
+{"id":"upstream-counter/add","data":[2,5,0,0,0,0,0,0,0],"state":[40,0,0,0,0,0,0,0,165,90,165,90],"writable":true,"kind":"arithmetic"}
+{"id":"upstream-counter/zero-delta","data":[2,0,0,0,0,0,0,0,0],"state":[40,0,0,0,0,0,0,0,165,90,165,90],"writable":true,"kind":"arithmetic"}
+{"id":"upstream-counter/maximum-result","data":[2,215,255,255,255,255,255,255,255],"state":[40,0,0,0,0,0,0,0,165,90,165,90],"writable":true,"kind":"arithmetic"}
+{"id":"upstream-counter/increment-overflow","data":[1],"state":[255,255,255,255,255,255,255,255,165,90,165,90],"writable":true,"kind":"arithmetic"}
+{"id":"upstream-counter/add-overflow","data":[2,255,255,255,255,255,255,255,255],"state":[40,0,0,0,0,0,0,0,165,90,165,90],"writable":true,"kind":"arithmetic"}
+{"id":"upstream-counter/read-only","data":[1],"state":[40,0,0,0,0,0,0,0,165,90,165,90],"writable":false,"kind":"arithmetic"}
+{"id":"upstream-counter/empty-instruction","data":[],"state":[40,0,0,0,0,0,0,0,165,90,165,90],"writable":true,"kind":"arithmetic"}
+{"id":"upstream-counter/short-add","data":[2,1],"state":[40,0,0,0,0,0,0,0,165,90,165,90],"writable":true,"kind":"arithmetic"}
+{"id":"upstream-counter/invalid-operation","data":[255],"state":[40,0,0,0,0,0,0,0,165,90,165,90],"writable":true,"kind":"arithmetic"}
+{"id":"upstream-counter/short-state","data":[1],"state":[0,0,0,0,0,0,0],"writable":true,"kind":"arithmetic"}
+{"id":"upstream-counter/trailing-instruction","data":[1,255],"state":[40,0,0,0,0,0,0,0,165,90,165,90],"writable":true,"kind":"arithmetic"}

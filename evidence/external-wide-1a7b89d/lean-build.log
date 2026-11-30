@@ -1,0 +1,5 @@
+✔ [55/62] Built UserFixture (1.1s)
+✔ [58/62] Built UserFixture:c.o (107ms)
+✔ [59/62] Built ConformanceMain (1.1s)
+✔ [62/62] Built «conformance-model»:exe (840ms)
+Build completed successfully (62 jobs).

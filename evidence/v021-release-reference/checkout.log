@@ -1,0 +1,11 @@
+Warning: you are leaving 1 commit behind, not connected to
+any of your branches:
+
+  3362ad7 Optimize compiler: auto-outlining, Loc.imm rematerialization, binary-search switch, load-CSE, and peepholes
+
+If you want to keep it by creating a new branch, this may be a good time
+to do so with:
+
+ git branch <new-branch-name> 3362ad7
+
+HEAD is now at 29a39bb Initial native Lean 4 to Solana sBPF optimizing compiler toolchain

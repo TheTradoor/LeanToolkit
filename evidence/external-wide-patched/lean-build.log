@@ -1,0 +1,11 @@
+✔ [35/59] Built LeanSVM.Compiler.RegAlloc (1.7s)
+✔ [37/59] Built LeanSVM.Compiler.RegAlloc:c.o (3.7s)
+✔ [38/59] Built LeanSVM.Compiler.CodeGen (5.1s)
+✔ [41/59] Built LeanSVM.Compiler.Driver (10s)
+✔ [44/59] Built LeanSVM (5.3s)
+✔ [48/59] Built Main (2.4s)
+✔ [51/59] Built «lean-svm»:exe (3.7s)
+✔ [52/59] Built UserFixture (6.1s)
+✔ [56/59] Built ConformanceMain (2.8s)
+✔ [59/59] Built «conformance-model»:exe (3.1s)
+Build completed successfully (59 jobs).

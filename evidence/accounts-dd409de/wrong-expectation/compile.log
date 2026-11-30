@@ -1,0 +1,260 @@
+=== sBPF ASSEMBLY ===
+entrypoint:
+  ldxdw r2, [r1+0]
+  jlt r2, 1, bb1
+  mov64 r3, r1
+  add64 r3, 8
+  ldxb r4, [r1+8]
+  jeq r4, 255, bb5
+  mov64 r4, r1
+  add64 r4, 16
+  ja bb3
+bb5:
+  ldxdw r4, [r1+88]
+  add64 r4, 10343
+  and64 r4, -8
+  add64 r4, r3
+bb3:
+  add64 r2, -1
+bb8:
+  jeq r2, 0, bb17
+  ldxb r5, [r4+0]
+  jeq r5, 255, bb14
+  mov64 r5, r4
+  add64 r5, 8
+  ja bb12
+bb14:
+  ldxdw r5, [r4+80]
+  add64 r5, 10343
+  and64 r5, -8
+  add64 r5, r4
+bb12:
+  add64 r2, -1
+  mov64 r4, r5
+  ja bb8
+bb17:
+  ldxdw r2, [r4+0]
+  jeq r2, 9, _e0
+  lddw r1, 0x300000000
+  ja bb107
+_e0:
+  mov64 r5, r4
+  add64 r5, 8
+  add64 r5, r2
+  ldxb r2, [r4+8]
+  ldxdw r4, [r4+9]
+  jle r2, 3, _e1
+  lddw r1, 0x300000000
+  ja bb107
+_e1:
+  jeq r2, 3, bb24
+  ldxdw r6, [r1+48]
+  ldxdw r7, [r5+0]
+  mov64 r8, 1
+  jeq r6, r7, _cmp_2
+  mov64 r8, 0
+_cmp_2:
+  jne r6, r7, bb25
+  ldxdw r6, [r1+56]
+  ldxdw r7, [r5+8]
+  jeq r6, r7, bb29
+  mov64 r8, 0
+  ja bb25
+bb29:
+  ldxdw r6, [r1+64]
+  ldxdw r7, [r5+16]
+  jeq r6, r7, bb31
+  mov64 r8, 0
+  ja bb25
+bb31:
+  ldxdw r6, [r1+72]
+  ldxdw r7, [r5+24]
+  mov64 r0, 1
+  jeq r6, r7, _cmp_3
+  mov64 r0, 0
+_cmp_3:
+  mov64 r6, r0
+  mov64 r8, r6
+bb25:
+  jeq r8, 0, bb34
+  ldxb r6, [r1+11]
+  jne r6, 0, bb36
+  ldxb r6, [r1+10]
+  jeq r6, 0, bb36
+  ldxdw r6, [r1+88]
+  jlt r6, 40, bb40
+  ldxb r6, [r1+9]
+  jeq r6, 0, bb43
+  ldxdw r6, [r1+96]
+  ldxdw r7, [r1+16]
+  mov64 r8, 1
+  jeq r6, r7, _cmp_4
+  mov64 r8, 0
+_cmp_4:
+  jne r6, r7, bb44
+  ldxdw r6, [r1+104]
+  ldxdw r7, [r1+24]
+  jeq r6, r7, bb48
+  mov64 r8, 0
+  ja bb44
+bb48:
+  ldxdw r6, [r1+112]
+  ldxdw r7, [r1+32]
+  jeq r6, r7, bb50
+  mov64 r8, 0
+  ja bb44
+bb50:
+  ldxdw r6, [r1+120]
+  ldxdw r7, [r1+40]
+  mov64 r0, 1
+  jeq r6, r7, _cmp_5
+  mov64 r0, 0
+_cmp_5:
+  mov64 r6, r0
+  mov64 r8, r6
+bb44:
+  jne r8, 0, _e6
+  lddw r1, 0x200000000
+  ja bb107
+_e6:
+  ldxdw r6, [r1+128]
+  jeq r2, 0, bb56
+  ldxdw r7, [r1+0]
+  jlt r7, 2, bb1
+  ldxb r8, [r1+8]
+  jeq r8, 255, bb61
+  mov64 r8, r1
+  add64 r8, 16
+  ja bb59
+bb61:
+  ldxdw r8, [r1+88]
+  add64 r8, 10343
+  and64 r8, -8
+  add64 r3, r8
+  mov64 r8, r3
+bb59:
+  ldxb r3, [r8+0]
+  jeq r3, 255, bb66
+  mov64 r3, r8
+  add64 r3, 8
+  ja bb64
+bb66:
+  ldxdw r3, [r8+80]
+  add64 r3, 10343
+  and64 r3, -8
+  add64 r3, r8
+bb64:
+  add64 r7, -2
+bb69:
+  jeq r7, 0, bb78
+  ldxb r9, [r3+0]
+  jeq r9, 255, bb75
+  mov64 r9, r3
+  add64 r9, 8
+  ja bb73
+bb75:
+  ldxdw r9, [r3+80]
+  add64 r9, 10343
+  and64 r9, -8
+  add64 r3, r9
+  mov64 r9, r3
+bb73:
+  add64 r7, -1
+  mov64 r3, r9
+  ja bb69
+bb78:
+  ldxdw r3, [r8+40]
+  ldxdw r7, [r5+0]
+  mov64 r9, 1
+  jeq r3, r7, _cmp_7
+  mov64 r9, 0
+_cmp_7:
+  jne r3, r7, bb80
+  ldxdw r3, [r8+48]
+  ldxdw r7, [r5+8]
+  jeq r3, r7, bb84
+  mov64 r9, 0
+  ja bb80
+bb84:
+  ldxdw r3, [r8+56]
+  ldxdw r7, [r5+16]
+  jeq r3, r7, bb86
+  mov64 r9, 0
+  ja bb80
+bb86:
+  ldxdw r3, [r8+64]
+  ldxdw r5, [r5+24]
+  mov64 r0, 1
+  jeq r3, r5, _cmp_8
+  mov64 r0, 0
+_cmp_8:
+  mov64 r3, r0
+  mov64 r9, r3
+bb80:
+  jeq r9, 0, bb34
+  ldxb r3, [r8+3]
+  jne r3, 0, bb36
+  ldxb r3, [r8+2]
+  jeq r3, 0, bb36
+  ldxdw r3, [r8+80]
+  jlt r3, 40, bb40
+  ldxdw r3, [r8+120]
+  jgt r4, r6, bb97
+  mov64 r5, r6
+  sub64 r5, r4
+  mov64 r7, r3
+  add64 r7, r4
+  jgt r3, r7, bb97
+  stxdw [r1+128], r5
+  stxdw [r8+120], r7
+  jne r2, 2, bb101
+  lddw r1, 0x200000000
+  ja bb107
+bb101:
+  mov64 r0, 0
+  exit
+bb56:
+  mov64 r2, r6
+  add64 r2, r4
+  jle r6, r2, bb104
+bb97:
+  lddw r0, 0x1800000000
+  exit
+bb104:
+  stxdw [r1+128], r2
+  mov64 r0, 0
+  exit
+bb43:
+  lddw r0, 0x800000000
+  exit
+bb36:
+  lddw r0, 0x400000000
+  exit
+bb34:
+  lddw r0, 0x700000000
+  exit
+bb24:
+  ldxdw r2, [r1+88]
+  jge r2, 40, bb106
+bb40:
+  lddw r0, 0x500000000
+  exit
+bb106:
+  stxdw [r1+128], r4
+  mov64 r0, 0
+  exit
+bb107:
+  mov64 r0, r1
+  exit
+bb1:
+  lddw r0, 0xb00000000
+  exit
+
+[lean-svm] Compiled UserFixture.entrypoint (sBPF v0)
+  instructions : 215 (helpers: 0)
+  .text size   : 1720 bytes
+  .rodata size : 0 bytes
+  stack frame  : 0 bytes (spills: 0)
+  heap alloc   : 0 bytes (zero-allocation)
+  ELF .so size : 2056 bytes
+  output       : /workspace/scratch/6a5f2371ed4a/lean-svm-check/evidence/accounts-dd409de/wrong-expectation/program.so

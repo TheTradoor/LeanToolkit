@@ -1,0 +1,14 @@
+{
+  "format": "lean-svm-check/runtime-matrix-suite-v1",
+  "positive_cases": 41,
+  "positive_compute_units_match": true,
+  "raw_faults_kept_unmapped": 2,
+  "reports": {
+    "positive/report.json": "b86513b29f156cb288b142efc21219604b529ee07c1fffd7e30bda39f546bf2f",
+    "runtime-faults/report.json": "b418d4a450ebc855cc1e82506de725804917c74d529be5319d5c6d28e42fc81f",
+    "wrong-expectation/report.json": "dd75cf681ef4a39008131982daf1576b26b472aea88aff7bce72582a34b3af57"
+  },
+  "runtime_revision": "496af7456abcf56e7a470251a87cf042de4913b5",
+  "status": "passed",
+  "wrong_expectation_detected": true
+}

@@ -1,0 +1,54 @@
+diff --git a/LeanSVM/Compiler/RegAlloc.lean b/LeanSVM/Compiler/RegAlloc.lean
+index 6da90d9..ecfcf14 100644
+--- a/LeanSVM/Compiler/RegAlloc.lean
++++ b/LeanSVM/Compiler/RegAlloc.lean
+@@ -441,7 +441,9 @@ def allocateRegisters (f : Func) : AllocResult :=
+   let callee := #[SBPF.Reg.r6, SBPF.Reg.r7, SBPF.Reg.r8, SBPF.Reg.r9]
+   let callerFull := #[SBPF.Reg.r1, SBPF.Reg.r2, SBPF.Reg.r3, SBPF.Reg.r4, SBPF.Reg.r5]
+   let (locs1, stack1, spills1) := runLinearScan intervals callerFull callee f.stackAllocBytes
+-  if spills1 == 0 then
++  -- CodeGen also uses r5 to materialize constants, even when no values spill.
++  -- Keep live allocations out of that scratch register in either case.
++  if spills1 == 0 && rematConsts.isEmpty then
+     { locs := addImmLocs locs1, orderedBlocks := ordered, totalStackBytes := stack1, spillCount := 0, usesScratch := false }
+   else
+     let callerSpill := #[SBPF.Reg.r1, SBPF.Reg.r2, SBPF.Reg.r3, SBPF.Reg.r4]
+diff --git a/tests/RegAllocScratch.lean b/tests/RegAllocScratch.lean
+new file mode 100644
+--- /dev/null
++++ b/tests/RegAllocScratch.lean
+@@ -0,0 +1,34 @@
++import LeanSVM.Compiler.RegAlloc
++
++open LeanSVM.Compiler LeanSVM.SBPF
++
++-- The fifth argument remains live while a rematerialized RHS needs r5.
++-- The unpatched allocator assigns argument 4 to r5 without reserving scratch.
++def pressure (constant : Bool) : Func := {
++  name := "scratchRegression"
++  isEntry := false
++  params := #[0, 1, 2, 3, 4]
++  blocks := #[{
++    id := 0
++    stmts := (if constant then #[.constImm 5 0xffffffff, .binOp .and64 6 4 5]
++              else #[.binOp .and64 6 4 3]) ++
++             #[.binOp .add64 7 0 1, .binOp .add64 8 2 3,
++               .binOp .add64 9 7 8, .binOp .add64 10 9 6]
++    term := .ret 10 }]
++}
++
++def check (condition : Bool) (message : String) : IO Unit :=
++  unless condition do throw (IO.userError message)
++
++def main : IO Unit := do
++  let fixed := allocateRegisters (pressure true)
++  check fixed.usesScratch "rematerialization did not reserve scratch"
++  check (fixed.locs.get? 5 == some (.imm 0xffffffff)) "constant was not rematerialized"
++  check (!fixed.locs.toList.any (fun (_, loc) => loc == .reg .r5))
++    "a live value overlaps the rematerialization scratch register"
++  check (fixed.spillCount == 0) "five live arguments should not require spills"
++  let plain := allocateRegisters (pressure false)
++  check (!plain.usesScratch && plain.spillCount == 0)
++    "a function without constants or spills should retain its full register pool"
++  check (plain.locs.get? 4 == some (.reg .r5)) "constant-free fifth argument lost r5"
++  IO.println "Register-allocation scratch regression passed."

@@ -1,0 +1,8 @@
+[lean-svm] Compiled Examples.Vault.entrypoint (sBPF v0)
+  instructions : 119 (helpers: 0)
+  .text size   : 952 bytes
+  .rodata size : 27 bytes
+  stack frame  : 0 bytes (spills: 0)
+  heap alloc   : 0 bytes (zero-allocation)
+  ELF .so size : 1976 bytes
+  output       : build/vault.so

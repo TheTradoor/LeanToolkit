@@ -1,0 +1,84 @@
+[
+  {
+    "expected": {
+      "code": 0,
+      "data": [
+        165,
+        90,
+        195,
+        60,
+        255,
+        255,
+        255,
+        255,
+        85,
+        102,
+        119,
+        136,
+        153,
+        170,
+        187,
+        204
+      ],
+      "id": "memcmp/equal-prefix",
+      "lamports": 2000000
+    },
+    "id": "memcmp/equal-prefix",
+    "kind": "memcmp",
+    "model": {
+      "code": 0,
+      "data": [
+        165,
+        90,
+        195,
+        60,
+        0,
+        0,
+        0,
+        0,
+        85,
+        102,
+        119,
+        136,
+        153,
+        170,
+        187,
+        204
+      ],
+      "id": "memcmp/equal-prefix",
+      "lamports": 2000000
+    },
+    "passed": false,
+    "reasons": [
+      "model_vs_reference",
+      "model_vs_runtime"
+    ],
+    "runtime": {
+      "code": 0,
+      "compute_units": 43,
+      "data": [
+        165,
+        90,
+        195,
+        60,
+        255,
+        255,
+        255,
+        255,
+        85,
+        102,
+        119,
+        136,
+        153,
+        170,
+        187,
+        204
+      ],
+      "executable_unchanged": true,
+      "id": "memcmp/equal-prefix",
+      "lamports": 2000000,
+      "owner_unchanged": true,
+      "runtime_error": null
+    }
+  }
+]

@@ -1,0 +1,44 @@
+{
+  "after_revision": "3b8be71ca38256d53f7887c7329eec2fb3b0a83c",
+  "before_revision": "1a7b89d57008e2e5cd60a1400cb9ba8dbf0cfc08",
+  "format": "lean-svm-check/error-propagation-v1",
+  "scope": "Ten helper-error regressions are reproduced. The 17 recursive-loop controls pass at both revisions; they do not isolate the changed loop-join branch.",
+  "status": "passed",
+  "suites": {
+    "helpers": {
+      "after_failed": 0,
+      "after_passed": 21,
+      "after_report_sha256": "e927d3aa5740713aed3da32ceb9c903faff827e173d19332ed2298186b66f446",
+      "before_failed": 10,
+      "before_passed": 11,
+      "before_report_sha256": "d3c5074611622d9bcd2189fb61edb930a3b6a89eccd8e85e05233abec245ee8f",
+      "fixtures": 21,
+      "manifest_sha256": "0be1e055f445d54f042bc74dd44c7fd1c998339cc6db2eac6377f2a445a4f0c9",
+      "resolved_ids": [
+        "helpers/scalar/0",
+        "helpers/scalar/1",
+        "helpers/sequential/0/1",
+        "helpers/sequential/0/2",
+        "helpers/sequential/1/0",
+        "helpers/sequential/1/2",
+        "helpers/sequential/2/0",
+        "helpers/sequential/2/1",
+        "helpers/unit/0",
+        "helpers/unit/1"
+      ],
+      "source_sha256": "f6f6bb1c67f49a43b2a0c1919a729dcf0b2ebd4e20d448a567efa53919440f86"
+    },
+    "loop": {
+      "after_failed": 0,
+      "after_passed": 17,
+      "after_report_sha256": "1a15113bfe66c0cc8a3578890147871ca8973ebcb2b3023a6b793c0f157c0e86",
+      "before_failed": 0,
+      "before_passed": 17,
+      "before_report_sha256": "a6c166c1c5b12161d4bc3decc7893bf1b1866742969494aee7b341f59be89d08",
+      "fixtures": 17,
+      "manifest_sha256": "1009852aca83500e6251fd00650ce07d5a7535a678e0b6373a6df513c3f98130",
+      "resolved_ids": [],
+      "source_sha256": "c66039a92a03c753f12b23fc10fd8e8c7c0e0bfa46460b2206a753cfd4bf7867"
+    }
+  }
+}

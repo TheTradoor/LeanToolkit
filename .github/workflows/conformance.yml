@@ -1,0 +1,123 @@
+name: Conformance
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - name: Install pinned toolchains
+        shell: bash
+        run: |
+          set -euo pipefail
+          rustup toolchain install 1.95.0 --profile minimal --component rustfmt,clippy
+          curl --fail --location --retry 3 -o "$RUNNER_TEMP/lean.tar.zst" \
+            https://github.com/leanprover/lean4/releases/download/v4.36.0/lean-4.36.0-linux.tar.zst
+          echo "2b7ab1ed8b92d2e6abfaf41344823b510064dbc9c0260cac73eb496ab2dea6eb  $RUNNER_TEMP/lean.tar.zst" | sha256sum --check
+          tar --zstd -xf "$RUNNER_TEMP/lean.tar.zst" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-4.36.0-linux/bin" >> "$GITHUB_PATH"
+      - name: Check the harness
+        run: |
+          python3 scripts/reproduce.py --preflight-only
+          python3 -m unittest discover -s tests -v
+          cargo fmt --manifest-path runner/Cargo.toml --check
+          cargo clippy --locked --release --manifest-path runner/Cargo.toml --all-targets -- -D warnings
+      - name: Check portable viewer and recorded comparison
+        run: node --test web/tests/*.test.mjs
+      - name: Reproduce baseline and check correction
+        run: python3 check.py run --mode both --revision 29a39bbc88291bf2954b85514329bfade264b77f --output evidence/ci-reference --upstream-examples
+      - name: Reproduce known candidate failures
+        shell: bash
+        run: |
+          set +e
+          python3 check.py run --mode both --revision 3362ad7e9ee77a16002aa3b4e32886e3081de2e4 --output evidence/ci-candidate --upstream-examples
+          candidate_exit=$?
+          set -e
+          test "$candidate_exit" -eq 1
+          python3 scripts/check_known_candidate.py evidence/ci-candidate
+          python3 check.py validate --input evidence/ci-candidate/portable-report.json
+      - name: Reproduce the historical compiler correction
+        run: python3 scripts/check_compiler_patch.py --output evidence/ci-compiler-patch --source .work/upstream
+      - name: Execute an external program and a negative control
+        run: |
+          python3 external.py --manifest examples/capped-counter/manifest.json --output evidence/ci-external-counter --source .work/upstream
+          python3 scripts/check_external_negative.py --output evidence/ci-external-negative --source .work/upstream
+      - name: Execute the upstream Counter through the external adapter
+        run: python3 external.py --manifest examples/upstream-counter/manifest.json --revision 5e12d4a00f62edc2f6d0b8d72b154fc786dd64b7 --output evidence/ci-upstream-counter --source .work/upstream
+      - name: Check recorded compiler impact
+        run: python3 scripts/compiler_impact.py evidence/ci-compiler-patch
+      - name: Verify upstream scratch correction without our compiler patch
+        run: |
+          python3 check.py run --mode both --revision 1a7b89d57008e2e5cd60a1400cb9ba8dbf0cfc08 --output evidence/ci-upstream-fixed --upstream-examples
+          python3 scripts/check_upstream_fixed.py evidence/ci-upstream-fixed
+          python3 scripts/check_scratch_reservation.py --checkout .work/upstream
+          python3 external.py --manifest examples/upstream-counter/manifest.json --revision 1a7b89d57008e2e5cd60a1400cb9ba8dbf0cfc08 --output evidence/ci-counter-fixed --source .work/upstream
+          python3 scripts/check_external_negative.py --revision 1a7b89d57008e2e5cd60a1400cb9ba8dbf0cfc08 --output evidence/ci-negative-fixed --source .work/upstream
+          python3 external.py --manifest examples/wide-mul-div/manifest.json --revision 1a7b89d57008e2e5cd60a1400cb9ba8dbf0cfc08 --output evidence/ci-wide-fixed --source .work/upstream
+      - name: Validate the upstream error-propagation update
+        run: |
+          python3 check.py run --mode both --revision 3b8be71ca38256d53f7887c7329eec2fb3b0a83c --output evidence/ci-error-update --upstream-examples
+          python3 scripts/check_upstream_fixed.py evidence/ci-error-update --revision 3b8be71ca38256d53f7887c7329eec2fb3b0a83c
+          python3 scripts/check_scratch_reservation.py --checkout .work/upstream
+          python3 external.py --manifest examples/upstream-counter/manifest.json --revision 3b8be71ca38256d53f7887c7329eec2fb3b0a83c --output evidence/ci-counter-error-update --source .work/upstream
+          python3 scripts/check_external_negative.py --revision 3b8be71ca38256d53f7887c7329eec2fb3b0a83c --output evidence/ci-negative-error-update --source .work/upstream
+          python3 external.py --manifest examples/wide-mul-div/manifest.json --revision 3b8be71ca38256d53f7887c7329eec2fb3b0a83c --output evidence/ci-wide-error-update --source .work/upstream
+      - name: Reproduce dropped helper errors and verify recursive-loop controls
+        run: python3 scripts/check_error_propagation.py --output evidence/ci-error-propagation --source .work/upstream
+      - name: Validate the native upstream model and bounded external suites
+        run: |
+          python3 scripts/ceiling_fixtures.py --check
+          python3 check.py run --mode baseline --revision dd409de0246dbf6ca132a1c615575f659d00e64c --output evidence/ci-dd409de --upstream-examples
+          python3 scripts/check_native_memcmp.py evidence/ci-dd409de
+          python3 scripts/check_current_upstream.py --output evidence/ci-current-dd409de --source .work/upstream
+      - name: Exercise the changed recursive-loop join branch
+        run: python3 scripts/check_loop_join.py --output evidence/ci-loop-join --source .work/upstream
+      - name: Check independent SHA-256 expectations and wrong-digest control
+        run: |
+          python3 scripts/sha256_fixtures.py --check
+          python3 scripts/check_sha256.py --output evidence/ci-sha256 --source .work/upstream
+      - name: Check account authorization, rollback, and runtime fault boundaries
+        run: |
+          python3 scripts/account_fixtures.py --check
+          python3 scripts/check_accounts.py --output evidence/ci-accounts --source .work/upstream
+      - name: Compare the independent Lean VM and verify negative controls
+        run: |
+          git clone https://github.com/MidTermDev/lean-Solana-client .work/lean-solana-client
+          git -C .work/lean-solana-client checkout --detach 496af7456abcf56e7a470251a87cf042de4913b5
+          python3 scripts/check_runtime_matrix.py --accounts-suite evidence/ci-accounts --runtime-source .work/lean-solana-client --output evidence/ci-runtime-matrix
+      - name: Preserve evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: conformance-evidence
+          path: |
+            evidence/ci-reference
+            evidence/ci-candidate
+            evidence/ci-compiler-patch
+            evidence/ci-external-counter
+            evidence/ci-external-negative
+            evidence/ci-upstream-counter
+            evidence/ci-upstream-fixed
+            evidence/ci-counter-fixed
+            evidence/ci-negative-fixed
+            evidence/ci-wide-fixed
+            evidence/ci-error-update
+            evidence/ci-counter-error-update
+            evidence/ci-negative-error-update
+            evidence/ci-wide-error-update
+            evidence/ci-error-propagation
+            evidence/ci-dd409de
+            evidence/ci-current-dd409de
+            evidence/ci-loop-join
+            evidence/ci-sha256
+            evidence/ci-accounts
+            evidence/ci-runtime-matrix
+          if-no-files-found: warn

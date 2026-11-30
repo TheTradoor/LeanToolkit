@@ -1,0 +1,32 @@
+--- a/svm-runner/src/main.rs
++++ b/svm-runner/src/main.rs
+@@ -1226,6 +1226,15 @@
+ }
+ 
+ fn main() {
++    let args: Vec<String> = std::env::args().skip(1).collect();
++    let skip_rust = match args.as_slice() {
++        [] => false,
++        [flag] if flag == "--skip-rust-benchmarks" => true,
++        _ => {
++            eprintln!("usage: svm-runner [--skip-rust-benchmarks]");
++            std::process::exit(2);
++        }
++    };
+     println!("==================================================================================");
+     println!("  lean-svm Full LiteSVM Verification & CU Benchmarks (SPL Token + Token-2022)");
+     println!("==================================================================================");
+@@ -1239,7 +1248,11 @@
+     test_bonding_curve();
+     test_security_regressions();
+     test_compiler_optimizations();
+-    bench_vs_rust();
+-    println!("  ALL 8 FORMALLY VERIFIED LEAN 4 PROGRAMS + HEAD-TO-HEAD RUST BENCHMARKS PASSED!");
++    if skip_rust {
++        println!("[SKIP] Rust comparison benchmarks (explicitly disabled)");
++    } else {
++        bench_vs_rust();
++    }
++    println!("  All 10 runtime test groups passed.");
+     println!("==================================================================================");
+ }

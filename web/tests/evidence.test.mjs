@@ -1,0 +1,11 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import {checkEvidence,filterCases,outputValue,littleEndian} from '../dist/assets/evidence-utils.js';
+const data=JSON.parse(fs.readFileSync(new URL('../dist/assets/evidence.json',import.meta.url)));
+test('release totals and identities agree with the imported evidence',()=>{assert.equal(checkEvidence(data).cases.length,771);assert.equal(filterCases(data.cases,'baseline','mismatch','').length,198);assert.equal(filterCases(data.cases,'fixed','matched','').length,771);});
+test('known witness preserves the real signed outputs',()=>{const c=data.cases.find(x=>x.fixture.id==='memcmp/equal-prefix');assert.equal(outputValue(c.baseline.model,'memcmp'),'0');assert.equal(outputValue(c.baseline.runtime,'memcmp'),'-1');assert.equal(outputValue(c.fixed.model,'memcmp'),'-1');});
+test('64-bit display does not lose precision',()=>{assert.equal(outputValue({code:0,data:[0,0,0,0,255,255,255,255,255,255,255,255]},'arithmetic'),'18446744073709551615');assert.equal(littleEndian([255,255,255,255,255,255,255,255]),'18446744073709551615');});
+test('errors show status instead of interpreting rolled-back canary bytes',()=>{assert.equal(outputValue({code:3,data:[1,2,3,4,255,255,255,255]},'memcmp'),'error 3');});
+test('search and status filters compose with a valid empty state',()=>{assert.equal(filterCases(data.cases,'baseline','mismatch',' EQUAL-PREFIX ').length,1);assert.equal(filterCases(data.cases,'fixed','mismatch','').length,0);assert.equal(filterCases(data.cases,'baseline','all','nonexistent').length,0);});
+test('integrity check rejects reordered identities and incorrect summary totals',()=>{let copy=structuredClone(data);copy.cases[0].baseline.id='other';assert.throws(()=>checkEvidence(copy));copy=structuredClone(data);copy.report.runs[0].passed++;assert.throws(()=>checkEvidence(copy));});

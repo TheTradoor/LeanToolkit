@@ -1,0 +1,155 @@
+{
+  "jobs": [
+    {
+      "conclusion": "success",
+      "id": 140156766437,
+      "name": "check",
+      "status": "completed",
+      "steps": [
+        {
+          "conclusion": "success",
+          "name": "Set up job",
+          "number": 1,
+          "status": "completed"
+        },
+        {
+          "conclusion": "success",
+          "name": "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "number": 2,
+          "status": "completed"
+        },
+        {
+          "conclusion": "success",
+          "name": "Install pinned toolchains",
+          "number": 3,
+          "status": "completed"
+        },
+        {
+          "conclusion": "success",
+          "name": "Check the harness",
+          "number": 4,
+          "status": "completed"
+        },
+        {
+          "conclusion": "success",
+          "name": "Check portable viewer and recorded comparison",
+          "number": 5,
+          "status": "completed"
+        },
+        {
+          "conclusion": "success",
+          "name": "Reproduce baseline and check correction",
+          "number": 6,
+          "status": "completed"
+        },
+        {
+          "conclusion": "success",
+          "name": "Reproduce known candidate failures",
+          "number": 7,
+          "status": "completed"
+        },
+        {
+          "conclusion": "success",
+          "name": "Reproduce the historical compiler correction",
+          "number": 8,
+          "status": "completed"
+        },
+        {
+          "conclusion": "success",
+          "name": "Execute an external program and a negative control",
+          "number": 9,
+          "status": "completed"
+        },
+        {
+          "conclusion": "success",
+          "name": "Execute the upstream Counter through the external adapter",
+          "number": 10,
+          "status": "completed"
+        },
+        {
+          "conclusion": "success",
+          "name": "Check recorded compiler impact",
+          "number": 11,
+          "status": "completed"
+        },
+        {
+          "conclusion": "success",
+          "name": "Verify upstream scratch correction without our compiler patch",
+          "number": 12,
+          "status": "completed"
+        },
+        {
+          "conclusion": "success",
+          "name": "Validate the upstream error-propagation update",
+          "number": 13,
+          "status": "completed"
+        },
+        {
+          "conclusion": "success",
+          "name": "Reproduce dropped helper errors and verify recursive-loop controls",
+          "number": 14,
+          "status": "completed"
+        },
+        {
+          "conclusion": "success",
+          "name": "Validate the native upstream model and bounded external suites",
+          "number": 15,
+          "status": "completed"
+        },
+        {
+          "conclusion": "success",
+          "name": "Exercise the changed recursive-loop join branch",
+          "number": 16,
+          "status": "completed"
+        },
+        {
+          "conclusion": "success",
+          "name": "Check independent SHA-256 expectations and wrong-digest control",
+          "number": 17,
+          "status": "completed"
+        },
+        {
+          "conclusion": "success",
+          "name": "Check account authorization, rollback, and runtime fault boundaries",
+          "number": 18,
+          "status": "completed"
+        },
+        {
+          "conclusion": "success",
+          "name": "Compare the independent Lean VM and verify negative controls",
+          "number": 19,
+          "status": "completed"
+        },
+        {
+          "conclusion": "success",
+          "name": "Preserve evidence",
+          "number": 20,
+          "status": "completed"
+        },
+        {
+          "conclusion": "success",
+          "name": "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "number": 40,
+          "status": "completed"
+        },
+        {
+          "conclusion": "success",
+          "name": "Complete job",
+          "number": 41,
+          "status": "completed"
+        }
+      ]
+    }
+  ],
+  "run": {
+    "conclusion": "success",
+    "created_at": "2026-11-26T20:34:32Z",
+    "id": 45892030069,
+    "run_attempt": 1,
+    "status": "completed",
+    "updated_at": "2026-11-26T20:59:09Z",
+    "url": "https://github.com/TheTradoor/lean-svm-check/actions/runs/45892030069"
+  },
+  "scope": "Full conformance workflow at the runtime implementation commit. Later package, private website and standalone CU diagnostic changes were validated separately; runtime matrix sources are unchanged.",
+  "source_commit": "f273fc5db0ebf803fda70396d2919fef06f44e0f"
+}

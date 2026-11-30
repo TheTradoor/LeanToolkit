@@ -1,0 +1,31 @@
+{
+  "cases": [
+    {
+      "default_cu": 200000,
+      "id": "fault/raw-read-only-write",
+      "independent_vm_cu": 26,
+      "no_deplete_cu": 24
+    },
+    {
+      "default_cu": 200000,
+      "id": "fault/raw-foreign-owner-write",
+      "independent_vm_cu": 26,
+      "no_deplete_cu": 24
+    }
+  ],
+  "changed_feature": "deplete_cu_meter_on_vm_failure",
+  "configuration": "Both modes rebuild builtins after applying FeatureSet; only no-deplete deactivates the named feature. Signature and blockhash checks remain enabled.",
+  "default_matches_reference_bytes": true,
+  "fixtures_sha256": "b788d396a898597a9da3714d8937161f88c5040c019f6deb5070a3a34c0f01a7",
+  "format": "lean-svm-check/cu-diagnostic-v1",
+  "limits": "Controlled local diagnostic only. Does not establish full mainnet feature parity or explain the remaining two-CU difference.",
+  "program_sha256": "d8dda90496e70b6a0c785e2828fd85898da334525e0589b72b52b947fe3e1917",
+  "runner_binary_sha256": "68a74700a67d9f9eee56c34464328d32f016ae2856cde6fb269067fdecbfaa09",
+  "runtime": "LiteSVM 0.11.0 / Agave 3.1.3",
+  "source_sha256": {
+    "Cargo.lock": "59d6421eac8e3969cd17435c20efb4af0d1f20d8a8dbdf27310d4bc4777fc84f",
+    "Cargo.toml": "28b8b1976b67415d90d4f802c9606d061a6c393ef09c8d1fd63d293024274c6b",
+    "src/bin/cu-mode-probe.rs": "650c6cf0e477e4f700b3281dd5a5edabbec6bf27f19a42e5dc8fd8a04b312df0"
+  },
+  "state_and_errors_unchanged": true
+}

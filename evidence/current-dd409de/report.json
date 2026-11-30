@@ -1,0 +1,44 @@
+{
+  "allocator_checks": 6,
+  "format": "lean-svm-check/current-upstream-v1",
+  "negative_control": {
+    "expected_failures": 1,
+    "report_sha256": "e2ed024bbb7a03a6415aa2e35ab3dc4f36b5f8ff82ad9f23a942853d9a113252"
+  },
+  "passed": 230,
+  "scope": "Finite one-account sBPF v0 executions, six allocator checks, and a deliberately wrong expectation. No general CPI, SHA-256, sBPF v3, or binary refinement coverage.",
+  "status": "passed",
+  "suites": {
+    "capped-counter": {
+      "failed": 0,
+      "passed": 12,
+      "report_sha256": "65904e681e6389c758c7f46fcabd180c200cf6f10e109f11cc315ea1990780d6"
+    },
+    "error-helpers": {
+      "failed": 0,
+      "passed": 21,
+      "report_sha256": "ab4d93acf0b36185427f50015905fb151301021fa98d97fae2c4ac93ec3591d8"
+    },
+    "error-loop": {
+      "failed": 0,
+      "passed": 17,
+      "report_sha256": "59a54c07160b742f1a6109faee3b2d84e50b505dea46ab76316ccc3c50c8d705"
+    },
+    "mul-div-ceil": {
+      "failed": 0,
+      "passed": 155,
+      "report_sha256": "183e66d062fb50f1442cbb3f8da06bd3a56e4b2b4a010e6f8429bccc817f0782"
+    },
+    "upstream-counter-exact": {
+      "failed": 0,
+      "passed": 19,
+      "report_sha256": "42fcf2f23ac306d67926b91c5e6d5b047c87f3d404af2d3211c1fcf17722fe20"
+    },
+    "wide-mul-div": {
+      "failed": 0,
+      "passed": 6,
+      "report_sha256": "dfc7aaa66c91a840afb82f9ad39f31c2db99f078d15bb0e937a8ca664ef8164c"
+    }
+  },
+  "upstream_revision": "dd409de0246dbf6ca132a1c615575f659d00e64c"
+}

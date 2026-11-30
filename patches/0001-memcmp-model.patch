@@ -1,0 +1,41 @@
+diff --git a/LeanSVM/Runtime.lean b/LeanSVM/Runtime.lean
+index fe81c03..faf9e0c 100644
+--- a/LeanSVM/Runtime.lean
++++ b/LeanSVM/Runtime.lean
+@@ -255,11 +255,34 @@ end SolanaM
+       loop n (st.writeU8 (dst + off) val.toUInt8)
+   .ok () (loop len.toNat s)
+ 
+-/-- Compare `len` bytes at `a` and `b`, storing i32 result at `resultPtr`, via `sol_memcmp_`. -/
++private def memcmpBytes (s : SvmState) (a b : UInt64) : Nat → UInt32
++  | 0 => 0
++  | n + 1 =>
++    let x := s.readU8 a
++    let y := s.readU8 b
++    if x == y then memcmpBytes s (a + 1) (b + 1) n
++    else x.toUInt32 - y.toUInt32
++
++/-- Compare `len` bytes at `a` and `b`, storing the first unequal-byte difference
++    as an i32 bit pattern. Like the other memory primitives, this model assumes
++    valid mapped ranges; runtime access violations are outside its semantics. -/
+ @[noinline] def sysMemcmp (a b len resultPtr : UInt64) (s : SvmState) : SvmStep Unit :=
+-  let diff : UInt32 := if s.readU8 a == s.readU8 b && len == len then 0 else 1
++  let diff := memcmpBytes s a b len.toNat
+   .ok () (s.writeU32 resultPtr diff)
+ 
++theorem sysMemcmp_zero_length (a b resultPtr : UInt64) (s : SvmState) :
++    sysMemcmp a b 0 resultPtr s = .ok () (s.writeU32 resultPtr 0) := rfl
++
++private theorem memcmpBytes_self (s : SvmState) (a : UInt64) (n : Nat) :
++    memcmpBytes s a a n = 0 := by
++  induction n generalizing a with
++  | zero => rfl
++  | succ n ih => simp [memcmpBytes, ih]
++
++theorem sysMemcmp_self (a len resultPtr : UInt64) (s : SvmState) :
++    sysMemcmp a a len resultPtr s = .ok () (s.writeU32 resultPtr 0) := by
++  simp [sysMemcmp, memcmpBytes_self]
++
+ /-- Compute SHA-256 over `valsLen` `(ptr, len)` slice descriptors at `valsPtr`,
+     writing 32-byte digest into `resultPtr`, via `sol_sha256`. -/
+ @[noinline] def sysSha256 (valsPtr valsLen resultPtr : UInt64) (s : SvmState) : SvmStep UInt64 :=

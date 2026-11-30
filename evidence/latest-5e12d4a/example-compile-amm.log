@@ -1,0 +1,8 @@
+[lean-svm] Compiled Examples.Amm.entrypoint (sBPF v0)
+  instructions : 1163 (helpers: 12)
+  .text size   : 9304 bytes
+  .rodata size : 0 bytes
+  stack frame  : 384 bytes (spills: 58)
+  heap alloc   : 0 bytes (zero-allocation)
+  ELF .so size : 10232 bytes
+  output       : build/amm.so

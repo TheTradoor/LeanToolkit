@@ -1,0 +1,8 @@
+[lean-svm] Compiled Examples.CompilerRegression.entrypoint (sBPF v0)
+  instructions : 217 (helpers: 0)
+  .text size   : 1736 bytes
+  .rodata size : 0 bytes
+  stack frame  : 160 bytes (spills: 1)
+  heap alloc   : 0 bytes (zero-allocation)
+  ELF .so size : 2784 bytes
+  output       : build/compiler_regression.so

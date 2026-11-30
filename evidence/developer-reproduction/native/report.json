@@ -1,0 +1,235 @@
+{
+  "baseline_counterexample_reproduced": false,
+  "created_at": "2026-11-26T19:43:00.162841+00:00",
+  "fixture_count": 771,
+  "fixture_sha256": "3517ad97a8c5f064c24e20801510616cb2b6c3290d675bff832f3fe7b60eec94",
+  "guarantees": {
+    "binary_refinement": "not_established",
+    "compiler_correctness": "not_established",
+    "full_clock_model": "unsupported",
+    "general_cpi": "unsupported",
+    "sha256_model": "unsupported"
+  },
+  "random_cases": 128,
+  "runner_sha256": "3892224bd73fc2b665fa25857089c8fbacad213093ecefbbb1b724857219df2d",
+  "runs": [
+    {
+      "artifact_sha256": {
+        "arithmetic.so": "0c62e9640a845f7a1b315d4b43ac3c7e9a43bbb86530cad1162d464053e83652",
+        "ceiling-probe.so": "f11079aad18cb9bda85db2c3e43e4d7d5fd8046a46096d15f8ef888e440538c5",
+        "memcmp.so": "ce22b165424801068204978abd0fd607e34dca2726bae05e1cb88d4fa53ebd26"
+      },
+      "artifact_size_bytes": {
+        "arithmetic.so": 2288,
+        "ceiling-probe.so": 2248,
+        "memcmp.so": 1432
+      },
+      "compilation_probe": {
+        "entrypoint": "Conformance.ceilingProbe",
+        "exit_code": 0,
+        "log": "ceiling-compile-probe.log",
+        "status": "compiled_not_executed"
+      },
+      "failed": 0,
+      "failures": [],
+      "mode": "baseline",
+      "passed": 771,
+      "proofs": [
+        {
+          "additional_axioms": [
+            "LeanSVM.SvmState.readU64_writeU64_same._native.bv_decide.ax_1_5",
+            "_private.LeanSVM.Runtime.0.LeanSVM.SvmState.mem_writeU64_at._native.bv_decide.ax_1_10",
+            "_private.LeanSVM.Runtime.0.LeanSVM.SvmState.mem_writeU64_at._native.bv_decide.ax_1_15",
+            "_private.LeanSVM.Runtime.0.LeanSVM.SvmState.mem_writeU64_at._native.bv_decide.ax_1_20",
+            "_private.LeanSVM.Runtime.0.LeanSVM.SvmState.mem_writeU64_at._native.bv_decide.ax_1_25",
+            "_private.LeanSVM.Runtime.0.LeanSVM.SvmState.mem_writeU64_at._native.bv_decide.ax_1_30",
+            "_private.LeanSVM.Runtime.0.LeanSVM.SvmState.mem_writeU64_at._native.bv_decide.ax_1_35",
+            "_private.LeanSVM.Runtime.0.LeanSVM.SvmState.mem_writeU64_at._native.bv_decide.ax_1_40",
+            "_private.LeanSVM.Runtime.0.LeanSVM.SvmState.mem_writeU64_at._native.bv_decide.ax_1_5"
+          ],
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound",
+            "LeanSVM.SvmState.readU64_writeU64_same._native.bv_decide.ax_1_5",
+            "_private.LeanSVM.Runtime.0.LeanSVM.SvmState.mem_writeU64_at._native.bv_decide.ax_1_10",
+            "_private.LeanSVM.Runtime.0.LeanSVM.SvmState.mem_writeU64_at._native.bv_decide.ax_1_15",
+            "_private.LeanSVM.Runtime.0.LeanSVM.SvmState.mem_writeU64_at._native.bv_decide.ax_1_20",
+            "_private.LeanSVM.Runtime.0.LeanSVM.SvmState.mem_writeU64_at._native.bv_decide.ax_1_25",
+            "_private.LeanSVM.Runtime.0.LeanSVM.SvmState.mem_writeU64_at._native.bv_decide.ax_1_30",
+            "_private.LeanSVM.Runtime.0.LeanSVM.SvmState.mem_writeU64_at._native.bv_decide.ax_1_35",
+            "_private.LeanSVM.Runtime.0.LeanSVM.SvmState.mem_writeU64_at._native.bv_decide.ax_1_40",
+            "_private.LeanSVM.Runtime.0.LeanSVM.SvmState.mem_writeU64_at._native.bv_decide.ax_1_5"
+          ],
+          "binary_refinement": "not_established",
+          "scope": "Read after writing the same modeled 64-bit address",
+          "status": "additional_axioms",
+          "theorem": "LeanSVM.SvmState.readU64_writeU64_same"
+        },
+        {
+          "additional_axioms": [],
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "binary_refinement": "not_established",
+          "scope": "Modeled division-by-zero rejection",
+          "status": "core_axioms_only",
+          "theorem": "LeanSVM.Math.mulDiv64_div_zero"
+        },
+        {
+          "additional_axioms": [],
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "binary_refinement": "not_established",
+          "scope": "Modeled small-operand multiplication/division path",
+          "status": "core_axioms_only",
+          "theorem": "LeanSVM.Math.mulDiv64_fast_exact"
+        },
+        {
+          "additional_axioms": [
+            "LeanSVM.SvmState.readU64_writeU64_same._native.bv_decide.ax_1_5",
+            "_private.LeanSVM.Runtime.0.LeanSVM.SvmState.mem_writeU64_at._native.bv_decide.ax_1_10",
+            "_private.LeanSVM.Runtime.0.LeanSVM.SvmState.mem_writeU64_at._native.bv_decide.ax_1_15",
+            "_private.LeanSVM.Runtime.0.LeanSVM.SvmState.mem_writeU64_at._native.bv_decide.ax_1_20",
+            "_private.LeanSVM.Runtime.0.LeanSVM.SvmState.mem_writeU64_at._native.bv_decide.ax_1_25",
+            "_private.LeanSVM.Runtime.0.LeanSVM.SvmState.mem_writeU64_at._native.bv_decide.ax_1_30",
+            "_private.LeanSVM.Runtime.0.LeanSVM.SvmState.mem_writeU64_at._native.bv_decide.ax_1_35",
+            "_private.LeanSVM.Runtime.0.LeanSVM.SvmState.mem_writeU64_at._native.bv_decide.ax_1_40",
+            "_private.LeanSVM.Runtime.0.LeanSVM.SvmState.mem_writeU64_at._native.bv_decide.ax_1_5"
+          ],
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound",
+            "LeanSVM.SvmState.readU64_writeU64_same._native.bv_decide.ax_1_5",
+            "_private.LeanSVM.Runtime.0.LeanSVM.SvmState.mem_writeU64_at._native.bv_decide.ax_1_10",
+            "_private.LeanSVM.Runtime.0.LeanSVM.SvmState.mem_writeU64_at._native.bv_decide.ax_1_15",
+            "_private.LeanSVM.Runtime.0.LeanSVM.SvmState.mem_writeU64_at._native.bv_decide.ax_1_20",
+            "_private.LeanSVM.Runtime.0.LeanSVM.SvmState.mem_writeU64_at._native.bv_decide.ax_1_25",
+            "_private.LeanSVM.Runtime.0.LeanSVM.SvmState.mem_writeU64_at._native.bv_decide.ax_1_30",
+            "_private.LeanSVM.Runtime.0.LeanSVM.SvmState.mem_writeU64_at._native.bv_decide.ax_1_35",
+            "_private.LeanSVM.Runtime.0.LeanSVM.SvmState.mem_writeU64_at._native.bv_decide.ax_1_40",
+            "_private.LeanSVM.Runtime.0.LeanSVM.SvmState.mem_writeU64_at._native.bv_decide.ax_1_5"
+          ],
+          "binary_refinement": "not_established",
+          "scope": "Modeled counter increment under stated preconditions",
+          "status": "additional_axioms",
+          "theorem": "Examples.Counter.counter_increment_adds_one"
+        },
+        {
+          "additional_axioms": [],
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "binary_refinement": "not_established",
+          "scope": "Modeled counter overflow rejection",
+          "status": "core_axioms_only",
+          "theorem": "Examples.Counter.counter_increment_overflow_rejected"
+        },
+        {
+          "additional_axioms": [
+            "Examples.Vault.vault_transfer_conserves_lamports._native.bv_decide.ax_1_5",
+            "LeanSVM.SvmState.readU64_writeU64_disjoint._native.bv_decide.ax_1_10",
+            "LeanSVM.SvmState.readU64_writeU64_disjoint._native.bv_decide.ax_1_15",
+            "LeanSVM.SvmState.readU64_writeU64_disjoint._native.bv_decide.ax_1_20",
+            "LeanSVM.SvmState.readU64_writeU64_disjoint._native.bv_decide.ax_1_25",
+            "LeanSVM.SvmState.readU64_writeU64_disjoint._native.bv_decide.ax_1_30",
+            "LeanSVM.SvmState.readU64_writeU64_disjoint._native.bv_decide.ax_1_35",
+            "LeanSVM.SvmState.readU64_writeU64_disjoint._native.bv_decide.ax_1_40",
+            "LeanSVM.SvmState.readU64_writeU64_disjoint._native.bv_decide.ax_1_5",
+            "LeanSVM.SvmState.readU64_writeU64_same._native.bv_decide.ax_1_5",
+            "_private.LeanSVM.Runtime.0.LeanSVM.SvmState.mem_writeU64_at._native.bv_decide.ax_1_10",
+            "_private.LeanSVM.Runtime.0.LeanSVM.SvmState.mem_writeU64_at._native.bv_decide.ax_1_15",
+            "_private.LeanSVM.Runtime.0.LeanSVM.SvmState.mem_writeU64_at._native.bv_decide.ax_1_20",
+            "_private.LeanSVM.Runtime.0.LeanSVM.SvmState.mem_writeU64_at._native.bv_decide.ax_1_25",
+            "_private.LeanSVM.Runtime.0.LeanSVM.SvmState.mem_writeU64_at._native.bv_decide.ax_1_30",
+            "_private.LeanSVM.Runtime.0.LeanSVM.SvmState.mem_writeU64_at._native.bv_decide.ax_1_35",
+            "_private.LeanSVM.Runtime.0.LeanSVM.SvmState.mem_writeU64_at._native.bv_decide.ax_1_40",
+            "_private.LeanSVM.Runtime.0.LeanSVM.SvmState.mem_writeU64_at._native.bv_decide.ax_1_5"
+          ],
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound",
+            "Examples.Vault.vault_transfer_conserves_lamports._native.bv_decide.ax_1_5",
+            "LeanSVM.SvmState.readU64_writeU64_disjoint._native.bv_decide.ax_1_10",
+            "LeanSVM.SvmState.readU64_writeU64_disjoint._native.bv_decide.ax_1_15",
+            "LeanSVM.SvmState.readU64_writeU64_disjoint._native.bv_decide.ax_1_20",
+            "LeanSVM.SvmState.readU64_writeU64_disjoint._native.bv_decide.ax_1_25",
+            "LeanSVM.SvmState.readU64_writeU64_disjoint._native.bv_decide.ax_1_30",
+            "LeanSVM.SvmState.readU64_writeU64_disjoint._native.bv_decide.ax_1_35",
+            "LeanSVM.SvmState.readU64_writeU64_disjoint._native.bv_decide.ax_1_40",
+            "LeanSVM.SvmState.readU64_writeU64_disjoint._native.bv_decide.ax_1_5",
+            "LeanSVM.SvmState.readU64_writeU64_same._native.bv_decide.ax_1_5",
+            "_private.LeanSVM.Runtime.0.LeanSVM.SvmState.mem_writeU64_at._native.bv_decide.ax_1_10",
+            "_private.LeanSVM.Runtime.0.LeanSVM.SvmState.mem_writeU64_at._native.bv_decide.ax_1_15",
+            "_private.LeanSVM.Runtime.0.LeanSVM.SvmState.mem_writeU64_at._native.bv_decide.ax_1_20",
+            "_private.LeanSVM.Runtime.0.LeanSVM.SvmState.mem_writeU64_at._native.bv_decide.ax_1_25",
+            "_private.LeanSVM.Runtime.0.LeanSVM.SvmState.mem_writeU64_at._native.bv_decide.ax_1_30",
+            "_private.LeanSVM.Runtime.0.LeanSVM.SvmState.mem_writeU64_at._native.bv_decide.ax_1_35",
+            "_private.LeanSVM.Runtime.0.LeanSVM.SvmState.mem_writeU64_at._native.bv_decide.ax_1_40",
+            "_private.LeanSVM.Runtime.0.LeanSVM.SvmState.mem_writeU64_at._native.bv_decide.ax_1_5"
+          ],
+          "binary_refinement": "not_established",
+          "scope": "Modeled lamport transfer with separation and arithmetic preconditions",
+          "status": "additional_axioms",
+          "theorem": "Examples.Vault.vault_transfer_conserves_lamports"
+        },
+        {
+          "additional_axioms": [],
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "binary_refinement": "not_established",
+          "scope": "Modeled transfer rejection for insufficient funds",
+          "status": "core_axioms_only",
+          "theorem": "Examples.Vault.vault_rejects_insufficient_funds"
+        }
+      ],
+      "reduced_counterexample": null,
+      "runtime_model_sha256": "e4db5cf91ec7fd07f1aa11fd329a99ebfa7051fc33eaad3bff8f83ceff8ebf66",
+      "total": 771
+    }
+  ],
+  "runtime": "LiteSVM 0.11.0 / Agave 3.1.3; default feature configuration",
+  "schema_version": 1,
+  "seed": 20261125,
+  "source_sha256": {
+    "check.py": "feadc12b8414c6f8a341a502478141126a0b4a70eb5b34bc22487da69fa30325",
+    "fixtures.py": "a59feafd17040006c598ebf003ae56506ce590e65123e5a3f157c1d27d4fd733",
+    "overlay/Conformance.lean": "7a2fdcebd76c262be4f9aeba852fa44d5fcd2b861814cd10fa32747f0c0ada83",
+    "overlay/Conformance/Programs.lean": "601ef37076f857e8fb15428e74f4eecdebfbee7f24c2aa3ee35089be0fde175b",
+    "overlay/Conformance/ProofAudit.lean": "50d6cabf4a75bab04d01d910aba03cf44720bdad9766e5b85abb4aa2f329c851",
+    "overlay/ConformanceMain.lean": "f4a70e8c50e5bca0bf26f71ac073b026e76566b6f684b0811580f32c44155cd3",
+    "patches/0001-memcmp-model.patch": "ff8d47c719befe4743010d05b5bb5194ca11905f0b3ab157485197ed6409c1de",
+    "patches/0002-optional-rust-benchmarks.patch": "35d8eeff58dd5a6fc6a30cf5e7062f70e72dbbd690573aa86cae538160792b7b",
+    "patches/0004-optional-rust-benchmarks-dd409de.patch": "cf3a63ef888062765bc99585e1163376ee8654f1876f5fe454965b4f81b5da24",
+    "portable.py": "6ec07295ba3972ac25195e6ec3b16cc2a1ee620f9b67cd3348393346738c8ff6",
+    "runner/Cargo.lock": "c510ed5a127ae6b2733f0972beca6bc6b3d0acddf9e937baddaa8154f7977324",
+    "runner/Cargo.toml": "6f5b09a55064510781ba9f83fad6ec247b0f0019cb8d9cbb3a47aaddcdf0c589",
+    "runner/src/main.rs": "6b7a88d4c2a4bf4139bba8c2d9208572829e36b6ac7a8324c6142c40c3eb9eae",
+    "rust-toolchain.toml": "7d21c66a15f41bad66b82ed06a289f5dc8a6e3751951d2696bbf20ce296f2b0f"
+  },
+  "status": "passed",
+  "strict_proof_dependencies": false,
+  "target": "sbpf-v0",
+  "upstream_examples": {
+    "status": "not_run"
+  },
+  "upstream_revision": "dd409de0246dbf6ca132a1c615575f659d00e64c",
+  "versions": {
+    "cargo": "cargo 1.95.0 (f2d3ce0bd 2026-03-21)",
+    "lean": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+    "python": "3.12.14",
+    "rust": "rustc 1.95.0 (59807616e 2026-04-14)"
+  }
+}

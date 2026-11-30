@@ -1,0 +1,11 @@
+Warning: you are leaving 1 commit behind, not connected to
+any of your branches:
+
+  3b8be71 Fix transitive codeMayFail & recursive loop error-tag propagation; add 4 compiler soundness proofs (56 total)
+
+If you want to keep it by creating a new branch, this may be a good time
+to do so with:
+
+ git branch <new-branch-name> 3b8be71
+
+HEAD is now at 1a7b89d Fix 7 compiler bugs and prove compiler soundness (52 Lean 4 theorems)

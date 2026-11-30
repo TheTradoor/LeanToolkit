@@ -1,0 +1,8 @@
+✔ [61/71] Built Examples.Counter (1.4s)
+✔ [63/71] Built Examples.Counter:c.o (220ms)
+✔ [64/71] Built UserFixture (1.1s)
+✔ [67/71] Built UserFixture:c.o (236ms)
+✔ [68/71] Built ConformanceMain (1.3s)
+✔ [70/71] Built ConformanceMain:c.o (459ms)
+✔ [71/71] Built «conformance-model»:exe (1.2s)
+Build completed successfully (71 jobs).

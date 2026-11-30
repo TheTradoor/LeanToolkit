@@ -1,0 +1,2 @@
+LOOP_JOIN_PARAMS=1
+/workspace/scratch/6a5f2371ed4a/lean-svm-check/evidence/loop-join-structure/LoopJoin.lean:10:0: error: loop join must retain both constructor tag and payload

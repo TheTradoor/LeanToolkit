@@ -1,0 +1,2 @@
+Previous HEAD position was 3b8be71 Fix transitive codeMayFail & recursive loop error-tag propagation; add 4 compiler soundness proofs (56 total)
+HEAD is now at dd409de Model byte-exact FIPS 180-4 sol_sha256 and Agave write-protected sol_invoke_signed_c (fixes #3, #4)

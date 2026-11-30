@@ -1,0 +1,8 @@
+[lean-svm] Compiled Examples.DutchAuction.entrypoint (sBPF v0)
+  instructions : 737 (helpers: 10)
+  .text size   : 5896 bytes
+  .rodata size : 0 bytes
+  stack frame  : 384 bytes (spills: 31)
+  heap alloc   : 0 bytes (zero-allocation)
+  ELF .so size : 6904 bytes
+  output       : build/dutch_auction.so

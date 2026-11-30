@@ -1,0 +1,2 @@
+Previous HEAD position was dd409de Model byte-exact FIPS 180-4 sol_sha256 and Agave write-protected sol_invoke_signed_c (fixes #3, #4)
+HEAD is now at 1a7b89d Fix 7 compiler bugs and prove compiler soundness (52 Lean 4 theorems)

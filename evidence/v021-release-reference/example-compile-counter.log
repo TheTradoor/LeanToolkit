@@ -1,0 +1,8 @@
+[lean-svm] Compiled Examples.Counter.entrypoint (sBPF v0)
+  instructions : 85 (helpers: 0)
+  .text size   : 680 bytes
+  .rodata size : 0 bytes
+  stack frame  : 0 bytes (spills: 0)
+  heap alloc   : 0 bytes (zero-allocation)
+  ELF .so size : 1016 bytes
+  output       : build/counter.so

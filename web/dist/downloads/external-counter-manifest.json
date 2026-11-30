@@ -1,0 +1,536 @@
+{
+  "entrypoint": "UserFixture.entrypoint",
+  "fixtures": [
+    {
+      "data": [
+        0
+      ],
+      "expected": {
+        "code": 0,
+        "data": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          165,
+          90,
+          165,
+          90
+        ],
+        "lamports": 2000000
+      },
+      "id": "upstream-counter/init",
+      "state": [
+        40,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        165,
+        90,
+        165,
+        90
+      ],
+      "writable": true
+    },
+    {
+      "data": [
+        1
+      ],
+      "expected": {
+        "code": 0,
+        "data": [
+          41,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          165,
+          90,
+          165,
+          90
+        ],
+        "lamports": 2000000
+      },
+      "id": "upstream-counter/increment",
+      "state": [
+        40,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        165,
+        90,
+        165,
+        90
+      ],
+      "writable": true
+    },
+    {
+      "data": [
+        2,
+        5,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "expected": {
+        "code": 0,
+        "data": [
+          45,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          165,
+          90,
+          165,
+          90
+        ],
+        "lamports": 2000000
+      },
+      "id": "upstream-counter/add",
+      "state": [
+        40,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        165,
+        90,
+        165,
+        90
+      ],
+      "writable": true
+    },
+    {
+      "data": [
+        2,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "expected": {
+        "code": 0,
+        "data": [
+          40,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          165,
+          90,
+          165,
+          90
+        ],
+        "lamports": 2000000
+      },
+      "id": "upstream-counter/zero-delta",
+      "state": [
+        40,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        165,
+        90,
+        165,
+        90
+      ],
+      "writable": true
+    },
+    {
+      "data": [
+        2,
+        215,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255
+      ],
+      "expected": {
+        "code": 0,
+        "data": [
+          255,
+          255,
+          255,
+          255,
+          255,
+          255,
+          255,
+          255,
+          165,
+          90,
+          165,
+          90
+        ],
+        "lamports": 2000000
+      },
+      "id": "upstream-counter/maximum-result",
+      "state": [
+        40,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        165,
+        90,
+        165,
+        90
+      ],
+      "writable": true
+    },
+    {
+      "data": [
+        1
+      ],
+      "expected": {
+        "code": 103079215104,
+        "data": [
+          255,
+          255,
+          255,
+          255,
+          255,
+          255,
+          255,
+          255,
+          165,
+          90,
+          165,
+          90
+        ],
+        "lamports": 2000000
+      },
+      "id": "upstream-counter/increment-overflow",
+      "state": [
+        255,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255,
+        165,
+        90,
+        165,
+        90
+      ],
+      "writable": true
+    },
+    {
+      "data": [
+        2,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255
+      ],
+      "expected": {
+        "code": 103079215104,
+        "data": [
+          40,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          165,
+          90,
+          165,
+          90
+        ],
+        "lamports": 2000000
+      },
+      "id": "upstream-counter/add-overflow",
+      "state": [
+        40,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        165,
+        90,
+        165,
+        90
+      ],
+      "writable": true
+    },
+    {
+      "data": [
+        1
+      ],
+      "expected": {
+        "code": 17179869184,
+        "data": [
+          40,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          165,
+          90,
+          165,
+          90
+        ],
+        "lamports": 2000000
+      },
+      "id": "upstream-counter/read-only",
+      "state": [
+        40,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        165,
+        90,
+        165,
+        90
+      ],
+      "writable": false
+    },
+    {
+      "data": [],
+      "expected": {
+        "code": 12884901888,
+        "data": [
+          40,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          165,
+          90,
+          165,
+          90
+        ],
+        "lamports": 2000000
+      },
+      "id": "upstream-counter/empty-instruction",
+      "state": [
+        40,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        165,
+        90,
+        165,
+        90
+      ],
+      "writable": true
+    },
+    {
+      "data": [
+        2,
+        1
+      ],
+      "expected": {
+        "code": 12884901888,
+        "data": [
+          40,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          165,
+          90,
+          165,
+          90
+        ],
+        "lamports": 2000000
+      },
+      "id": "upstream-counter/short-add",
+      "state": [
+        40,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        165,
+        90,
+        165,
+        90
+      ],
+      "writable": true
+    },
+    {
+      "data": [
+        255
+      ],
+      "expected": {
+        "code": 12884901888,
+        "data": [
+          40,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          165,
+          90,
+          165,
+          90
+        ],
+        "lamports": 2000000
+      },
+      "id": "upstream-counter/invalid-operation",
+      "state": [
+        40,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        165,
+        90,
+        165,
+        90
+      ],
+      "writable": true
+    },
+    {
+      "data": [
+        1
+      ],
+      "expected": {
+        "code": 21474836480,
+        "data": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "lamports": 2000000
+      },
+      "id": "upstream-counter/short-state",
+      "state": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "writable": true
+    },
+    {
+      "data": [
+        1,
+        255
+      ],
+      "expected": {
+        "code": 0,
+        "data": [
+          41,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          165,
+          90,
+          165,
+          90
+        ],
+        "lamports": 2000000
+      },
+      "id": "upstream-counter/trailing-instruction",
+      "state": [
+        40,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        165,
+        90,
+        165,
+        90
+      ],
+      "writable": true
+    }
+  ],
+  "format": "lean-svm-check/external-v1",
+  "source": "UserFixture.lean"
+}

@@ -1,0 +1,8 @@
+[lean-svm] Compiled Conformance.memcmpEntry (sBPF v0)
+  instructions : 65 (helpers: 0)
+  .text size   : 520 bytes
+  .rodata size : 0 bytes
+  stack frame  : 0 bytes (spills: 0)
+  heap alloc   : 0 bytes (zero-allocation)
+  ELF .so size : 1440 bytes
+  output       : /workspace/scratch/5916942a9707/lean-svm-check/evidence/compiler-patch-latest/after/programs/memcmp.so

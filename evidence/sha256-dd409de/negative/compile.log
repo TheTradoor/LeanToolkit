@@ -1,0 +1,143 @@
+=== sBPF ASSEMBLY ===
+entrypoint:
+  ldxdw r2, [r1+0]
+  jlt r2, 1, bb1
+  mov64 r3, r1
+  add64 r3, 8
+  ldxb r4, [r1+8]
+  jeq r4, 255, bb5
+  mov64 r4, r1
+  add64 r4, 16
+  ja bb3
+bb5:
+  ldxdw r4, [r1+88]
+  add64 r4, 10343
+  and64 r4, -8
+  add64 r3, r4
+  mov64 r4, r3
+bb3:
+  add64 r2, -1
+bb8:
+  jeq r2, 0, bb17
+  ldxb r3, [r4+0]
+  jeq r3, 255, bb14
+  mov64 r3, r4
+  add64 r3, 8
+  ja bb12
+bb14:
+  ldxdw r3, [r4+80]
+  add64 r3, 10343
+  and64 r3, -8
+  add64 r3, r4
+bb12:
+  add64 r2, -1
+  mov64 r4, r3
+  ja bb8
+bb17:
+  ldxdw r2, [r4+0]
+  ldxb r3, [r1+10]
+  jeq r3, 0, bb20
+  ldxdw r3, [r1+88]
+  jlt r3, 40, bb21
+  jge r2, 7, _e0
+  lddw r1, 0x300000000
+  ja bb60
+_e0:
+  ldxb r3, [r4+8]
+  jle r3, 3, _e1
+  lddw r1, 0x300000000
+  ja bb60
+_e1:
+  mov64 r5, r10
+  add64 r5, -48
+  jle r3, 0, bb29
+  ldxb r6, [r4+9]
+  ldxb r7, [r4+10]
+  mov64 r8, r2
+  add64 r8, -7
+  jle r6, r8, _e2
+  lddw r1, 0x300000000
+  ja bb60
+_e2:
+  sub64 r8, r6
+  jle r7, r8, _e3
+  lddw r1, 0x300000000
+  ja bb60
+_e3:
+  mov64 r8, r4
+  add64 r8, 15
+  add64 r8, r6
+  stxdw [r10-48], r8
+  stxdw [r10-40], r7
+bb29:
+  jle r3, 1, bb28
+  ldxb r6, [r4+11]
+  ldxb r7, [r4+12]
+  mov64 r8, r2
+  add64 r8, -7
+  jle r6, r8, _e4
+  lddw r1, 0x300000000
+  ja bb60
+_e4:
+  sub64 r8, r6
+  jle r7, r8, _e5
+  lddw r1, 0x300000000
+  ja bb60
+_e5:
+  mov64 r8, r4
+  add64 r8, 15
+  add64 r8, r6
+  stxdw [r10-32], r8
+  stxdw [r10-24], r7
+bb28:
+  jle r3, 2, bb27
+  ldxb r6, [r4+13]
+  ldxb r7, [r4+14]
+  add64 r2, -7
+  jle r6, r2, _e6
+  lddw r1, 0x300000000
+  ja bb60
+_e6:
+  sub64 r2, r6
+  jle r7, r2, _e7
+  lddw r1, 0x300000000
+  ja bb60
+_e7:
+  add64 r4, 15
+  add64 r4, r6
+  stxdw [r10-16], r4
+  stxdw [r10-8], r7
+bb27:
+  add64 r1, 100
+  mov64 r2, r3
+  mov64 r3, r1
+  mov64 r1, r5
+  syscall sol_sha256
+  mov64 r1, r0
+  jeq r1, 0, bb49
+  lddw r0, 0x200000000
+  exit
+bb49:
+  mov64 r0, 0
+  exit
+bb60:
+  mov64 r0, r1
+  exit
+bb21:
+  lddw r0, 0x500000000
+  exit
+bb20:
+  lddw r0, 0x400000000
+  exit
+bb1:
+  lddw r0, 0xb00000000
+  exit
+
+[lean-svm] Compiled UserFixture.entrypoint (sBPF v0)
+  instructions : 122 (helpers: 0)
+  .text size   : 976 bytes
+  .rodata size : 0 bytes
+  stack frame  : 48 bytes (spills: 0)
+  heap alloc   : 0 bytes (zero-allocation)
+  ELF .so size : 1896 bytes
+  output       : /workspace/scratch/6a5f2371ed4a/lean-svm-check/evidence/sha256-dd409de/negative/programs/arithmetic.so

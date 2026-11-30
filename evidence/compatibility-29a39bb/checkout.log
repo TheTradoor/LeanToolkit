@@ -1,0 +1,2 @@
+Previous HEAD position was dd409de Model byte-exact FIPS 180-4 sol_sha256 and Agave write-protected sol_invoke_signed_c (fixes #3, #4)
+HEAD is now at 29a39bb Initial native Lean 4 to Solana sBPF optimizing compiler toolchain
