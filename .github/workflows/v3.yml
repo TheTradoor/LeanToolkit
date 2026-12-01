@@ -44,6 +44,8 @@ jobs:
           git clone https://github.com/MidTermDev/lean-Solana-client .work/lean-solana-client-v3
           git -C .work/lean-solana-client-v3 checkout --detach 4924368b6438b5adaaf023becf2858f9f83a0d2a
           python3 scripts/validate_v3.py --output evidence/ci-v3 --runtime-source .work/lean-solana-client-v3
+      - name: Reproduce fault accounting and Lean transfer contracts
+        run: python3 scripts/reproduce_contracts.py --runtime-source .work/lean-solana-client-v3 --output evidence/ci-contracts
       - name: Preserve execution evidence
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
@@ -51,6 +53,9 @@ jobs:
           name: sbpf-v3-evidence
           path: |
             evidence/ci-v3
+            evidence/ci-contracts/fault-cu/report.json
+            evidence/ci-contracts/fault-cu/fixtures.jsonl
+            evidence/ci-contracts/transfer
             evidence/ci-lean-checker.json
             .work/lean-checker-build.log
           if-no-files-found: warn
