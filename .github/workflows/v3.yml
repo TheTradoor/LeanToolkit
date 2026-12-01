@@ -27,6 +27,8 @@ jobs:
           echo "2b7ab1ed8b92d2e6abfaf41344823b510064dbc9c0260cac73eb496ab2dea6eb  $RUNNER_TEMP/lean.tar.zst" | sha256sum --check
           tar --zstd -xf "$RUNNER_TEMP/lean.tar.zst" -C "$RUNNER_TEMP"
           echo "$RUNNER_TEMP/lean-4.36.0-linux/bin" >> "$GITHUB_PATH"
+      - name: Build Lean verdict checker and audit its proofs
+        run: python3 lean_checker.py build
       - name: Check fixtures, validation, and runner
         run: |
           python3 -m unittest discover -s tests -v
@@ -35,6 +37,7 @@ jobs:
           cargo +1.97.1 fmt --manifest-path runner-v3/Cargo.toml --check
           cargo +1.97.1 clippy --locked --release --manifest-path runner-v3/Cargo.toml --all-targets -- -D warnings
           node --test web/tests/*.test.mjs
+          python3 scripts/recheck_lean_verdicts.py --output evidence/ci-lean-checker.json
       - name: Execute v3, CPI, and upgrade gates
         run: |
           mkdir -p .work
@@ -46,5 +49,8 @@ jobs:
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: sbpf-v3-evidence
-          path: evidence/ci-v3
+          path: |
+            evidence/ci-v3
+            evidence/ci-lean-checker.json
+            .work/lean-checker-build.log
           if-no-files-found: warn

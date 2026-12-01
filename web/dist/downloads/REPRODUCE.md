@@ -4,12 +4,18 @@ For the current sBPF v3, CPI, and upgrade evaluation, install Lean 4.36.0 and
 Rust 1.97.1, then run:
 
 ```sh
+python3 lean_checker.py build
 python3 scripts/validate_v3.py --output evidence/current-run
 ```
 
 See [the v3 profile](docs/SBPF_V3.md) for exact requirements and
 [the upgrade guide](docs/PROGRAM_UPGRADES.md) to compare your own binaries.
 The historical reproduction below remains available with Rust 1.95.0.
+
+The current CLI uses the [Lean verdict checker](docs/LEAN_CHECKER.md), including
+supplied-binary comparisons, verification and live probes. A failed checker build
+or proof audit stops evaluation. Historical downloadable archives retain their
+original implementation; use current source to reproduce the Lean migration.
 
 ## Historical v0 reproduction
 

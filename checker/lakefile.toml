@@ -1,0 +1,10 @@
+name = "leantoolkit-checker"
+version = "0.1.0"
+defaultTargets = ["lean-verdict", "LeanToolkit.Audit"]
+
+[[lean_lib]]
+name = "LeanToolkit"
+
+[[lean_exe]]
+name = "lean-verdict"
+root = "Main"

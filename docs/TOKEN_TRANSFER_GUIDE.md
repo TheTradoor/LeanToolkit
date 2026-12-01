@@ -1,5 +1,10 @@
 # Token transfer evaluation
 
+Current-source note: the CLI now requires Lean 4.36.0 for the
+[verdict checker](LEAN_CHECKER.md), including supplied-binary comparisons.
+The dated ZIP below is an unchanged historical package with a Python checker;
+its original prerequisites and checksum still apply to that archive only.
+
 Compare two supplied Solana Token program binaries against explicit state, error
 and compute expectations, then replay a saved failure. This guide describes a
 bounded six-case evaluation; it does not establish full program compatibility.

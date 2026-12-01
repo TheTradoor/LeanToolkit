@@ -10,6 +10,7 @@ import subprocess
 import sys
 import check
 import external
+import lean_checker
 
 FORMAT = 'lean-svm-check/accounts-v1'
 KEYS = [list(bytes.fromhex(value)) for value in ('8a88e3dd7409f195fd52db2d3cba5d72ca6709bf1d94121bf3748801b40f6f5c', '8139770ea87d175f56a35466c34c7ecccb8d8a91b4ee37a25df60f5b8fc9b394', 'ed4928c628d1c2c6eae90338905995612959273a5c63f93636c14614ac8737d1')]
@@ -101,22 +102,11 @@ def compare(fixtures, model, runtime):
     for label, rows in (('model', model), ('runtime', runtime)):
         if [row.get('id') for row in rows] != ids:
             raise ValueError(f'{label} outcomes must match fixture ordering exactly')
-    results = []
-    for fixture, native, compiled in zip(fixtures, model, runtime):
-        expected = fixture['expected']
-        m = {k: native[k] for k in expected}
-        r = {k: compiled[k] for k in expected}
-        reasons = []
-        if m != expected: reasons.append('model_vs_expected')
-        if r != expected: reasons.append('runtime_vs_expected')
-        if m != r: reasons.append('model_vs_runtime')
-        if compiled['code'] is None or (compiled['code'] == 0 and compiled['runtime_error'] is not None):
-            reasons.append('unexpected_runtime_error')
-        if native['model_limitations']:
-            reasons.append('model_contract_violation')
-        results.append(dict(id=fixture['id'], passed=not reasons, reasons=reasons,
-                            expected=expected, model=native, runtime=compiled))
-    return results
+    verdicts = lean_checker.check_cases('accounts', [
+        dict(id=f['id'], expected=f['expected'], model=m, runtime=r)
+        for f, m, r in zip(fixtures, model, runtime)])
+    return [dict(**v, expected=f['expected'], model=m, runtime=r)
+            for f, m, r, v in zip(fixtures, model, runtime, verdicts)]
 
 
 def hashes():
@@ -160,6 +150,7 @@ def run(args):
         raise RuntimeError('tool sources changed during execution')
     passed = sum(row['passed'] for row in rows)
     report = dict(format=FORMAT, status='passed' if passed == len(rows) else 'failed',
+        verdict_engine=lean_checker.identity(),
         created_at=datetime.now(timezone.utc).isoformat(), upstream_revision=args.revision,
         fixture_count=len(rows), passed=passed, failed=len(rows)-passed, results=rows,
         target=check.runtime_config(args.revision)['target'], runtime=check.runtime_config(args.revision)['runtime'],

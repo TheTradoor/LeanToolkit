@@ -9,7 +9,8 @@ import zipfile
 ROOT = Path(__file__).resolve().parents[1]
 ROOT_FILES = ('README.md', 'REPRODUCE.md', 'RELEASE_NOTES.md',
               'check.py', 'external.py', 'accounts.py', 'runtime_matrix.py', 'fixtures.py', 'portable.py', 'cpi.py', 'upgrade.py', 'minimize.py',
-              'capture.py', 'lean-toolchain', 'rust-toolchain.toml')
+              'capture.py', 'lean_checker.py', 'lean-toolchain', 'rust-toolchain.toml',
+              'checker/lakefile.toml', 'checker/lake-manifest.json', 'checker/lean-toolchain')
 DIRECTORIES = ('scripts', 'tests', 'overlay', 'patches', 'proposals', 'examples', 'docs', 'contributions', 'adapters')
 SUFFIXES = {'.py', '.lean', '.patch', '.json', '.md', '.log'}
 PIN = '0b534f9df7dbb53c39579a1c89f827b26ae20e42'
@@ -23,6 +24,8 @@ def source_files(root):
     paths += [p for p in (root / 'runner-v3').glob('*') if p.is_file() and p.suffix in {'.toml', '.lock'}]
     paths += list((root / 'runner-v3/src').rglob('*.rs'))
     paths += list((root / '.github/workflows').glob('*.yml'))
+    paths += list((root / 'checker').glob('*.lean'))
+    paths += list((root / 'checker/LeanToolkit').glob('*.lean'))
     for name in DIRECTORIES:
         paths += [p for p in (root / name).rglob('*') if p.is_file() and p.suffix in SUFFIXES
                   and '__pycache__' not in p.parts]

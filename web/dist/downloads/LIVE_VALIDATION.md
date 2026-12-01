@@ -54,7 +54,12 @@ establish recorded provenance, not remote attestation or a correctness proof.
 
 ## Run and reproduce
 
+Current probes use the [Lean verdict checker](LEAN_CHECKER.md). Install Lean
+4.36.0 and build/audit it before starting. The publisher workflow installs the
+checksum-pinned toolchain and records the checker identity in run provenance.
+
 ```sh
+python3 lean_checker.py build
 cargo +1.97.1 build --locked --release --manifest-path runner-v3/Cargo.toml --bin program-runner
 python3 scripts/live_validation.py --rounds 1 --seed example-seed --output artifacts/local-check
 python3 -m unittest tests.test_live_validation -v
@@ -62,7 +67,7 @@ node --test web/tests/live-api.test.mjs
 ```
 
 Node.js 24 is used for the SQLite-backed API tests. The Python command can run
-offline once the locked crate archive and runner are present. Save one complete
+offline once the locked crate archive, runner and audited Lean checker are present. Save one complete
 API evidence JSON or an event's `event` object from `events.jsonl`, then replay it:
 
 ```sh

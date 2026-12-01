@@ -6,7 +6,7 @@ It copies a supplied candidate binary and keeps the developer's explicit
 expectations. It never derives expected behavior by running the baseline.
 
 Capture needs Python 3.12+ and RPC access. Comparison and replay additionally need
-the Rust/C toolchain in [PROGRAM_UPGRADES.md](PROGRAM_UPGRADES.md). Once that
+the Lean/Rust/C toolchain in [PROGRAM_UPGRADES.md](PROGRAM_UPGRADES.md). Once that
 toolchain and the locked Cargo dependencies are installed, replay needs no RPC.
 
 ## Workflow

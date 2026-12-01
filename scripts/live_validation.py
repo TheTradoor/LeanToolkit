@@ -25,6 +25,7 @@ from urllib.request import Request, urlopen
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import check
 import upgrade
+import lean_checker
 from scripts.token_upgrade_fixtures import manifest, u64
 
 FORMAT = "leantoolkit-live-v1"
@@ -170,7 +171,7 @@ def main():
     state = {"format": FORMAT, "run_id": run_id, "sequence": 0, "state": "running", "started_at": utc(), "updated_at": utc(),
              "source_commit": commit, "run_url": run_url, "seed": seed, "completed": 0, "passed": 0, "mismatches": 0,
              "unique_inputs": 0, "controls_checked": 0, "controls_failed": 0, "round": 0, "round_completed": 0, "round_total": 12,
-             "provenance": provenance | {"runner_sha256": check.digest(runner), "source_sha256": upgrade.source_hashes() | {"scripts/live_validation.py": check.digest(Path(__file__))}}}
+             "provenance": provenance | {"verdict_engine": lean_checker.identity(), "runner_sha256": check.digest(runner), "source_sha256": upgrade.source_hashes() | {"scripts/live_validation.py": check.digest(Path(__file__))}}}
     seen = set()
     def emit(event=None):
         state["sequence"] += 1

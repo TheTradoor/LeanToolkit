@@ -1,0 +1,696 @@
+{
+  "format": "leantoolkit/lean-checker-validation-v1",
+  "status": "passed",
+  "created_at": "2026-12-01T17:29:35.557178+00:00",
+  "scope": "Recorded observation/verdict parity, including known failures. No fresh VM execution; not unique program coverage.",
+  "source_sha256": {
+    "checker/LeanToolkit/Audit.lean": "bbb3e218aa2e5d3c406fda7f349981b46af46da5996b2e00083122b7789f9136",
+    "checker/LeanToolkit/Core.lean": "329f43f8360a3111a571bf7b90b537985eccd240069bff8805db2bd381ad99ae",
+    "checker/LeanToolkit/Protocol.lean": "3a961cad72c0072c6f00c571e31d0981bfc61135bad4d58ad139ed81d68400dd",
+    "checker/Main.lean": "6c69ec334e1c7ca31199e5428ea956b10b4888e51cade527c2b4a8d7260cebd1",
+    "checker/lake-manifest.json": "7175086e383f254b5868731637ee769b3018695adc74c33b94ab16d7a493992e",
+    "checker/lakefile.toml": "587e5124d52f1580e5e2d48a45680bcd801a0a1358ae0c432fcbd456a0ffccc4",
+    "checker/lean-toolchain": "582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a",
+    "lean_checker.py": "0b17d4ea714a8ffee6a3bb09d9815e2e55471ec99ce225154005de8d67c198ed"
+  },
+  "binary_sha256": "00760f3050d6aaadb5bf160b3f4cdeaa332011266620f372758202e48d543597",
+  "kernel_proof_audit": [
+    {
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "theorem": "LeanToolkit.single_correct"
+    },
+    {
+      "axioms": [
+        "propext"
+      ],
+      "theorem": "LeanToolkit.accounts_correct"
+    },
+    {
+      "axioms": [
+        "propext"
+      ],
+      "theorem": "LeanToolkit.matrix_correct"
+    },
+    {
+      "axioms": [
+        "propext"
+      ],
+      "theorem": "LeanToolkit.upgrade_correct"
+    },
+    {
+      "axioms": [
+        "propext"
+      ],
+      "theorem": "LeanToolkit.shared_wrong_answer_rejected"
+    },
+    {
+      "axioms": [
+        "propext"
+      ],
+      "theorem": "LeanToolkit.every_runtime_account_matches"
+    },
+    {
+      "axioms": [
+        "propext"
+      ],
+      "theorem": "LeanToolkit.model_gap_rejected"
+    },
+    {
+      "axioms": [
+        "propext"
+      ],
+      "theorem": "LeanToolkit.unmapped_fault_rejected"
+    },
+    {
+      "axioms": [
+        "propext"
+      ],
+      "theorem": "LeanToolkit.candidate_override_preserves_baseline"
+    },
+    {
+      "axioms": [
+        "propext"
+      ],
+      "theorem": "LeanToolkit.accepted_upgrade_within_budgets"
+    },
+    {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "theorem": "LeanToolkit.increase_matches_signed_delta"
+    },
+    {
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "theorem": "LeanToolkit.lower_compute_within_increase"
+    }
+  ],
+  "groups": 66,
+  "cases": 7865,
+  "passed": 6991,
+  "failed": 874,
+  "verdict_differences": 0,
+  "recordings": [
+    {
+      "source": "evidence/account-package-reproduction/positive/report.json",
+      "profile": "accounts",
+      "cases": 41,
+      "passed": 41,
+      "failed": 0,
+      "request_and_verdict_sha256": "d5413e396a0a8b1aec379a029282967f8edc87a6afe11773de2f8e92c667bffc",
+      "recorded_report_sha256": "7df7864dceca4944cdf7a0ce5b64db436bef6a857b9d18492a0cd211ecbc05e5"
+    },
+    {
+      "source": "evidence/account-package-reproduction/runtime-faults/report.json",
+      "profile": "accounts",
+      "cases": 2,
+      "passed": 0,
+      "failed": 2,
+      "request_and_verdict_sha256": "8ab86c216744c736cc2d23e87096128120faad51686dbe17d1109900e6111f9c",
+      "recorded_report_sha256": "df4a7bba457ce8bc8d306088f222ca13968ef6a5efcaef473780b4827e00d93b"
+    },
+    {
+      "source": "evidence/account-package-reproduction/wrong-expectation/report.json",
+      "profile": "accounts",
+      "cases": 1,
+      "passed": 0,
+      "failed": 1,
+      "request_and_verdict_sha256": "191d401824eb64c9e7de63c911dd515793ea809a0359b89c95ce52cb7ea8e310",
+      "recorded_report_sha256": "48b2d716947e57dcd0efb954d0714ee5978026825b82b543c3d38d40fd4df51c"
+    },
+    {
+      "source": "evidence/compatibility-29a39bb/report.json",
+      "profile": "builtin",
+      "cases": 771,
+      "passed": 573,
+      "failed": 198,
+      "request_and_verdict_sha256": "ae93e2ddc8f0cd840919e383c15da93472c3dd2360c8ebaa1362f5ca76f76562",
+      "recorded_report_sha256": "42aaa3d4a54d8006d109677086a6e971ebec365f2b7cf9a9bd4f36ba22ad4303"
+    },
+    {
+      "source": "evidence/compatibility-29a39bb/report.json",
+      "profile": "builtin",
+      "cases": 771,
+      "passed": 771,
+      "failed": 0,
+      "request_and_verdict_sha256": "55da5d7a51ca6e2558e5e12f3988fca7b7080539226fbd52d34d452821adc9d0",
+      "recorded_report_sha256": "42aaa3d4a54d8006d109677086a6e971ebec365f2b7cf9a9bd4f36ba22ad4303"
+    },
+    {
+      "source": "evidence/compatibility-error-propagation/error-helpers-1a7b89d/report.json",
+      "profile": "external",
+      "cases": 21,
+      "passed": 11,
+      "failed": 10,
+      "request_and_verdict_sha256": "7672b9ec62c38f36fbbdd49e7e6f9a0c1a05019e6f68ff0daa4665eb67c03e85",
+      "recorded_report_sha256": "275b1789fe6537b7220f73f0d1d0f7bb4941a103e2a581671abd530adb22b6bd"
+    },
+    {
+      "source": "evidence/compatibility-error-propagation/error-helpers-3b8be71/report.json",
+      "profile": "external",
+      "cases": 21,
+      "passed": 21,
+      "failed": 0,
+      "request_and_verdict_sha256": "ac26e2acab8ec8ded3023242eecbf4ff0dab022b9607b5751c2f11fe0299738e",
+      "recorded_report_sha256": "6186b904a3f7aa5a0b2756720c77edc036a6b48bde2601a7b064c7827454ffb7"
+    },
+    {
+      "source": "evidence/compatibility-error-propagation/error-loop-1a7b89d/report.json",
+      "profile": "external",
+      "cases": 17,
+      "passed": 17,
+      "failed": 0,
+      "request_and_verdict_sha256": "fe257279cb3206d1f1ca4a989cb411b01e8856cb906ff15caf2cc6435ae5bcc8",
+      "recorded_report_sha256": "55015aaf56a5268282285dc8094b20d82f50c0731c8db1de11553fe86dbfea72"
+    },
+    {
+      "source": "evidence/current-dd409de/capped-counter/report.json",
+      "profile": "external",
+      "cases": 12,
+      "passed": 12,
+      "failed": 0,
+      "request_and_verdict_sha256": "f7fcfec83a6b2eb0925df120624cf719ac31227674a9a8ea0a73cba998c5ef4e",
+      "recorded_report_sha256": "65904e681e6389c758c7f46fcabd180c200cf6f10e109f11cc315ea1990780d6"
+    },
+    {
+      "source": "evidence/current-dd409de/error-helpers/report.json",
+      "profile": "external",
+      "cases": 21,
+      "passed": 21,
+      "failed": 0,
+      "request_and_verdict_sha256": "5b5028bb79dac56b0491e14d3033fed70933ab7a43cca0a01fa4fdd7231b401c",
+      "recorded_report_sha256": "ab4d93acf0b36185427f50015905fb151301021fa98d97fae2c4ac93ec3591d8"
+    },
+    {
+      "source": "evidence/current-dd409de/mul-div-ceil/report.json",
+      "profile": "external",
+      "cases": 155,
+      "passed": 155,
+      "failed": 0,
+      "request_and_verdict_sha256": "c32f040c1f0af7620e6da1ecef6a5fac2e9d9c66ba618169eb38f1664d8eaf9d",
+      "recorded_report_sha256": "183e66d062fb50f1442cbb3f8da06bd3a56e4b2b4a010e6f8429bccc817f0782"
+    },
+    {
+      "source": "evidence/current-dd409de/negative/run/report.json",
+      "profile": "external",
+      "cases": 12,
+      "passed": 11,
+      "failed": 1,
+      "request_and_verdict_sha256": "53ad38922aa842abeefd1ab829fe2c1932ff3816fb5f415f1083d67b19cff6c6",
+      "recorded_report_sha256": "e2ed024bbb7a03a6415aa2e35ab3dc4f36b5f8ff82ad9f23a942853d9a113252"
+    },
+    {
+      "source": "evidence/current-dd409de/upstream-counter-exact/report.json",
+      "profile": "external",
+      "cases": 19,
+      "passed": 19,
+      "failed": 0,
+      "request_and_verdict_sha256": "1da595da8ce6f8e90b221cebb2bddb10b3a2d87935ceddc2c3cf1476e6cf6828",
+      "recorded_report_sha256": "42fcf2f23ac306d67926b91c5e6d5b047c87f3d404af2d3211c1fcf17722fe20"
+    },
+    {
+      "source": "evidence/current-dd409de/wide-mul-div/report.json",
+      "profile": "external",
+      "cases": 6,
+      "passed": 6,
+      "failed": 0,
+      "request_and_verdict_sha256": "2dda8a49da8d614629fd22571926ece907a4fdc03450798bd2f943b79613999f",
+      "recorded_report_sha256": "dfc7aaa66c91a840afb82f9ad39f31c2db99f078d15bb0e937a8ca664ef8164c"
+    },
+    {
+      "source": "evidence/developer-reproduction/native/report.json",
+      "profile": "builtin",
+      "cases": 771,
+      "passed": 771,
+      "failed": 0,
+      "request_and_verdict_sha256": "92cdecff86fbd47e5f2813c03c58a66f429221552a8322274f0d322806368392",
+      "recorded_report_sha256": "622c7bdc3b22beede77a4dc38fefb1c4c653912abc565600d7b62331a13cd03b"
+    },
+    {
+      "source": "evidence/developer-reproduction/sha256/negative/report.json",
+      "profile": "external",
+      "cases": 154,
+      "passed": 153,
+      "failed": 1,
+      "request_and_verdict_sha256": "fd1c443fdd6081a1809f50bc044621fb2371736304da08f430825cdca2371e03",
+      "recorded_report_sha256": "fb3353069a119f160e7b835fd04c43410de1fb0f4842e593053ad5b45c05383d"
+    },
+    {
+      "source": "evidence/developer-reproduction/sha256/positive/report.json",
+      "profile": "external",
+      "cases": 154,
+      "passed": 154,
+      "failed": 0,
+      "request_and_verdict_sha256": "3929cb5dd1e9673773ec0dbc8bd9e9df144804c66243bd9d2a0ad5874e92d6b3",
+      "recorded_report_sha256": "9fc678368e7c3744093ca6d10dcdca9bc2b2a1d7eb08e474fe7f6515c926175f"
+    },
+    {
+      "source": "evidence/external-counter-1a7b89d/report.json",
+      "profile": "external",
+      "cases": 13,
+      "passed": 13,
+      "failed": 0,
+      "request_and_verdict_sha256": "903913c5a847822ef59f8583880ae0bcfca0f64d61c821411070342523266bf1",
+      "recorded_report_sha256": "4c72f20bb067005b7d29b9d97ba59174e8e4f8a25c963c9b7bc96374974c7277"
+    },
+    {
+      "source": "evidence/external-wide-1a7b89d/report.json",
+      "profile": "external",
+      "cases": 6,
+      "passed": 6,
+      "failed": 0,
+      "request_and_verdict_sha256": "4fba64b923110ff4be0896caac855b7cc51b23c7d782bc9a123458c1b85b16c4",
+      "recorded_report_sha256": "dd53ed2cdf834c7bb4738e5a2a665a72b9e5806c7ef5a09790eb75a59ad748c4"
+    },
+    {
+      "source": "evidence/external-wide-latest/report.json",
+      "profile": "external",
+      "cases": 6,
+      "passed": 0,
+      "failed": 6,
+      "request_and_verdict_sha256": "b027346e486c009d150907a93471c6c7d25e1769563b80d44946841fb6e1aa64",
+      "recorded_report_sha256": "fbd13c60c9b914dd112c836c07127632a76e1cd62081350a67e2270ca8eda1ea"
+    },
+    {
+      "source": "evidence/latest-5e12d4a/report.json",
+      "profile": "builtin",
+      "cases": 771,
+      "passed": 567,
+      "failed": 204,
+      "request_and_verdict_sha256": "02663940695baec1d200f45cc4a19c8868612ee4d296abafb79cc418049be31c",
+      "recorded_report_sha256": "338585812eb49b17eb4d8cbfb3cbe1d924f8f301d1b1c17a3b3f51faac60741e"
+    },
+    {
+      "source": "evidence/latest-5e12d4a/report.json",
+      "profile": "builtin",
+      "cases": 771,
+      "passed": 765,
+      "failed": 6,
+      "request_and_verdict_sha256": "4b7fd915344318e93a575c12e7789c8dc3d77c59f3ea0f0309fed73ee1e4d00a",
+      "recorded_report_sha256": "338585812eb49b17eb4d8cbfb3cbe1d924f8f301d1b1c17a3b3f51faac60741e"
+    },
+    {
+      "source": "evidence/runtime-matrix-496af74-v1/positive/report.json",
+      "profile": "matrix",
+      "cases": 41,
+      "passed": 41,
+      "failed": 0,
+      "request_and_verdict_sha256": "6d34e72b08cbca6b76747b2ed81d6b5ffb07298376919ed003d171dd3fdbadc6",
+      "recorded_report_sha256": "b86513b29f156cb288b142efc21219604b529ee07c1fffd7e30bda39f546bf2f"
+    },
+    {
+      "source": "evidence/runtime-matrix-496af74-v1/runtime-faults/report.json",
+      "profile": "matrix",
+      "cases": 2,
+      "passed": 0,
+      "failed": 2,
+      "request_and_verdict_sha256": "437fedde6e9c16df3ca28c395f9a13fe5ca9eaf5affe06d8bf87a3e6409c94d7",
+      "recorded_report_sha256": "b418d4a450ebc855cc1e82506de725804917c74d529be5319d5c6d28e42fc81f"
+    },
+    {
+      "source": "evidence/runtime-matrix-496af74-v1/wrong-expectation/report.json",
+      "profile": "matrix",
+      "cases": 1,
+      "passed": 0,
+      "failed": 1,
+      "request_and_verdict_sha256": "e38540fd51d29fd00f7d0016cdaebcf85dd948e9cb018138334d02bbc219d0aa",
+      "recorded_report_sha256": "dd75cf681ef4a39008131982daf1576b26b472aea88aff7bce72582a34b3af57"
+    },
+    {
+      "source": "evidence/upstream-1a7b89d/report.json",
+      "profile": "builtin",
+      "cases": 771,
+      "passed": 573,
+      "failed": 198,
+      "request_and_verdict_sha256": "29397343349a333862a2a08508f8cdfc7ec9c3a6f187f956f7b744063d02a57d",
+      "recorded_report_sha256": "10405e40d440cc940ced00d350b7b9e2b8059005aa89f20cbe645ad0620de559"
+    },
+    {
+      "source": "evidence/upstream-1a7b89d/report.json",
+      "profile": "builtin",
+      "cases": 771,
+      "passed": 771,
+      "failed": 0,
+      "request_and_verdict_sha256": "7ba6e44b8ead446d86b2102033d94412bf988161226ed28a1a637557f1b54f3c",
+      "recorded_report_sha256": "10405e40d440cc940ced00d350b7b9e2b8059005aa89f20cbe645ad0620de559"
+    },
+    {
+      "source": "evidence/v021-release-candidate/report.json",
+      "profile": "builtin",
+      "cases": 771,
+      "passed": 567,
+      "failed": 204,
+      "request_and_verdict_sha256": "659561f36d4714a36c32837ec4b30aef8438fecff0549b9089070c50b5ac18be",
+      "recorded_report_sha256": "38364a928f4ea989288c0b4d9f6d9316aa8eff8479f8dcb630db15808a2e2ecd"
+    },
+    {
+      "source": "evidence/v021-release-candidate/report.json",
+      "profile": "builtin",
+      "cases": 771,
+      "passed": 765,
+      "failed": 6,
+      "request_and_verdict_sha256": "ad199df51de5a9d6656d52838d3fd6a058c67840d5afca03a55733db6a111c42",
+      "recorded_report_sha256": "38364a928f4ea989288c0b4d9f6d9316aa8eff8479f8dcb630db15808a2e2ecd"
+    },
+    {
+      "source": "web/dist/downloads/LeanToolkit_Reduction_Evidence_2026-12-01.zip!reduction/budget-control/original/report.json",
+      "profile": "upgrade",
+      "cases": 1,
+      "passed": 0,
+      "failed": 1,
+      "request_and_verdict_sha256": "74a60e733fe2b1c3986b1066f05e415093af716c3411748b8b5591c1379340df",
+      "recorded_report_sha256": "bc14cf340cde85c4ddcb5e5648c38a5786b5b0f5289e757767b28e703da6f5b3"
+    },
+    {
+      "source": "web/dist/downloads/LeanToolkit_Reduction_Evidence_2026-12-01.zip!reduction/budget-control/trials/0001/report.json",
+      "profile": "upgrade",
+      "cases": 1,
+      "passed": 0,
+      "failed": 1,
+      "request_and_verdict_sha256": "d8e8f175b21c9f358aa4f8c88554fe6e5409d178e98b8a48dfbc2c88590bced6",
+      "recorded_report_sha256": "dd496e3ae4cff9678fec38b6ce23635961c6e18ff63cf0f1b4f6997ea488a2d1"
+    },
+    {
+      "source": "web/dist/downloads/LeanToolkit_Reduction_Evidence_2026-12-01.zip!reduction/original/report.json",
+      "profile": "upgrade",
+      "cases": 1,
+      "passed": 0,
+      "failed": 1,
+      "request_and_verdict_sha256": "974682a098d95f9c4443637753b951e012ae4801d0f7a5060996120d3ca30135",
+      "recorded_report_sha256": "5ae77e83cb8365ab77af7246ab71ef87a0445e18ba06b9b2265d2933c94c769c"
+    },
+    {
+      "source": "web/dist/downloads/LeanToolkit_Reduction_Evidence_2026-12-01.zip!reduction/trials/0001/report.json",
+      "profile": "upgrade",
+      "cases": 1,
+      "passed": 0,
+      "failed": 1,
+      "request_and_verdict_sha256": "bca54b78dd2558959e042249b296639fa1ca3c42df040bedb5c1d21d2e1111ad",
+      "recorded_report_sha256": "5c68dc3305dc86e03114355e46191c20a36ab66f17cef34fa18af662d8f0794a"
+    },
+    {
+      "source": "web/dist/downloads/LeanToolkit_Reduction_Evidence_2026-12-01.zip!reduction/trials/0002/report.json",
+      "profile": "upgrade",
+      "cases": 1,
+      "passed": 0,
+      "failed": 1,
+      "request_and_verdict_sha256": "61a463989285de36022dca4e1a0438548c5bc963c6aed98973bc80984e7b62c5",
+      "recorded_report_sha256": "feed321c8969fa24f800033bcb81405904bf14b29425fbdb79fafc5994955937"
+    },
+    {
+      "source": "web/dist/downloads/LeanToolkit_Reduction_Evidence_2026-12-01.zip!reduction/trials/0003/report.json",
+      "profile": "upgrade",
+      "cases": 1,
+      "passed": 0,
+      "failed": 1,
+      "request_and_verdict_sha256": "aed6619b05e7342d5c5cf4811c22f0d3896079668abd7b543a7e74afbf469fbd",
+      "recorded_report_sha256": "addeaafe3ba36b26612238b1d0d1b716cb55af1ca5541d57bc964a12bff05740"
+    },
+    {
+      "source": "web/dist/downloads/LeanToolkit_Reduction_Evidence_2026-12-01.zip!reduction/trials/0008/report.json",
+      "profile": "upgrade",
+      "cases": 1,
+      "passed": 0,
+      "failed": 1,
+      "request_and_verdict_sha256": "60c779c2c175c916fc4c6d263e2dd653fc50e841a42e8b28404d3968d476fe1b",
+      "recorded_report_sha256": "ad35cba4e66a82bc14c31e9a1d64eb34087b0de855f6fe340feda77a5dc0ad26"
+    },
+    {
+      "source": "web/dist/downloads/LeanToolkit_Reduction_Evidence_2026-12-01.zip!reduction/trials/0009/report.json",
+      "profile": "upgrade",
+      "cases": 1,
+      "passed": 0,
+      "failed": 1,
+      "request_and_verdict_sha256": "09091cb13effab10625d365abce63b9a9ceb1861ff802a251826ee24270ad7f7",
+      "recorded_report_sha256": "95b632a8572c1c659f7f44928f5b7dfb70d88806ffab3f326be7de91eae64d58"
+    },
+    {
+      "source": "web/dist/downloads/LeanToolkit_Reduction_Evidence_2026-12-01.zip!reduction/trials/0010/report.json",
+      "profile": "upgrade",
+      "cases": 1,
+      "passed": 0,
+      "failed": 1,
+      "request_and_verdict_sha256": "923fe3d775458ccf7068b1e599a9e7dd74a2c73a4543bebebb0c9d80e7edb6f8",
+      "recorded_report_sha256": "9c836fa33463f5b5d4bc727e73b67c4c9876e1a1ddb4382d64ab8c1761f346bb"
+    },
+    {
+      "source": "web/dist/downloads/LeanToolkit_Reduction_Evidence_2026-12-01.zip!reduction/trials/0015/report.json",
+      "profile": "upgrade",
+      "cases": 1,
+      "passed": 0,
+      "failed": 1,
+      "request_and_verdict_sha256": "b60965af1a5889135fcabb0745fd342b393e43a49687ad5420b708b2429d0730",
+      "recorded_report_sha256": "a5358e12289e5214ecc645c6b2fe3e1bd109d5634810fd45e0ea4b878044670d"
+    },
+    {
+      "source": "web/dist/downloads/LeanToolkit_Reduction_Evidence_2026-12-01.zip!reduction/trials/0016/report.json",
+      "profile": "upgrade",
+      "cases": 1,
+      "passed": 0,
+      "failed": 1,
+      "request_and_verdict_sha256": "c2e8c10a4d7e0f07e5ba260f27a80e110785de70b930ccc45ee639715ee672f8",
+      "recorded_report_sha256": "16692f60df71065be0b24c5839165b88e62ba6f20947a6e18167447adbef3fed"
+    },
+    {
+      "source": "web/dist/downloads/LeanToolkit_Reduction_Evidence_2026-12-01.zip!reduction/trials/0017/report.json",
+      "profile": "upgrade",
+      "cases": 1,
+      "passed": 0,
+      "failed": 1,
+      "request_and_verdict_sha256": "32eaa39154afe18b4f1901a0af0f950d4bc36d7da5a472438f3866f98e9c7c6b",
+      "recorded_report_sha256": "4dff9a54723aeca1e201703ae6055f5dddd4d9858e20a77e4de61754f522568a"
+    },
+    {
+      "source": "web/dist/downloads/LeanToolkit_Reduction_Evidence_2026-12-01.zip!reduction/trials/0022/report.json",
+      "profile": "upgrade",
+      "cases": 1,
+      "passed": 0,
+      "failed": 1,
+      "request_and_verdict_sha256": "1f84ff4e944fb527fecbe880186ca969d76d2fb2e2960605119d8872f4b1b8ca",
+      "recorded_report_sha256": "9bb2fbfcd8d476585e8a8bad08866aaacf346f72818850b1e1eb7da5b3990fcb"
+    },
+    {
+      "source": "web/dist/downloads/LeanToolkit_Reduction_Evidence_2026-12-01.zip!reduction/trials/0023/report.json",
+      "profile": "upgrade",
+      "cases": 1,
+      "passed": 0,
+      "failed": 1,
+      "request_and_verdict_sha256": "034241419a411ab012dd8101a42623580b45fbe8835f4bb6d7f72d3f93c71909",
+      "recorded_report_sha256": "a18f1d4fda81a2c0f2cb717fc6877cae17436a50dffad2e29e5f678f3725067a"
+    },
+    {
+      "source": "web/dist/downloads/LeanToolkit_Reduction_Evidence_2026-12-01.zip!reduction/trials/0024/report.json",
+      "profile": "upgrade",
+      "cases": 1,
+      "passed": 0,
+      "failed": 1,
+      "request_and_verdict_sha256": "c17d3fca794292da6992bcb2e76296bbef66b3420f22f0b28d59afd7d40f5d71",
+      "recorded_report_sha256": "eefde56de6a5f83de06e53c4e453a7658aa980f15603d8da0f4da987ba5fbff8"
+    },
+    {
+      "source": "web/dist/downloads/LeanToolkit_Reduction_Evidence_2026-12-01.zip!reduction/trials/0026/report.json",
+      "profile": "upgrade",
+      "cases": 1,
+      "passed": 0,
+      "failed": 1,
+      "request_and_verdict_sha256": "3b506f143780479e57843e8bac38d31fdd3fb4ff9bfab51cc91760a7c6f14fc0",
+      "recorded_report_sha256": "46dbe73fad6a6f7ad4e892e83f0bd80f1eb787955a6fbfabcd098bf1b364d9fe"
+    },
+    {
+      "source": "web/dist/downloads/LeanToolkit_Reduction_Evidence_2026-12-01.zip!reduction/trials/0031/report.json",
+      "profile": "upgrade",
+      "cases": 1,
+      "passed": 0,
+      "failed": 1,
+      "request_and_verdict_sha256": "431333d59f191961e9ead0774d0c4d10009d44386242179bcac3af97aff5e0c9",
+      "recorded_report_sha256": "0d3fe7a4cc3a778efd37818f571d69fd0323159c69e0d98d9d929b8ebb0c0c9c"
+    },
+    {
+      "source": "web/dist/downloads/LeanToolkit_Reduction_Evidence_2026-12-01.zip!reduction/trials/0032/report.json",
+      "profile": "upgrade",
+      "cases": 1,
+      "passed": 0,
+      "failed": 1,
+      "request_and_verdict_sha256": "91a8d8426982261dd39a22454a3e6b44dbe826d4bec9ef91b1775e31ae4093da",
+      "recorded_report_sha256": "82bac2b474c82f8742d47c3d88615f697169a913e0ece96b28f46836f78366d2"
+    },
+    {
+      "source": "web/dist/downloads/LeanToolkit_Reduction_Evidence_2026-12-01.zip!reduction/trials/0033/report.json",
+      "profile": "upgrade",
+      "cases": 1,
+      "passed": 0,
+      "failed": 1,
+      "request_and_verdict_sha256": "67f0d03084bffaea661f5d0ae8f1b0f58a74ccc9e42a49a33a198a57f7de72dd",
+      "recorded_report_sha256": "14d634fdab1a3fb839e73b2cb966362fdcfb8b8af50275211299dd5362805a7d"
+    },
+    {
+      "source": "web/dist/downloads/LeanToolkit_Reduction_Evidence_2026-12-01.zip!reduction/trials/0035/report.json",
+      "profile": "upgrade",
+      "cases": 1,
+      "passed": 0,
+      "failed": 1,
+      "request_and_verdict_sha256": "b8698699efa4902965ab9e3186fc4bed422a21762b3160280b0e5db38968db94",
+      "recorded_report_sha256": "c4ece88938c5830d41eff67b8c3fb12685730481a12637150155c9ee71c1ff41"
+    },
+    {
+      "source": "web/dist/downloads/LeanToolkit_Reduction_Evidence_2026-12-01.zip!reduction/trials/0040/report.json",
+      "profile": "upgrade",
+      "cases": 1,
+      "passed": 0,
+      "failed": 1,
+      "request_and_verdict_sha256": "ef3aa0f2670a041a0b4d102026c0b9630a0e4d1cc31cb74d975f7eb90f06250b",
+      "recorded_report_sha256": "47d4e195022ee6680d36aad367059d737d10b7e96b08c96b5f5bc5cd413e1cd7"
+    },
+    {
+      "source": "web/dist/downloads/LeanToolkit_Reduction_Evidence_2026-12-01.zip!reduction/trials/0041/report.json",
+      "profile": "upgrade",
+      "cases": 1,
+      "passed": 0,
+      "failed": 1,
+      "request_and_verdict_sha256": "f36961d32373c6ceb61277c1666632ab55998b3f8ef6befcd4605a6fa0468b40",
+      "recorded_report_sha256": "07a0eb7fdf435e686145d47520b717fb950491aae451608ab291a17cd0b13047"
+    },
+    {
+      "source": "web/dist/downloads/LeanToolkit_Reduction_Evidence_2026-12-01.zip!reduction/trials/0042/report.json",
+      "profile": "upgrade",
+      "cases": 1,
+      "passed": 0,
+      "failed": 1,
+      "request_and_verdict_sha256": "0145227f810f078b4449e64cab79da8a1e6112a66d3d51688d30150893144818",
+      "recorded_report_sha256": "022e85a8f52f7171842d5406cb82d6f6680e8d57056ec9c5b2c62aaabf175444"
+    },
+    {
+      "source": "web/dist/downloads/LeanToolkit_Reduction_Evidence_2026-12-01.zip!reduction/trials/0043/report.json",
+      "profile": "upgrade",
+      "cases": 1,
+      "passed": 0,
+      "failed": 1,
+      "request_and_verdict_sha256": "0b9fdf722ed1d773f1f999e10d9ce9bb8cbaaa9d8e7d359d11658a6818940ab9",
+      "recorded_report_sha256": "8578c6771a42a365ac0f8c3beeadb3abfe142cce0dfcdad8ba809beb5ec82fcb"
+    },
+    {
+      "source": "web/dist/downloads/LeanToolkit_Reduction_Evidence_2026-12-01.zip!reduction/trials/0044/report.json",
+      "profile": "upgrade",
+      "cases": 1,
+      "passed": 0,
+      "failed": 1,
+      "request_and_verdict_sha256": "086b8e4a19295be042a835e667adf803fbc794016b692b96fcfd2480fe1db77b",
+      "recorded_report_sha256": "c47db5267d5b6426a7b87916fccaa63d24380e7371cd4b835447f2bbf10f5ba8"
+    },
+    {
+      "source": "web/dist/downloads/LeanToolkit_Runtime_Matrix_v3_2026-12-01.zip!runtime-matrix-v3/runtime-faults/account-evidence/report.json",
+      "profile": "accounts",
+      "cases": 2,
+      "passed": 0,
+      "failed": 2,
+      "request_and_verdict_sha256": "56ae085766b3e9510a67e864f91f332f45dd9869e0870b166a4a1b1c8c8fa1f8",
+      "recorded_report_sha256": "37b98428a63158990c2da99d59b37216bb5df038f75e0d7f197216edbbfe2718"
+    },
+    {
+      "source": "web/dist/downloads/LeanToolkit_Runtime_Matrix_v3_2026-12-01.zip!runtime-matrix-v3/runtime-faults/report.json",
+      "profile": "matrix",
+      "cases": 2,
+      "passed": 0,
+      "failed": 2,
+      "request_and_verdict_sha256": "e87350c2ab001bd88b589a379dc6c8c4614c07c13aa1dbd5f54135f25b2d3626",
+      "recorded_report_sha256": "c3fb41717af851911128708b534d4f41ef5271f4828f346648720c33c26bd9ab"
+    },
+    {
+      "source": "web/dist/downloads/LeanToolkit_State_Capture_Evidence_2026-12-01.zip!controlled-regression/dependency/comparison/report.json",
+      "profile": "upgrade",
+      "cases": 1,
+      "passed": 1,
+      "failed": 0,
+      "request_and_verdict_sha256": "332636d6fb9e9352378afac8d3d8fff47c872b49779befc7f5aad4dd99d06fe1",
+      "recorded_report_sha256": "7aab895c5afef1ea4a218e552380a031a477cef6c22407c8e6840a5a14cdf76b"
+    },
+    {
+      "source": "web/dist/downloads/LeanToolkit_State_Capture_Evidence_2026-12-01.zip!mainnet-comparison/report.json",
+      "profile": "upgrade",
+      "cases": 1,
+      "passed": 1,
+      "failed": 0,
+      "request_and_verdict_sha256": "350d8b0ead1f7aa6109b60434629396fd4218647244f6d93b5613f6813e4d219",
+      "recorded_report_sha256": "1317137af184737225b86e2180520af6559f17ebe40f6b690f5d63998c7e4527"
+    },
+    {
+      "source": "web/dist/downloads/Lean_SVM_Check_v3_Evidence_2026-11-30.zip!evidence/v3-0b534f9-20261130-final/cpi/positive/report.json",
+      "profile": "accounts",
+      "cases": 23,
+      "passed": 23,
+      "failed": 0,
+      "request_and_verdict_sha256": "9ddee888a5faed7238d5e5c17ce8786883982915361fa5b586b9ceca63eca584",
+      "recorded_report_sha256": "50810d1e735eeb0b72a3e15a7c3baa9da3b71bd47900b09ab04e00f8fa5eb07a"
+    },
+    {
+      "source": "web/dist/downloads/Lean_SVM_Check_v3_Evidence_2026-11-30.zip!evidence/v3-0b534f9-20261130-final/cpi/privilege-faults/report.json",
+      "profile": "accounts",
+      "cases": 2,
+      "passed": 0,
+      "failed": 2,
+      "request_and_verdict_sha256": "d9e7cad1531cd6fa92959215e310899b326a1736dcbbfeae966574870d269215",
+      "recorded_report_sha256": "227fbbfe7d44adaee93280b7bcaa13659f8d289699276b9f3d9fa1180c104821"
+    },
+    {
+      "source": "web/dist/downloads/Lean_SVM_Check_v3_Evidence_2026-11-30.zip!evidence/v3-0b534f9-20261130-final/cpi/wrong-expectation/report.json",
+      "profile": "accounts",
+      "cases": 1,
+      "passed": 0,
+      "failed": 1,
+      "request_and_verdict_sha256": "806e448ac10173d577bcc177c82bd83c16fface220c4942bc6039570f38dde5b",
+      "recorded_report_sha256": "c25807b8d07450f6931c4e10c5d6bedb5d1e49a9549f7ecf1bb948bdbc85cb32"
+    },
+    {
+      "source": "web/dist/downloads/Lean_SVM_Check_v3_Evidence_2026-11-30.zip!evidence/v3-0b534f9-20261130-final/external/mul-div-ceil/report.json",
+      "profile": "external",
+      "cases": 155,
+      "passed": 155,
+      "failed": 0,
+      "request_and_verdict_sha256": "caff4166a49114c3d92d9cf43bf1fbb34de55e01682409104cd7be8de989ca2c",
+      "recorded_report_sha256": "4c38775e3f73883fa6326baba6a6e8745dc85c32c5bd766b0c55c26c6d7ab02b"
+    },
+    {
+      "source": "web/dist/downloads/Lean_SVM_Check_v3_Evidence_2026-11-30.zip!evidence/v3-0b534f9-20261130-final/upgrade/compute-budget/report.json",
+      "profile": "upgrade",
+      "cases": 1,
+      "passed": 0,
+      "failed": 1,
+      "request_and_verdict_sha256": "0ca4ec84c824b361419ba6dc4f9f95ec1ef33890cb3aac6c697b432af1cb1bd7",
+      "recorded_report_sha256": "bf694cd2bfafd8e8f6cb55f2c299a78722fd84ee8454a3811e17b4b46d2725bd"
+    },
+    {
+      "source": "web/dist/downloads/Lean_SVM_Check_v3_Evidence_2026-11-30.zip!evidence/v3-0b534f9-20261130-final/upgrade/token-replay/report.json",
+      "profile": "upgrade",
+      "cases": 1,
+      "passed": 1,
+      "failed": 0,
+      "request_and_verdict_sha256": "f0c75407b5c1a168e09694938f0a595f049506d8f4e193c674f6c94067651ecf",
+      "recorded_report_sha256": "510aac40e720c279041b9df3704c90c28e8c59ecd25f19d10b004bab74fc8d41"
+    },
+    {
+      "source": "web/dist/downloads/Lean_SVM_Check_v3_Evidence_2026-11-30.zip!evidence/v3-0b534f9-20261130-final/upgrade/token/report.json",
+      "profile": "upgrade",
+      "cases": 6,
+      "passed": 6,
+      "failed": 0,
+      "request_and_verdict_sha256": "91a8556e7723500c5091cd12532ab16d639fcb2100ef972dde24cbb8b2104556",
+      "recorded_report_sha256": "b148d8c24340a4a7d6ff62d3e8c2e455b6bfc75fb44e4e1b4ef456c31a157672"
+    },
+    {
+      "source": "web/dist/downloads/Lean_SVM_Check_v3_Evidence_2026-11-30.zip!evidence/v3-0b534f9-20261130-final/upgrade/wrong-expectation/report.json",
+      "profile": "upgrade",
+      "cases": 1,
+      "passed": 0,
+      "failed": 1,
+      "request_and_verdict_sha256": "00fefd001aa7e7b60b2c9a2bb4692d93af560666b0ff5eb8ef6c8470e1641c15",
+      "recorded_report_sha256": "ce7b891a2838702307a1978586bf63c578d3c36a7c40216bc5a467ac23df95b9"
+    }
+  ]
+}

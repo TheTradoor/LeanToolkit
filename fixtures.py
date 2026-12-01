@@ -2,6 +2,7 @@
 import math
 import random
 import struct
+import lean_checker
 
 MASK = (1 << 64) - 1
 INVALID_DATA = 3 << 32
@@ -134,22 +135,12 @@ def compare(cases, model, runtime):
     for name, outcomes in (("model", model), ("runtime", runtime)):
         if [item["id"] for item in outcomes] != ids:
             raise ValueError(f"{name}: missing, duplicated, reordered, or unexpected results")
-    rows = []
-    for case, lean, svm in zip(cases, model, runtime):
-        expected = oracle(case)
-        l, r = projection(lean), projection(svm)
-        reasons = []
-        if l != expected:
-            reasons.append("model_vs_reference")
-        if r != expected:
-            reasons.append("runtime_vs_reference")
-        if l != r:
-            reasons.append("model_vs_runtime")
-        if not svm["owner_unchanged"] or not svm["executable_unchanged"]:
-            reasons.append("unexpected_account_metadata")
-        rows.append(dict(id=case["id"], kind=case["kind"], passed=not reasons,
-                         reasons=reasons, expected=expected, model=lean, runtime=svm))
-    return rows
+    expected = [oracle(case) for case in cases]
+    verdicts = lean_checker.check_cases("builtin", [
+        dict(id=c["id"], expected=e, model=m, runtime=r)
+        for c, e, m, r in zip(cases, expected, model, runtime)])
+    return [dict(**v, kind=c["kind"], expected=e, model=m, runtime=r)
+            for c, e, m, r, v in zip(cases, expected, model, runtime, verdicts)]
 
 
 def reduce_memcmp(case, preserves_failure):
