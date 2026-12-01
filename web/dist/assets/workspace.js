@@ -110,7 +110,7 @@ export function initWorkspace(onDataset, onInspect, onFailure) {
       const tr = element('tr'); const id = element('td', row.id, 'case-id'); id.title = row.id; tr.append(id);
       const status = element('td', row.verdict.replaceAll('-', ' ').toUpperCase(), row.verdict === 'regression' ? 'coral-text' : row.verdict === 'resolved' ? 'lime-text' : ''); tr.append(status);
       tr.append(element('td', row.cuDelta === null ? 'N/A' : `${row.cuDelta > 0 ? '+' : ''}${row.cuDelta}`, 'mono'));
-      const action = element('td'), button = element('button', '↗', 'inspect-button'); button.setAttribute('aria-label', `Inspect candidate ${row.id}`);
+      const action = element('td'), button = element('button', 'Inspect', 'inspect-button'); button.setAttribute('aria-label', `Inspect candidate ${row.id}`);
       button.addEventListener('click', () => { selected = 'b'; inspect(); const data = reports.b.data; onInspect(data.cases.find(c => c.fixture.id === row.id), $('#compare-mode-b').value); });
       action.append(button); tr.append(action); tbody.append(tr);
     }

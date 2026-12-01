@@ -11,7 +11,7 @@ if (!reduced.matches && 'IntersectionObserver' in window) {
   }), { threshold: 0.07 });
   document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
 }
-startScene($('#ascii-scene'), $('#motion-toggle'));
+if ($('#ascii-scene')) startScene($('#ascii-scene'), $('#motion-toggle'));
 
 let evidence = null;
 let mode = 'baseline';
@@ -56,7 +56,7 @@ function renderCases() {
       const td = el('td', value, 'operation-value'); td.title = value; tr.append(td);
     }
     const status = el('td'); status.append(el('span', r.passed ? 'MATCHED' : 'MISMATCH', `result-badge${r.passed ? '' : ' fail'}`)); tr.append(status);
-    const action = el('td'); const button = el('button', '↗', 'inspect-button');
+    const action = el('td'); const button = el('button', 'Inspect', 'inspect-button');
     button.setAttribute('aria-label', `Inspect ${c.fixture.id}`); button.addEventListener('click', () => showCase(c));
     action.append(button); tr.append(action); rows.append(tr);
   }
@@ -129,7 +129,7 @@ $('#download-case').addEventListener('click', () => {
   a.click(); setTimeout(() => URL.revokeObjectURL(url), 1000);
 });
 for (const [id, fixed] of [['#witness-original', false], ['#witness-fixed', true]]) {
-  $(id).addEventListener('click', () => {
+  $(id)?.addEventListener('click', () => {
     setActive('.comparison-tabs button', $(id));
     $('#witness-model').textContent = fixed ? '−1' : '0';
     $('#witness-sign').textContent = fixed ? '=' : '≠';
@@ -139,15 +139,15 @@ for (const [id, fixed] of [['#witness-original', false], ['#witness-fixed', true
     verdict.classList.toggle('fixed', fixed);
   });
 }
-$('#inspect-witness').addEventListener('click', event => {
+$('#inspect-witness')?.addEventListener('click', event => {
   if (!evidence) return;
   event.preventDefault(); const witness = evidence.cases.find(c => c.fixture.id === 'memcmp/equal-prefix');
   if (!witness) { toast('This imported report does not contain the example case.'); return; }
   if (evidence.modes.includes('baseline')) mode = 'baseline';
   setActive('[data-mode]', $(`[data-mode="${mode}"]`)); renderCases(); showCase(witness);
 });
-$('#copy-command').addEventListener('click', async () => {
-  const text = 'unzip Lean_SVM_Check_v0.3.2.zip\ncd lean-svm-check\n' + $('#run-command').textContent;
+$('#copy-command')?.addEventListener('click', async () => {
+  const text = 'unzip LeanToolkit-main.zip\ncd LeanToolkit-main\n' + $('#run-command').textContent;
   try { await navigator.clipboard.writeText(text); toast('Quickstart commands copied.'); }
   catch { toast('Copy is unavailable here. Select the commands in the panel.'); }
 });
