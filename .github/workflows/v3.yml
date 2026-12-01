@@ -36,7 +36,11 @@ jobs:
           cargo +1.97.1 clippy --locked --release --manifest-path runner-v3/Cargo.toml --all-targets -- -D warnings
           node --test web/tests/*.test.mjs
       - name: Execute v3, CPI, and upgrade gates
-        run: python3 scripts/validate_v3.py --output evidence/ci-v3
+        run: |
+          mkdir -p .work
+          git clone https://github.com/MidTermDev/lean-Solana-client .work/lean-solana-client-v3
+          git -C .work/lean-solana-client-v3 checkout --detach 4924368b6438b5adaaf023becf2858f9f83a0d2a
+          python3 scripts/validate_v3.py --output evidence/ci-v3 --runtime-source .work/lean-solana-client-v3
       - name: Preserve execution evidence
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
