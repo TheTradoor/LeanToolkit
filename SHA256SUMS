@@ -1374,7 +1374,7 @@ d5db29d0d9b66b651e26016d3b9a655f65f70765958c7c54424bb9bfa895d65a  web/dist/asset
 7e6b2818edbd8f6a01ae80641cc8f16a51080d08fb4e532be3a0b6f74adb07da  web/dist/assets/licenses/IBM-Plex-Mono-OFL.txt
 564ce565c371c5e5bbf286006565a7c9aa55a9f56e7ca58d56e05d649dd61a72  web/dist/assets/licenses/Space-Grotesk-OFL.txt
 53d97bf30858651909c3e8944840a5328879364caa487fa0725ca05fb3203d33  web/dist/assets/live.css
-a7ae406fda607da44c444523eaacadc5a9059533251ab76cb2c25770721e879b  web/dist/assets/live.js
+5c7749bc6ca131f89d3986754edc03ca927a65b81a584fae2ff6ae91525bbf19  web/dist/assets/live.js
 a9203af4b059db6672e5711a63a61eb2725d988919fe806175c11fd7cb0cb2a3  web/dist/assets/motion.js
 045001682d637534b718e6e58537ecae48b351cdb9f20838912aeba4444baf97  web/dist/assets/portable.js
 8ae62d4165df313dfb4a00f22bf1f3110f41db25d6c3feb9dc905611b188aab1  web/dist/assets/report-worker.js
@@ -1447,7 +1447,7 @@ ffd3ace3ec7b210bfe455e44b3ace4fd5d9837a5e98b610cf4c9d79a599af6eb  web/dist/downl
 307adf44c65ad355cea207859929840b74a58c3d073c3edb439f2765f57e9434  web/dist/runtime.html
 71d90d3ba6dc1c84b5e7428610ccf1a31aad3234c8b074f7d80a35a228a50b59  web/dist/upgrades.html
 bb8d0611cd2c7434450d71a62b286446ae9102f691928f7f5582eddd784dd822  web/dist/workspace.html
-74c8f1deb2547567db9160712474e0f584d2b5e78580266f50226a0060cdeebc  web/live/api.mjs
+f0d3e6b219e8f4fea5dc19d5216ef975f814aca2429f1dfe1bd87dbb88eadba8  web/live/api.mjs
 0ea9426a447d8ea63c04eb8d499aeddabd62826e4189de65b48066e28dca4949  web/live/hosting/app/api/live/evidence/[id]/route.ts
 73127b7f9ce9c5176e8af06cba6b9d02c5634ef47f132b5737ad7ca6f5aa263a  web/live/hosting/app/api/live/ingest/route.ts
 0820b9c15c40685560fe504ecd2fd90406767804e855d2a346b318a0a6ea0979  web/live/hosting/app/api/live/network/route.ts
@@ -1457,5 +1457,5 @@ d2ac6c0998c8458f4e759c79b591c20daee1b5869a29b9482347e23d18894d0a  web/live/hosti
 63cc0d512eb4851e899eff7e1aadeef01c48ba7bc78de03cf1b684f05c9b2763  web/package.json
 98935d0520d1b9e25371465fbcf23b4b75ef4743a90c5240e10698a6fc7c9b06  web/tests/evidence.test.mjs
 90a1e6e861776e5afd428768ef452c12f32c59f97c90a9d46230594f52a20aa0  web/tests/external.test.mjs
-de0365d74b3d2ab5acc688520c604e5a8102268f4fb4899eb27b0ce681f5d8a5  web/tests/live-api.test.mjs
+9f166d48fba732fb2b50408595864f1a98e728fdfbd064cdc11348e770f1fbaa  web/tests/live-api.test.mjs
 cdb55345cfc0eab22008259b6efa38447b57646c8cd0321ef74defff361e97bc  web/tests/portable.test.mjs
