@@ -102,6 +102,13 @@ private def checkCase (profile : String) (j : Json) : Except String Json := do
         runtime_error := ← field r "runtime_error" }
       ensure c.expected.code.isSome "expected program code is missing"
       pure (singleReasons (profile == "external") c)
+    else if profile == "cpi" then do
+      let c : CpiCase := {
+        expected := ← observation expected
+        model := ← observation m
+        runtime := ← observation r
+        model_limitations := ← field m "model_limitations" }
+      pure (cpiReasons c)
     else if profile == "accounts" then do
       let c : AccountCase := {
         expected := ← accountState expected
@@ -139,7 +146,7 @@ def process (request : Json) : Except String Json := do
   let version : String ← field request "protocol"
   ensure (version == protocolVersion) "unsupported checker protocol"
   let profile : String ← field request "profile"
-  ensure (["builtin", "external", "accounts", "matrix", "upgrade"].contains profile) "unknown checker profile"
+  ensure (["builtin", "external", "accounts", "matrix", "upgrade", "cpi"].contains profile) "unknown checker profile"
   let cases : Array Json ← field request "cases"
   ensure (!cases.isEmpty && cases.size ≤ 25000) "expected 1..25000 cases"
   let mut ids : Std.HashSet String := {}

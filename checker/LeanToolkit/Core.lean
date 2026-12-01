@@ -60,6 +60,12 @@ structure AccountCase where
   model_limitations : List String
   runtime_error : Option String
 
+structure CpiCase where
+  expected : Observation
+  model : Observation
+  runtime : Observation
+  model_limitations : List String
+
 structure MatrixCase where
   expected : AccountState
   model : AccountState
@@ -116,6 +122,11 @@ def accountReasons (c : AccountCase) : List String :=
   require "unexpected_runtime_error" (mappedRuntime c.runtime.code c.runtime_error) ++
   require "model_contract_violation" (c.model_limitations = [])
 
+def cpiReasons (c : CpiCase) : List String :=
+  agreement c.model c.runtime c.expected "model_vs_expected" "runtime_vs_expected" ++
+  require "model_contract_violation" (c.model_limitations = [])
+
+
 def matrixReasons (c : MatrixCase) : List String :=
   require "native_model_vs_expected" (c.model = c.expected) ++
   require "litesvm_vs_expected" (c.reference = c.expected) ++
@@ -132,6 +143,10 @@ def upgradeReasons (c : UpgradeCase) : List String :=
   require "compute_limit_exceeded" (c.candidate_cu ≤ c.max_compute_units)
 
 def accepts (reasons : List String) : Bool := decide (reasons = [])
+
+theorem cpi_correct (c : CpiCase) : accepts (cpiReasons c) = true ↔
+    c.model = c.expected ∧ c.runtime = c.expected ∧ c.model_limitations = [] := by
+  simp [accepts, cpiReasons, agreement_empty_iff, and_assoc]
 
 def SingleContract (external : Bool) (c : SingleCase) : Prop :=
   c.model = c.expected ∧ c.runtime = c.expected ∧

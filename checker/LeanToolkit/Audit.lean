@@ -5,7 +5,7 @@ open Lean Elab Command
 /- Reject unfinished proofs, native-decide trust, and project-specific axioms. -/
 run_cmd do
   let names : Array Name := #[
-    ``LeanToolkit.single_correct, ``LeanToolkit.accounts_correct,
+    ``LeanToolkit.single_correct, ``LeanToolkit.accounts_correct, ``LeanToolkit.cpi_correct,
     ``LeanToolkit.matrix_correct, ``LeanToolkit.upgrade_correct,
     ``LeanToolkit.shared_wrong_answer_rejected, ``LeanToolkit.every_runtime_account_matches,
     ``LeanToolkit.model_gap_rejected, ``LeanToolkit.unmapped_fault_rejected,
