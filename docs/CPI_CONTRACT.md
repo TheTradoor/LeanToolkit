@@ -1,13 +1,16 @@
 # Bounded caller/callee CPI
 
 Status: implemented on the pinned sBPF v3 profile. See `examples/cpi/README.md` and
-`docs/SBPF_V3.md` for commands and the native privilege-fault limitation.
+`docs/SBPF_V3.md` for commands and the bounded typed native adapter.
 
 The implementation uses upstream `0b534f9` and a separate `cpi-v1` report
-contract. `SvmState.cpiHandler` provides a native callee-model hook at that pin.
-`sysInvokeSignedC` decodes the invocation and limits writeback, but this does not
-by itself establish equivalence to Agave's signer, owner, or privilege checks.
-Those checks must be explicit in the bounded model and verified against runtime.
+contract. `CpiNative.M` lifts the caller's existing operations into a typed error
+channel. At invocation it decodes the real ABI memory and calls the bounded callee
+model. A privilege fault aborts the caller continuation as `Failure.runtime`;
+ordinary return codes use `Failure.program`. Successful writeback uses the pinned
+runtime's address policy. No integer sentinel or post-execution error inference
+represents a privilege fault. These checks are tested against the reference VM;
+this does not establish general Agave equivalence.
 
 ## Programs and observations
 
@@ -40,9 +43,9 @@ unsupported seeds, duplicate accounts, nested CPI and account resizing.
 | Caller rejects after successful CPI | Both programs' account state rolls back |
 | Valid propagated signer | Callee accepts the authorized signer |
 | Missing signer | Callee rejects without committed writes |
-| Attempted signer escalation | Runtime rejects; model reproduces or explicitly reports a gap |
+| Attempted signer escalation | Both return the exact typed privilege fault and unchanged accounts |
 | Read-only callee account | Write is rejected and transaction state is unchanged |
-| Attempted writable escalation | Runtime rejects; never mapped to program success |
+| Attempted writable escalation | Both return the exact typed privilege fault and unchanged accounts |
 | Wrong callee program/owner | Explicit rejection under the selected contract |
 | Wrong fixture expectation | Gate detects it even if model and runtime agree |
 
@@ -59,5 +62,12 @@ and arbitrary applications require separate contracts and evidence.
 
 The [bounded CPI specification](CPI_SPECIFICATION.md) adds a typed transaction
 model, kernel-checked properties and fresh comparisons. It treats privilege
-escalation as a runtime fault. This does not change this native UInt64 adapter's
-result representation or the existing failing privilege controls.
+escalation as a runtime fault. The current native adapter also represents that
+fault distinctly. `scripts/check_cpi_spec.py` compares all 70 cases through the
+specification, typed native caller and fresh compiled-program execution.
+
+`scripts/native_cpi_source.py` deterministically rebinds the checked-in caller's
+effects to `CpiNative`; the generated source is retained with evidence. Caller
+checks, arithmetic and ordering are preserved by this tested source translation,
+not by a compiler correctness theorem. The old native representation gap remains
+visible in historical reports.
