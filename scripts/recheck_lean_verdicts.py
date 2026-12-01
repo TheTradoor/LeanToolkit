@@ -12,6 +12,7 @@ import zipfile
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 import lean_checker
+import cpi
 
 
 def requests(report, read, parent):
@@ -22,8 +23,10 @@ def requests(report, read, parent):
             yield 'builtin', rows, [dict(id=r['id'], expected=r['expected'], model=r['model'], runtime=r['runtime']) for r in rows]
     elif fmt in ('lean-svm-check/external-v1', 'lean-svm-check/accounts-v1', 'lean-svm-check/cpi-v1'):
         rows = report['results']
-        yield ('external' if fmt == 'lean-svm-check/external-v1' else 'accounts'), rows, [
-            dict(id=r['id'], expected=r['expected'], model=r['model'], runtime=r['runtime']) for r in rows]
+        typed = fmt == 'lean-svm-check/cpi-v1' and report.get('comparison_profile') == 'cpi'
+        yield ('cpi' if typed else 'external' if fmt == 'lean-svm-check/external-v1' else 'accounts'), rows, [
+            dict(id=r['id'], expected=cpi.expected_observation(r['expected']) if typed else r['expected'],
+                 model=r['model'], runtime=r['runtime']) for r in rows]
     elif fmt == 'lean-svm-check/runtime-matrix-v1':
         rows = report['results']
         yield 'matrix', rows, [dict(id=r['id'], expected=r['expected'],
@@ -48,7 +51,7 @@ def run():
                            text=True, capture_output=True, timeout=120, check=True)
     proofs = [json.loads(line.split('CHECKER_PROOF_JSON=', 1)[1]) for line in audit.stdout.splitlines()
               if 'CHECKER_PROOF_JSON=' in line]
-    if len(proofs) != 12 or any(set(p['axioms']) - {'propext', 'Quot.sound', 'Classical.choice'} for p in proofs):
+    if len(proofs) != 13 or any(set(p['axioms']) - {'propext', 'Quot.sound', 'Classical.choice'} for p in proofs):
         raise RuntimeError('incomplete proof audit')
     groups, seen = [], set()
 
@@ -80,8 +83,8 @@ def run():
                 if PurePosixPath(name).name == 'report.json':
                     evaluate(f'{path.relative_to(ROOT)}!{name}', archive.read(name), archive.read,
                              PurePosixPath(name).parent)
-    if {r['profile'] for r in groups} != {'builtin', 'external', 'accounts', 'matrix', 'upgrade'}:
-        raise RuntimeError('recordings did not exercise every checker profile')
+    if not {'builtin', 'external', 'accounts', 'matrix', 'upgrade'} <= {r['profile'] for r in groups}:
+        raise RuntimeError('recordings did not exercise every historical checker profile')
     return dict(format='leantoolkit/lean-checker-validation-v1', status='passed',
                 created_at=datetime.now(timezone.utc).isoformat(),
                 scope='Recorded observation/verdict parity, including known failures. No fresh VM execution; not unique program coverage.',
@@ -101,7 +104,7 @@ def main():
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(result, indent=2) + '\n')
     print(f"{result['cases']} recorded outcomes; {result['failed']} known failures retained; "
-          f"12 kernel-checked properties; no verdict differences. {args.output}")
+          f"13 kernel-checked properties; no historical verdict differences. {args.output}")
 
 
 if __name__ == '__main__':

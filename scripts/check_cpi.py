@@ -39,7 +39,7 @@ def execute(path, output, source, expected_exit):
         [json.loads(l) for l in (output / f"{name}.jsonl").read_text().splitlines()]
         for name in ("model", "runtime")
     ]
-    if accounts.compare(value["fixtures"], *observed) != report["results"]:
+    if cpi.compare(value["fixtures"], *observed) != report["results"]:
         raise RuntimeError("CPI verdict mismatch")
     return report
 
@@ -60,14 +60,14 @@ def main():
     for name, value in zip(("wrong-expectation", "privilege-faults"), controls()):
         path = out / (name + "-input.json")
         check.json_write(path, value)
-        reports.append(execute(path, out / name, a.source, 1))
+        reports.append(execute(path, out / name, a.source, 1 if name == "wrong-expectation" else 0))
     wrong, faults = reports
     if wrong["failed"] != 1 or set(wrong["results"][0]["reasons"]) != {
         "model_vs_expected",
         "runtime_vs_expected",
     }:
         raise RuntimeError("wrong CPI expectation was not isolated")
-    if faults["fixture_count"] != 2 or faults["failed"] != 2:
+    if faults["fixture_count"] != 2 or faults["passed"] != 2 or faults["failed"]:
         raise RuntimeError("missing privilege controls")
     for fixture, row in zip(controls()[1]["fixtures"], faults["results"]):
         if (
@@ -76,11 +76,12 @@ def main():
             != "InstructionError(0, PrivilegeEscalation)"
             or row["runtime"]["accounts"] != fixture["accounts"]
             or row["model"]["accounts"] != fixture["accounts"]
-            or row["model"]["model_limitations"]
-            != ["cpi_privilege_fault_not_representable_as_program_code"]
+            or row["model"]["model_limitations"] != []
+            or row["model"]["code"] is not None
+            or row["model"]["runtime_error"] != row["runtime"]["runtime_error"]
         ):
             raise RuntimeError(
-                "CPI privilege fault must roll back with a visible native result-type gap"
+                "CPI privilege fault must abort distinctly and roll back every data account"
             )
     result = dict(
         format="lean-svm-check/cpi-suite-v1",
@@ -88,7 +89,7 @@ def main():
         positive_cases=positive["passed"],
         wrong_expectation_detected=True,
         privilege_faults_detected=2,
-        native_privilege_fault_equivalence="not established",
+        native_privilege_fault_equivalence="observed for the bounded pair; not a universal proof",
         reports={
             name: check.digest(out / name / "report.json")
             for name in ("positive", "wrong-expectation", "privilege-faults")

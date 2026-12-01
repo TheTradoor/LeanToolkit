@@ -164,6 +164,18 @@ def main():
     if len(verdicts) != len(values) or not all(v is True for v in verdicts):
         failed = [f["id"] for f, v in zip(values, verdicts) if v is not True]
         raise RuntimeError(f"CPI observation mismatch: {failed}")
+    # Exercise the byte-level native caller too, including outer-check precedence.
+    native_input = out / "native-input.jsonl"
+    native_input.write_text("".join(json.dumps({k:f[k] for k in ("id", "data", "accounts", "callee")})+"\n" for f in values))
+    native_binary = ROOT / ".work/cpi/.lake/build/bin/cpi-model"
+    if check.digest(native_binary) != provenance["native_model_sha256"]:
+        raise ValueError("native CPI binary differs from the verified build; rebuild cpi.py")
+    native_raw = invoke([native_binary, native_input])
+    (out / "native.jsonl").write_text(native_raw)
+    native = [json.loads(line) for line in native_raw.splitlines()]
+    native_verdicts = cpi.compare(values, native, runtime)
+    if not all(r["passed"] for r in native_verdicts):
+        raise RuntimeError("typed native CPI adapter differs from explicit expectations")
     # Deliberate corruptions reach the Lean comparator, not a Python equality verdict.
     controls_to_check = []
     for name, field, value in (("data", "data", [1]), ("owner", "owner", [7]*32),
@@ -207,6 +219,7 @@ def main():
             compute_units=r["compute_units"]) for f,r,v in zip(values,runtime,verdicts)],
         negative_controls=[dict(name=n, accepted=v) for (n,_),v in zip(controls_to_check,rejected)],
         invalid_inputs_rejected=len(invalid), upstream_revision=provenance["upstream_revision"],
+        typed_native_cases=len(native_verdicts), typed_native_binary_sha256=check.digest(native_binary),
         build_report_sha256=check.digest(source/"report.json"), runner_sha256=check.digest(runner),
         harness_sha256={n:check.digest(ROOT/n) for n in ("scripts/check_cpi_spec.py",
             "scripts/cpi_fixtures.py", "cpi.py", "upgrade.py", "runner-v3/Cargo.lock",
@@ -214,7 +227,7 @@ def main():
         spec_source_sha256={p.name:check.digest(p) for p in PACKAGE.iterdir() if p.is_file()},
         spec_binary_sha256=check.digest(spec), comparison_binary_sha256=check.digest(compare),
         artifact_sha256={p.name:check.digest(p) for p in out.iterdir() if p.is_file()},
-        scope="Transaction-boundary specification for two distinct accounts, one callee, no seeds, nesting, aliases or resizing. Kernel-checked model properties plus finite LiteSVM comparisons; not a compiler, runtime or full-SVM proof. Existing UInt64 native CPI representation gap remains open."))
+        scope="Transaction-boundary specification for two distinct accounts, one callee, no seeds, nesting, aliases or resizing. Kernel-checked model properties plus finite typed-native and LiteSVM comparisons; not a compiler, runtime or full-SVM proof."))
     print(json.dumps(dict(status="passed", cases=len(values), properties=12,
         negative_controls=len(rejected), invalid_inputs_rejected=len(invalid))))
     return 0
