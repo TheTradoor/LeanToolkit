@@ -27,7 +27,9 @@ a newly discovered bug and does not increase the unexpected mismatch counter.
 - Negative controls checked / failed detection: separate control totals.
 - Cumulative executions: sum of persisted run counters, never a browser timer.
 - Mainnet slot: independent finalized Solana public-RPC context, sampled every
-  five seconds. It is not a block validated by LeanToolkit.
+  five seconds. The Solana public endpoint has a PublicNode fallback; responses
+  identify the successful source. Failed refreshes preserve an explicitly stale
+  observation or report unavailability. It is not a block validated by LeanToolkit.
 
 The UI polls execution state every 2.5 seconds. A missing heartbeat becomes stale
 after 75 seconds. Counters retain the last observed values. Hidden tabs suspend
