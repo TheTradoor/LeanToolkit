@@ -14,6 +14,30 @@ import check
 import external
 import lean_checker
 from scripts.cpi_fixtures import FORMAT
+from scripts.native_cpi_source import translate
+
+
+def expected_observation(expected):
+    code = expected["code"]
+    names = {2: "InvalidArgument", 3: "InvalidInstructionData", 4: "InvalidAccountData",
+             5: "AccountDataTooSmall", 7: "IncorrectProgramId", 8: "MissingRequiredSignature",
+             11: "NotEnoughAccountKeys", 24: "ArithmeticOverflow"}
+    error = (None if code == 0 else "PrivilegeEscalation" if code is None
+             else names[code >> 32])
+    return expected | dict(runtime_error=f"InstructionError(0, {error})" if error else None,
+                           return_data=None)
+
+
+def compare(fixtures, model, runtime):
+    ids = [f["id"] for f in fixtures]
+    for label, rows in (("model", model), ("runtime", runtime)):
+        if [row.get("id") for row in rows] != ids:
+            raise ValueError(f"{label} outcomes must match fixture ordering exactly")
+    verdicts = lean_checker.check_cases("cpi", [dict(id=f["id"],
+        expected=expected_observation(f["expected"]), model=m, runtime=r)
+        for f, m, r in zip(fixtures, model, runtime)])
+    return [dict(**v, expected=f["expected"], model=m, runtime=r)
+            for f, m, r, v in zip(fixtures, model, runtime, verdicts)]
 
 
 def load_manifest(path):
@@ -82,6 +106,7 @@ def source_hashes():
             "accounts.py",
             "external.py",
             "scripts/cpi_fixtures.py",
+            "scripts/native_cpi_source.py",
             "examples/cpi/Caller.lean",
             "examples/cpi/Callee.lean",
         )
@@ -107,11 +132,14 @@ def run(args):
         data = (check.ROOT / f"examples/cpi/{name}.lean").read_bytes()
         (check.WORK / f"{name}.lean").write_bytes(data)
         (output / f"{name}.lean").write_bytes(data)
-    for name in ("CpiMain", "CpiModel"):
+    native = translate((check.ROOT / "examples/cpi/Caller.lean").read_text())
+    (check.WORK / "NativeCaller.lean").write_text(native)
+    (output / "NativeCaller.lean").write_text(native)
+    for name in ("CpiMain", "CpiModel", "CpiNative"):
         shutil.copyfile(check.ROOT / f"overlay/{name}.lean", output / f"{name}.lean")
     with (check.WORK / "lakefile.toml").open("a") as f:
         f.write(
-            '\n[[lean_lib]]\nname = "Caller"\n\n[[lean_lib]]\nname = "Callee"\n\n[[lean_lib]]\nname = "CpiModel"\n\n[[lean_exe]]\nname = "cpi-model"\nroot = "CpiMain"\n'
+            '\n[[lean_lib]]\nname = "Caller"\n\n[[lean_lib]]\nname = "Callee"\n\n[[lean_lib]]\nname = "CpiModel"\n\n[[lean_lib]]\nname = "CpiNative"\n\n[[lean_lib]]\nname = "NativeCaller"\n\n[[lean_exe]]\nname = "cpi-model"\nroot = "CpiMain"\n'
         )
     print(
         "Building CPI caller, callee and independent native specification", flush=True
@@ -165,7 +193,7 @@ def run(args):
         output / "runtime.jsonl",
         check.ROOT,
     )
-    rows = accounts.compare(manifest["fixtures"], model, runtime)
+    rows = compare(manifest["fixtures"], model, runtime)
     if hashes != source_hashes():
         raise RuntimeError("sources changed during execution")
     passed = sum(r["passed"] for r in rows)
@@ -177,6 +205,8 @@ def run(args):
         "Callee.so",
         "CpiMain.lean",
         "CpiModel.lean",
+        "CpiNative.lean",
+        "NativeCaller.lean",
         "native-input.jsonl",
         "runtime-input.jsonl",
         "programs.json",
@@ -185,6 +215,7 @@ def run(args):
     ]
     report = dict(
         format=FORMAT,
+        comparison_profile="cpi",
         verdict_engine=lean_checker.identity(),
         status="passed" if passed == len(rows) else "failed",
         created_at=datetime.now(timezone.utc).isoformat(),
@@ -198,6 +229,7 @@ def run(args):
         source_sha256=hashes,
         artifact_sha256={p: check.digest(output / p) for p in artifacts},
         runner_sha256=check.digest(runner),
+        native_model_sha256=check.digest(check.WORK / ".lake/build/bin/cpi-model"),
         versions={
             "lean": check.capture(["lake", "env", "lean", "--version"], check.WORK),
             "rust": check.capture(["rustc", "+1.97.1", "--version"], check.ROOT),
@@ -206,7 +238,7 @@ def run(args):
             "programs": "fixed caller and callee; real loader and signed transactions",
             "data_accounts": 2,
             "native_callee": "independent bounded specification; no fixture expectations read",
-            "privilege_faults": "native result representation gap remains explicit",
+            "privilege_faults": "typed native fault aborts at invocation; distinct from program return codes",
             "seeds": "unsupported",
             "nested_cpi": "unsupported",
             "aliases": "rejected",
