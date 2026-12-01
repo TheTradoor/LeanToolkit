@@ -348,3 +348,10 @@ See [the contract and limits](docs/ACCOUNT_FIXTURES.md).
 ## Live validation
 
 The website can show actual token-transfer probe execution, distinct inputs, unexpected mismatches and per-case evidence. This bounded live probe set is separate from the recorded Lean/sBPF v3 evaluation. See [Live validation](docs/LIVE_VALIDATION.md) for counter definitions, reproduction, scheduling, retention and publisher setup.
+
+### Fault accounting and Lean transfer contracts
+
+Run `python3 scripts/reproduce_contracts.py --output evidence/contracts-first-run`
+to isolate the pinned account-fault compute discrepancy and test fresh VM execution
+against a separately proved Lean transfer model. See [the reproduction guide](docs/FAULT_CU_AND_TRANSFER.md)
+for prerequisites, six additional model properties and exact proof boundaries.

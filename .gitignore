@@ -5,3 +5,6 @@ __pycache__/
 
 /runner-v3/target/
 /checker/.lake/
+
+/specs/transfer/.lake/
+/specs/transfer/build.log
