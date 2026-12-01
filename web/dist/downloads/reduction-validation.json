@@ -1,0 +1,27 @@
+{
+  "after": {
+    "account_bytes": 40,
+    "accounts": 2,
+    "instruction_byte_sum": 5,
+    "instruction_bytes": 9,
+    "nonzero_instruction_bytes": 1,
+    "program_accounts": 0
+  },
+  "before": {
+    "account_bytes": 254,
+    "accounts": 3,
+    "instruction_byte_sum": 5,
+    "instruction_bytes": 9,
+    "nonzero_instruction_bytes": 1,
+    "program_accounts": 0
+  },
+  "independent_replay": true,
+  "isolated_replay": true,
+  "no_progress_control": true,
+  "reduction_report_sha256": "855eb82ff32de9e6c2bf65a9f79b2edf0c4467b28609f6e07afcc33bdc272490",
+  "status": "passed",
+  "stop_reason": "search_exhausted",
+  "tampered_summary_rejected": true,
+  "trials": 44,
+  "unchanged_failure": true
+}

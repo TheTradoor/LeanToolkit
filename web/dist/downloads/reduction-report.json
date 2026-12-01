@@ -1,0 +1,706 @@
+{
+  "after": {
+    "account_bytes": 40,
+    "accounts": 2,
+    "instruction_byte_sum": 5,
+    "instruction_bytes": 9,
+    "nonzero_instruction_bytes": 1,
+    "program_accounts": 0
+  },
+  "attempts": [
+    {
+      "accepted": true,
+      "number": 1,
+      "operation": "remove account account-3",
+      "size": {
+        "account_bytes": 212,
+        "accounts": 2,
+        "instruction_byte_sum": 5,
+        "instruction_bytes": 9,
+        "nonzero_instruction_bytes": 1,
+        "program_accounts": 0
+      }
+    },
+    {
+      "accepted": false,
+      "number": 2,
+      "operation": "remove account account-1",
+      "size": {
+        "account_bytes": 170,
+        "accounts": 1,
+        "instruction_byte_sum": 5,
+        "instruction_bytes": 9,
+        "nonzero_instruction_bytes": 1,
+        "program_accounts": 0
+      }
+    },
+    {
+      "accepted": false,
+      "number": 3,
+      "operation": "truncate instruction to 0",
+      "size": {
+        "account_bytes": 212,
+        "accounts": 2,
+        "instruction_byte_sum": 0,
+        "instruction_bytes": 0,
+        "nonzero_instruction_bytes": 0,
+        "program_accounts": 0
+      }
+    },
+    {
+      "accepted": false,
+      "number": 4,
+      "operation": "truncate instruction to 4",
+      "size": {
+        "account_bytes": 212,
+        "accounts": 2,
+        "instruction_byte_sum": 5,
+        "instruction_bytes": 4,
+        "nonzero_instruction_bytes": 1,
+        "program_accounts": 0
+      }
+    },
+    {
+      "accepted": false,
+      "number": 5,
+      "operation": "truncate instruction to 6",
+      "size": {
+        "account_bytes": 212,
+        "accounts": 2,
+        "instruction_byte_sum": 5,
+        "instruction_bytes": 6,
+        "nonzero_instruction_bytes": 1,
+        "program_accounts": 0
+      }
+    },
+    {
+      "accepted": false,
+      "number": 6,
+      "operation": "truncate instruction to 7",
+      "size": {
+        "account_bytes": 212,
+        "accounts": 2,
+        "instruction_byte_sum": 5,
+        "instruction_bytes": 7,
+        "nonzero_instruction_bytes": 1,
+        "program_accounts": 0
+      }
+    },
+    {
+      "accepted": false,
+      "number": 7,
+      "operation": "truncate instruction to 8",
+      "size": {
+        "account_bytes": 212,
+        "accounts": 2,
+        "instruction_byte_sum": 5,
+        "instruction_bytes": 8,
+        "nonzero_instruction_bytes": 1,
+        "program_accounts": 0
+      }
+    },
+    {
+      "accepted": true,
+      "number": 8,
+      "operation": "truncate account account-2 to 85",
+      "size": {
+        "account_bytes": 127,
+        "accounts": 2,
+        "instruction_byte_sum": 5,
+        "instruction_bytes": 9,
+        "nonzero_instruction_bytes": 1,
+        "program_accounts": 0
+      }
+    },
+    {
+      "accepted": false,
+      "number": 9,
+      "operation": "remove account account-1",
+      "size": {
+        "account_bytes": 85,
+        "accounts": 1,
+        "instruction_byte_sum": 5,
+        "instruction_bytes": 9,
+        "nonzero_instruction_bytes": 1,
+        "program_accounts": 0
+      }
+    },
+    {
+      "accepted": false,
+      "number": 10,
+      "operation": "truncate instruction to 0",
+      "size": {
+        "account_bytes": 127,
+        "accounts": 2,
+        "instruction_byte_sum": 0,
+        "instruction_bytes": 0,
+        "nonzero_instruction_bytes": 0,
+        "program_accounts": 0
+      }
+    },
+    {
+      "accepted": false,
+      "number": 11,
+      "operation": "truncate instruction to 4",
+      "size": {
+        "account_bytes": 127,
+        "accounts": 2,
+        "instruction_byte_sum": 5,
+        "instruction_bytes": 4,
+        "nonzero_instruction_bytes": 1,
+        "program_accounts": 0
+      }
+    },
+    {
+      "accepted": false,
+      "number": 12,
+      "operation": "truncate instruction to 6",
+      "size": {
+        "account_bytes": 127,
+        "accounts": 2,
+        "instruction_byte_sum": 5,
+        "instruction_bytes": 6,
+        "nonzero_instruction_bytes": 1,
+        "program_accounts": 0
+      }
+    },
+    {
+      "accepted": false,
+      "number": 13,
+      "operation": "truncate instruction to 7",
+      "size": {
+        "account_bytes": 127,
+        "accounts": 2,
+        "instruction_byte_sum": 5,
+        "instruction_bytes": 7,
+        "nonzero_instruction_bytes": 1,
+        "program_accounts": 0
+      }
+    },
+    {
+      "accepted": false,
+      "number": 14,
+      "operation": "truncate instruction to 8",
+      "size": {
+        "account_bytes": 127,
+        "accounts": 2,
+        "instruction_byte_sum": 5,
+        "instruction_bytes": 8,
+        "nonzero_instruction_bytes": 1,
+        "program_accounts": 0
+      }
+    },
+    {
+      "accepted": true,
+      "number": 15,
+      "operation": "truncate account account-2 to 42",
+      "size": {
+        "account_bytes": 84,
+        "accounts": 2,
+        "instruction_byte_sum": 5,
+        "instruction_bytes": 9,
+        "nonzero_instruction_bytes": 1,
+        "program_accounts": 0
+      }
+    },
+    {
+      "accepted": false,
+      "number": 16,
+      "operation": "remove account account-1",
+      "size": {
+        "account_bytes": 42,
+        "accounts": 1,
+        "instruction_byte_sum": 5,
+        "instruction_bytes": 9,
+        "nonzero_instruction_bytes": 1,
+        "program_accounts": 0
+      }
+    },
+    {
+      "accepted": false,
+      "number": 17,
+      "operation": "truncate instruction to 0",
+      "size": {
+        "account_bytes": 84,
+        "accounts": 2,
+        "instruction_byte_sum": 0,
+        "instruction_bytes": 0,
+        "nonzero_instruction_bytes": 0,
+        "program_accounts": 0
+      }
+    },
+    {
+      "accepted": false,
+      "number": 18,
+      "operation": "truncate instruction to 4",
+      "size": {
+        "account_bytes": 84,
+        "accounts": 2,
+        "instruction_byte_sum": 5,
+        "instruction_bytes": 4,
+        "nonzero_instruction_bytes": 1,
+        "program_accounts": 0
+      }
+    },
+    {
+      "accepted": false,
+      "number": 19,
+      "operation": "truncate instruction to 6",
+      "size": {
+        "account_bytes": 84,
+        "accounts": 2,
+        "instruction_byte_sum": 5,
+        "instruction_bytes": 6,
+        "nonzero_instruction_bytes": 1,
+        "program_accounts": 0
+      }
+    },
+    {
+      "accepted": false,
+      "number": 20,
+      "operation": "truncate instruction to 7",
+      "size": {
+        "account_bytes": 84,
+        "accounts": 2,
+        "instruction_byte_sum": 5,
+        "instruction_bytes": 7,
+        "nonzero_instruction_bytes": 1,
+        "program_accounts": 0
+      }
+    },
+    {
+      "accepted": false,
+      "number": 21,
+      "operation": "truncate instruction to 8",
+      "size": {
+        "account_bytes": 84,
+        "accounts": 2,
+        "instruction_byte_sum": 5,
+        "instruction_bytes": 8,
+        "nonzero_instruction_bytes": 1,
+        "program_accounts": 0
+      }
+    },
+    {
+      "accepted": false,
+      "number": 22,
+      "operation": "truncate account account-2 to 36",
+      "size": {
+        "account_bytes": 78,
+        "accounts": 2,
+        "instruction_byte_sum": 5,
+        "instruction_bytes": 9,
+        "nonzero_instruction_bytes": 1,
+        "program_accounts": 0
+      }
+    },
+    {
+      "accepted": false,
+      "number": 23,
+      "operation": "truncate account account-2 to 39",
+      "size": {
+        "account_bytes": 81,
+        "accounts": 2,
+        "instruction_byte_sum": 5,
+        "instruction_bytes": 9,
+        "nonzero_instruction_bytes": 1,
+        "program_accounts": 0
+      }
+    },
+    {
+      "accepted": true,
+      "number": 24,
+      "operation": "truncate account account-2 to 40",
+      "size": {
+        "account_bytes": 82,
+        "accounts": 2,
+        "instruction_byte_sum": 5,
+        "instruction_bytes": 9,
+        "nonzero_instruction_bytes": 1,
+        "program_accounts": 0
+      }
+    },
+    {
+      "accepted": false,
+      "number": 25,
+      "operation": "remove account account-1",
+      "size": {
+        "account_bytes": 40,
+        "accounts": 1,
+        "instruction_byte_sum": 5,
+        "instruction_bytes": 9,
+        "nonzero_instruction_bytes": 1,
+        "program_accounts": 0
+      }
+    },
+    {
+      "accepted": false,
+      "number": 26,
+      "operation": "truncate instruction to 0",
+      "size": {
+        "account_bytes": 82,
+        "accounts": 2,
+        "instruction_byte_sum": 0,
+        "instruction_bytes": 0,
+        "nonzero_instruction_bytes": 0,
+        "program_accounts": 0
+      }
+    },
+    {
+      "accepted": false,
+      "number": 27,
+      "operation": "truncate instruction to 4",
+      "size": {
+        "account_bytes": 82,
+        "accounts": 2,
+        "instruction_byte_sum": 5,
+        "instruction_bytes": 4,
+        "nonzero_instruction_bytes": 1,
+        "program_accounts": 0
+      }
+    },
+    {
+      "accepted": false,
+      "number": 28,
+      "operation": "truncate instruction to 6",
+      "size": {
+        "account_bytes": 82,
+        "accounts": 2,
+        "instruction_byte_sum": 5,
+        "instruction_bytes": 6,
+        "nonzero_instruction_bytes": 1,
+        "program_accounts": 0
+      }
+    },
+    {
+      "accepted": false,
+      "number": 29,
+      "operation": "truncate instruction to 7",
+      "size": {
+        "account_bytes": 82,
+        "accounts": 2,
+        "instruction_byte_sum": 5,
+        "instruction_bytes": 7,
+        "nonzero_instruction_bytes": 1,
+        "program_accounts": 0
+      }
+    },
+    {
+      "accepted": false,
+      "number": 30,
+      "operation": "truncate instruction to 8",
+      "size": {
+        "account_bytes": 82,
+        "accounts": 2,
+        "instruction_byte_sum": 5,
+        "instruction_bytes": 8,
+        "nonzero_instruction_bytes": 1,
+        "program_accounts": 0
+      }
+    },
+    {
+      "accepted": false,
+      "number": 31,
+      "operation": "truncate account account-2 to 35",
+      "size": {
+        "account_bytes": 77,
+        "accounts": 2,
+        "instruction_byte_sum": 5,
+        "instruction_bytes": 9,
+        "nonzero_instruction_bytes": 1,
+        "program_accounts": 0
+      }
+    },
+    {
+      "accepted": false,
+      "number": 32,
+      "operation": "truncate account account-2 to 37",
+      "size": {
+        "account_bytes": 79,
+        "accounts": 2,
+        "instruction_byte_sum": 5,
+        "instruction_bytes": 9,
+        "nonzero_instruction_bytes": 1,
+        "program_accounts": 0
+      }
+    },
+    {
+      "accepted": false,
+      "number": 33,
+      "operation": "truncate account account-2 to 38",
+      "size": {
+        "account_bytes": 80,
+        "accounts": 2,
+        "instruction_byte_sum": 5,
+        "instruction_bytes": 9,
+        "nonzero_instruction_bytes": 1,
+        "program_accounts": 0
+      }
+    },
+    {
+      "accepted": true,
+      "number": 34,
+      "operation": "truncate account account-1 to 0",
+      "size": {
+        "account_bytes": 40,
+        "accounts": 2,
+        "instruction_byte_sum": 5,
+        "instruction_bytes": 9,
+        "nonzero_instruction_bytes": 1,
+        "program_accounts": 0
+      }
+    },
+    {
+      "accepted": false,
+      "number": 35,
+      "operation": "truncate instruction to 0",
+      "size": {
+        "account_bytes": 40,
+        "accounts": 2,
+        "instruction_byte_sum": 0,
+        "instruction_bytes": 0,
+        "nonzero_instruction_bytes": 0,
+        "program_accounts": 0
+      }
+    },
+    {
+      "accepted": false,
+      "number": 36,
+      "operation": "truncate instruction to 4",
+      "size": {
+        "account_bytes": 40,
+        "accounts": 2,
+        "instruction_byte_sum": 5,
+        "instruction_bytes": 4,
+        "nonzero_instruction_bytes": 1,
+        "program_accounts": 0
+      }
+    },
+    {
+      "accepted": false,
+      "number": 37,
+      "operation": "truncate instruction to 6",
+      "size": {
+        "account_bytes": 40,
+        "accounts": 2,
+        "instruction_byte_sum": 5,
+        "instruction_bytes": 6,
+        "nonzero_instruction_bytes": 1,
+        "program_accounts": 0
+      }
+    },
+    {
+      "accepted": false,
+      "number": 38,
+      "operation": "truncate instruction to 7",
+      "size": {
+        "account_bytes": 40,
+        "accounts": 2,
+        "instruction_byte_sum": 5,
+        "instruction_bytes": 7,
+        "nonzero_instruction_bytes": 1,
+        "program_accounts": 0
+      }
+    },
+    {
+      "accepted": false,
+      "number": 39,
+      "operation": "truncate instruction to 8",
+      "size": {
+        "account_bytes": 40,
+        "accounts": 2,
+        "instruction_byte_sum": 5,
+        "instruction_bytes": 8,
+        "nonzero_instruction_bytes": 1,
+        "program_accounts": 0
+      }
+    },
+    {
+      "accepted": false,
+      "number": 40,
+      "operation": "truncate account account-2 to 35",
+      "size": {
+        "account_bytes": 35,
+        "accounts": 2,
+        "instruction_byte_sum": 5,
+        "instruction_bytes": 9,
+        "nonzero_instruction_bytes": 1,
+        "program_accounts": 0
+      }
+    },
+    {
+      "accepted": false,
+      "number": 41,
+      "operation": "truncate account account-2 to 37",
+      "size": {
+        "account_bytes": 37,
+        "accounts": 2,
+        "instruction_byte_sum": 5,
+        "instruction_bytes": 9,
+        "nonzero_instruction_bytes": 1,
+        "program_accounts": 0
+      }
+    },
+    {
+      "accepted": false,
+      "number": 42,
+      "operation": "truncate account account-2 to 38",
+      "size": {
+        "account_bytes": 38,
+        "accounts": 2,
+        "instruction_byte_sum": 5,
+        "instruction_bytes": 9,
+        "nonzero_instruction_bytes": 1,
+        "program_accounts": 0
+      }
+    },
+    {
+      "accepted": false,
+      "number": 43,
+      "operation": "truncate account account-2 to 39",
+      "size": {
+        "account_bytes": 39,
+        "accounts": 2,
+        "instruction_byte_sum": 5,
+        "instruction_bytes": 9,
+        "nonzero_instruction_bytes": 1,
+        "program_accounts": 0
+      }
+    },
+    {
+      "accepted": false,
+      "number": 44,
+      "operation": "zero instruction byte 1",
+      "size": {
+        "account_bytes": 40,
+        "accounts": 2,
+        "instruction_byte_sum": 0,
+        "instruction_bytes": 9,
+        "nonzero_instruction_bytes": 0,
+        "program_accounts": 0
+      }
+    }
+  ],
+  "before": {
+    "account_bytes": 254,
+    "accounts": 3,
+    "instruction_byte_sum": 5,
+    "instruction_bytes": 9,
+    "nonzero_instruction_bytes": 1,
+    "program_accounts": 0
+  },
+  "case": "upgrade/callee-add",
+  "created_at": "2026-11-30T20:29:18.093212+00:00",
+  "format": "lean-svm-check/upgrade-reduction-v1",
+  "max_trials": 128,
+  "original_report_sha256": "c697a012bdd9c70abb5b513e4c8ae7436527c09cce904bcfd314c0d4d38231de",
+  "reduced": true,
+  "report_sha256": {
+    "original/report.json": "5ae77e83cb8365ab77af7246ab71ef87a0445e18ba06b9b2265d2933c94c769c",
+    "replay/report.json": "0b45721cc063146a13bb033675fca5c28af6d51257407ac8d95cb1f2dbbacf60",
+    "trials/0001/report.json": "5c68dc3305dc86e03114355e46191c20a36ab66f17cef34fa18af662d8f0794a",
+    "trials/0002/report.json": "feed321c8969fa24f800033bcb81405904bf14b29425fbdb79fafc5994955937",
+    "trials/0003/report.json": "addeaafe3ba36b26612238b1d0d1b716cb55af1ca5541d57bc964a12bff05740",
+    "trials/0004/report.json": "ff790a674385cf80213eab78a5bdc75170228ab9ee55d4a348f892758bfce0f0",
+    "trials/0005/report.json": "f97e638461b3a35ee48f07581e1872649a45ed49ce246352ed8939559b558408",
+    "trials/0006/report.json": "abbb12b33ec840635b26dd67107415bdb4b09e443b86895ef4da9e7cff53be5b",
+    "trials/0007/report.json": "e5accd67f998ce54fdcbd3d0c778b1fd10465e0cbc9192574f7c9b5201902bf5",
+    "trials/0008/report.json": "ad35cba4e66a82bc14c31e9a1d64eb34087b0de855f6fe340feda77a5dc0ad26",
+    "trials/0009/report.json": "95b632a8572c1c659f7f44928f5b7dfb70d88806ffab3f326be7de91eae64d58",
+    "trials/0010/report.json": "9c836fa33463f5b5d4bc727e73b67c4c9876e1a1ddb4382d64ab8c1761f346bb",
+    "trials/0011/report.json": "716274dc018ed9c84cce48c9446b582685585ca5210780425e3253cff8e050b0",
+    "trials/0012/report.json": "4d03e59c465f4395ee9f2473656ddbb6527abdb4d9f9ab1e7241821947402acc",
+    "trials/0013/report.json": "af347c6aa0b72d8f407bf09e16f493c5d93658435af64d3d6db8d63d4093e9c2",
+    "trials/0014/report.json": "286f87f7e04601ddf2647ecf159cb54617c4c1451fbac6e61d57791600307681",
+    "trials/0015/report.json": "a5358e12289e5214ecc645c6b2fe3e1bd109d5634810fd45e0ea4b878044670d",
+    "trials/0016/report.json": "16692f60df71065be0b24c5839165b88e62ba6f20947a6e18167447adbef3fed",
+    "trials/0017/report.json": "4dff9a54723aeca1e201703ae6055f5dddd4d9858e20a77e4de61754f522568a",
+    "trials/0018/report.json": "d0b17f19f09fcc14c07b82640d4550f6645d7d3e6c13c2a625d884d92594154f",
+    "trials/0019/report.json": "6d6d31bfce0f6be1817c3e8c95488faca7572c9127a58ee4b75d0f2ff0c89d71",
+    "trials/0020/report.json": "cdb0f40fd6b1484331045caffebbf49b375b4012d6f042757a36d11c79b31d40",
+    "trials/0021/report.json": "f8f3e1ec8f7680444d227e30ab6c75dbb9532d6aeaddff7ee6ac91cec65a8745",
+    "trials/0022/report.json": "9bb2fbfcd8d476585e8a8bad08866aaacf346f72818850b1e1eb7da5b3990fcb",
+    "trials/0023/report.json": "a18f1d4fda81a2c0f2cb717fc6877cae17436a50dffad2e29e5f678f3725067a",
+    "trials/0024/report.json": "eefde56de6a5f83de06e53c4e453a7658aa980f15603d8da0f4da987ba5fbff8",
+    "trials/0025/report.json": "b2ca77bb525185d60d00df3f6f49438441b7367f949b2ae843329976cb0c2280",
+    "trials/0026/report.json": "46dbe73fad6a6f7ad4e892e83f0bd80f1eb787955a6fbfabcd098bf1b364d9fe",
+    "trials/0027/report.json": "d6120b42a3e830cd222e6229223063394baf0475f28154ce223975e40723ecda",
+    "trials/0028/report.json": "24215affb3da196e57244535669ede92c57a3365786008d0a6cdf33795a8de2c",
+    "trials/0029/report.json": "499b26956c6e81fd52b6c54b15b334de0774ac7de17aa977c0129359400b1ca3",
+    "trials/0030/report.json": "825e40c10a67a72e638ddc24d43044eb7e3800a1e9bd5cb7630307f7fd4e3f76",
+    "trials/0031/report.json": "0d3fe7a4cc3a778efd37818f571d69fd0323159c69e0d98d9d929b8ebb0c0c9c",
+    "trials/0032/report.json": "82bac2b474c82f8742d47c3d88615f697169a913e0ece96b28f46836f78366d2",
+    "trials/0033/report.json": "14d634fdab1a3fb839e73b2cb966362fdcfb8b8af50275211299dd5362805a7d",
+    "trials/0034/report.json": "83687e66f34a05c59e3f0505be9c2cbd75db090a018b72c3169ea74e381fe5a1",
+    "trials/0035/report.json": "c4ece88938c5830d41eff67b8c3fb12685730481a12637150155c9ee71c1ff41",
+    "trials/0036/report.json": "91f7c0e5224a0ddb3e2f604c8a36939b905e7f292f42048c6feb68531c20873f",
+    "trials/0037/report.json": "ddb913895cf4e43436a350aacc1581412fd5243fea0fbf2b6480d06e5e30e732",
+    "trials/0038/report.json": "59d3773d0e54d3c03c88c565ad4941886a6ca2ccc5b3c798f18417ad0ea7802d",
+    "trials/0039/report.json": "b0f957eb90772758bba404fb1754ee2f59c2f8c0bb8fa537a1d5cd6df531e882",
+    "trials/0040/report.json": "47d4e195022ee6680d36aad367059d737d10b7e96b08c96b5f5bc5cd413e1cd7",
+    "trials/0041/report.json": "07a0eb7fdf435e686145d47520b717fb950491aae451608ab291a17cd0b13047",
+    "trials/0042/report.json": "022e85a8f52f7171842d5406cb82d6f6680e8d57056ec9c5b2c62aaabf175444",
+    "trials/0043/report.json": "8578c6771a42a365ac0f8c3beeadb3abfe142cce0dfcdad8ba809beb5ec82fcb",
+    "trials/0044/report.json": "c47db5267d5b6426a7b87916fccaa63d24380e7371cd4b835447f2bbf10f5ba8"
+  },
+  "runner_sha256": "2d5389ae8bd38bdc18dc4349dd9ea51529e39123b0a995622b351ca99db1c16f",
+  "scope": "Greedy bounded projection/zeroing; no global minimality claim. Original expected values, errors, budgets and program bytes remain fixed. Only unchanged accounts/suffixes can be projected away. Final failure independently re-executed.",
+  "signature": {
+    "differences": {
+      "candidate_vs_expected": [
+        {
+          "left": 16,
+          "path": "accounts[account-2].data[32]",
+          "right": 15
+        }
+      ]
+    },
+    "intentional_behavior_change": false,
+    "outcomes": {
+      "baseline": {
+        "code": 0,
+        "return_data": null,
+        "runtime_error": null
+      },
+      "candidate": {
+        "code": 0,
+        "return_data": null,
+        "runtime_error": null
+      }
+    },
+    "reasons": [
+      "candidate_vs_expected"
+    ]
+  },
+  "source_sha256": {
+    "accounts.py": "94980c1c4eea92291ab56cc033ef199c09f3d0d82fa3c4a8500fd306f90e2c7a",
+    "check.py": "78a75bae737a8a36288459d5207a1965d5e56900ae6c18aa6de19d4508f96e0f",
+    "external.py": "20cc05173617f4f8927dd57af2486324f087bcf3c0a991493264dc422a406cd3",
+    "fixtures.py": "a59feafd17040006c598ebf003ae56506ce590e65123e5a3f157c1d27d4fd733",
+    "minimize.py": "7cab50327e1e8beb53771503c82494a8fbd2bc0ee75ac96cd26b2a5db30ee0f2",
+    "overlay/AccountMain.lean": "ca4c699a46542cae7af7dcd43661964bff07389eaea1e0f4a8603051905177f8",
+    "overlay/Conformance.lean": "7a2fdcebd76c262be4f9aeba852fa44d5fcd2b861814cd10fa32747f0c0ada83",
+    "overlay/Conformance/Programs.lean": "601ef37076f857e8fb15428e74f4eecdebfbee7f24c2aa3ee35089be0fde175b",
+    "overlay/Conformance/ProofAudit.lean": "50d6cabf4a75bab04d01d910aba03cf44720bdad9766e5b85abb4aa2f329c851",
+    "overlay/ConformanceMain.lean": "f4a70e8c50e5bca0bf26f71ac073b026e76566b6f684b0811580f32c44155cd3",
+    "overlay/CpiMain.lean": "d34390a0f500380416125f8fb948413d4cf286963ed62acc7759411fb69d18d1",
+    "overlay/CpiModel.lean": "c9314608e8532cb4b2fcadba25d0ae2b325b32cb1dba1362c203a3732e2a5ad1",
+    "patches/0001-memcmp-model.patch": "ff8d47c719befe4743010d05b5bb5194ca11905f0b3ab157485197ed6409c1de",
+    "patches/0002-optional-rust-benchmarks.patch": "35d8eeff58dd5a6fc6a30cf5e7062f70e72dbbd690573aa86cae538160792b7b",
+    "patches/0004-optional-rust-benchmarks-dd409de.patch": "cf3a63ef888062765bc99585e1163376ee8654f1876f5fe454965b4f81b5da24",
+    "portable.py": "677ab1136db2dccba3f2a25cb78e41a92c95c9e24357aa2a5e5d5740a365b519",
+    "runner-v3/Cargo.lock": "807446244aeff33e433f06696adda85651f3d072339dc3c32a833e9b1d5ffd35",
+    "runner-v3/Cargo.toml": "267cd4ebfbc5b905af2470c9b48ff677f9e79f12a85d2a2e407624e3b23094ea",
+    "runner-v3/rust-toolchain.toml": "559f488c181e0e9e77cf17c29de663977f036ec7ff2e2060585714bf53c52d62",
+    "runner-v3/src/bin/program-runner.rs": "b20b39872bf07c2a82810d41130d04b2adce98a29a8f322ebf2820b1fbeb7746",
+    "runner/Cargo.lock": "c510ed5a127ae6b2733f0972beca6bc6b3d0acddf9e937baddaa8154f7977324",
+    "runner/Cargo.toml": "6f5b09a55064510781ba9f83fad6ec247b0f0019cb8d9cbb3a47aaddcdf0c589",
+    "runner/src/bin/account-runner.rs": "e1a2c1fccdad5bac29a4c82d747c16869a172d3fe087ae69415accbccfe927ed",
+    "runner/src/main.rs": "6b7a88d4c2a4bf4139bba8c2d9208572829e36b6ac7a8324c6142c40c3eb9eae",
+    "runtime_matrix.py": "6a9aea50fe870616331e85697de10d5aab581cda50cfc0415b82312894895fb4",
+    "rust-toolchain.toml": "7d21c66a15f41bad66b82ed06a289f5dc8a6e3751951d2696bbf20ce296f2b0f",
+    "upgrade.py": "9b1e937775ef5856df790bc1e6657cd660497674dcc035e28dc3376811de3ca8"
+  },
+  "status": "reproduced",
+  "stop_reason": "search_exhausted"
+}

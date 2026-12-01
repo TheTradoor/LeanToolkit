@@ -220,7 +220,7 @@ def compare(manifest, baseline, candidate):
 def source_hashes():
     return check.source_hashes() | {
         p: check.digest(check.ROOT / p)
-        for p in ("upgrade.py", "runtime_matrix.py", "accounts.py", "external.py")
+        for p in ("upgrade.py", "minimize.py", "runtime_matrix.py", "accounts.py", "external.py")
     }
 
 
@@ -283,7 +283,7 @@ def verify_evidence(directory):
     return report, manifest
 
 
-def run(args):
+def run(args, *, runner=None):
     manifest_path = Path(args.manifest).resolve()
     manifest = load_manifest(manifest_path)
     if args.case:
@@ -323,7 +323,8 @@ def run(args):
     (output / "fixtures.jsonl").write_text(
         "".join(json.dumps(v) + "\n" for v in inputs)
     )
-    runner = check.build_runner(check.SBPF_V3_REVISION, "program-runner", output)
+    if runner is None:
+        runner = check.build_runner(check.SBPF_V3_REVISION, "program-runner", output)
     observations = {}
     for name in ("baseline", "candidate"):
         registry = [
@@ -433,8 +434,23 @@ def main():
     replay.add_argument("--output", required=True)
     verify = commands.add_parser("verify")
     verify.add_argument("--input", required=True)
+    reducep = commands.add_parser("minimize", help="reduce one saved failure and independently replay it")
+    reducep.add_argument("--input", required=True)
+    reducep.add_argument("--case", required=True)
+    reducep.add_argument("--output", required=True)
+    reducep.add_argument("--max-trials", type=int, default=128)
+    verify_reduced = commands.add_parser("verify-reduction")
+    verify_reduced.add_argument("--input", required=True)
     args = p.parse_args()
     try:
+        if args.command == "verify-reduction":
+            from minimize import verify_reduction
+            report = verify_reduction(args.input)
+            print(f"Consistent reduction: {report['status']}; execution origin not authenticated")
+            return 0
+        if args.command == "minimize":
+            from minimize import minimize
+            return minimize(args)
         if args.command == "verify":
             report, _ = verify_evidence(args.input)
             print(

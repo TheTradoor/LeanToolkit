@@ -1,3 +1,17 @@
+# Failure reduction
+
+`upgrade.py minimize` now reduces a saved failing fixture while preserving exact
+mismatch values, errors, budgets and binary/dependency identities. Every trial
+executes both binaries; final evidence is independently replayed and includes a
+verifiable trial history. `verify-reduction` validates that history without
+running a VM. Packaging includes the reducer and its tests.
+
+The deliberate extra-increment control reduces three accounts / 254 account-data
+bytes to two accounts / 40 bytes in 44 trials. The candidate still produces 16
+instead of 15. A separately copied final evidence directory replays identically.
+No-progress and modified-summary controls are included in the v3 CI evaluation.
+No independent developer pilot or new upstream defect is claimed.
+
 # Development after the v0.3.2 candidate
 
 - Add a pinned developer quickstart, prerequisite checks, and a deterministic

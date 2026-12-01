@@ -236,6 +236,20 @@ def main():
     ):
         raise RuntimeError("compiled behavior regression not isolated")
     replay(out / "behavior-regression", out / "failure-replay", "upgrade/callee-add", 1)
+    # Give the reducer irrelevant state bytes and an unused account to remove.
+    # The deliberate extra-increment defect and its expectation stay unchanged.
+    padded = deepcopy(value)
+    f = padded["fixtures"][0]
+    f["accounts"][0]["data"] += [85] * 128
+    f["expected"]["accounts"][0]["data"] += [85] * 128
+    extra = account(3, 99, signer=False, writable=False)
+    f["accounts"].append(deepcopy(extra))
+    f["expected"]["accounts"].append(deepcopy(extra))
+    check.json_write(out / "padded-regression-input.json", padded)
+    execute(out / "padded-regression-input.json", cpi / "Callee.so", candidate,
+            out / "padded-regression", 1)
+    from scripts.check_reduction import validate_reduction
+    reduction = validate_reduction(out / "padded-regression", out / "reduction", "upgrade/callee-add")
     result = dict(
         format="lean-svm-check/upgrade-suite-v1",
         status="passed",
@@ -245,6 +259,7 @@ def main():
         compiled_regression_detected=True,
         successful_replay=True,
         failure_replay=True,
+        failure_reduction=reduction,
         independent_developer_pilot="pending",
         reports={
             n: check.digest(out / n / "report.json")

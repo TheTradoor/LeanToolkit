@@ -10,11 +10,19 @@ python3 upgrade.py run --manifest path/to/manifest.json \
   --baseline before.so --candidate after.so --output evidence/upgrade
 python3 upgrade.py replay --input evidence/upgrade \
   --case CASE_ID --output evidence/replay
+python3 upgrade.py minimize --input evidence/upgrade \
+  --case CASE_ID --output evidence/reduced
 ```
 
 See [program upgrade inputs and limits](docs/PROGRAM_UPGRADES.md). The integration
 uses real SPL Token and Pinocchio artifacts with explicit expectations. An
 independent developer pilot remains pending.
+
+[Failure reduction](docs/FAILURE_REDUCTION.md) removes unnecessary fixture
+accounts, state suffixes and instruction bytes while retaining the exact failure
+signature. Each proposal executes both binaries; the final result is replayed
+independently. Reduction can finish with no size change and does not claim a
+globally minimal case.
 
 The [current sBPF v3 profile](docs/SBPF_V3.md) pins upstream `0b534f9`, Lean 4.36.0,
 Rust 1.97.1, LiteSVM 0.18.2, and Agave 4.3.2. It adds bounded caller/callee CPI,
