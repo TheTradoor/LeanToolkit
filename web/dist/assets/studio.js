@@ -41,3 +41,23 @@ if(!reduce.matches&&'IntersectionObserver'in window){const observer=new Intersec
 // Keep previous homepage deep links usable after separating the report workspace.
 if(document.body.dataset.page==='home'&&['#evidence','#comparison','#finding','#method','#scope','#quickstart'].includes(location.hash)){const target=['#evidence','#comparison'].includes(location.hash)?'/workspace.html'+location.hash:location.hash==='#quickstart'?'/docs.html#setup':location.hash==='#scope'?'/docs.html#scope-guide':'/workspace.html';location.replace(target);}
 syncMotion();initSuites();
+
+// Reference-inspired cards use recorded values, never projected progress.
+$$('[data-profile-suite]').forEach(a=>a.addEventListener('click',()=>showSuite(a.dataset.profileSuite)));
+const reductionMeter=$('.reduction-meter');
+function setReductionView(view){
+  if(!reductionMeter)return;
+  const before=Number(reductionMeter.dataset.before),after=Number(reductionMeter.dataset.after);
+  if(!Number.isFinite(before)||!Number.isFinite(after)||before<=0||after<0||after>before)return;
+  const retained=view==='retained',bytes=retained?after:before-after,percentage=bytes/before*100;
+  $('#meter-value').replaceChildren(document.createTextNode(percentage.toFixed(1)),Object.assign(document.createElement('span'),{textContent:'%'}));
+  $('#meter-change').textContent=`${bytes} B ${retained?'retained':'removed'}`;
+  $('#meter-caption').textContent=`of the original ${before} bytes`;
+  $('#meter-bar-label').textContent=`${bytes} bytes ${retained?'retained':'removed'}`;
+  $('#reduction-cells').setAttribute('aria-label',`${percentage.toFixed(1)} percent of account data ${retained?'retained':'removed'}; ${after} of ${before} bytes retained.`);
+  const cells=$$('#reduction-cells>i');
+  cells.forEach((cell,i)=>cell.style.setProperty('--cell-fill',`${Math.max(0,Math.min(100,(percentage/100*cells.length-i)*100))}%`));
+  $$('[data-reduction-view]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.reductionView===view)));
+}
+$$('[data-reduction-view]').forEach(b=>b.addEventListener('click',()=>setReductionView(b.dataset.reductionView)));
+if(!reduce.matches&&'IntersectionObserver'in window){const cardObserver=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('card-visible');cardObserver.unobserve(e.target);}}),{threshold:.2});$$('.profile-card,.reduction-meter').forEach(el=>cardObserver.observe(el));}
