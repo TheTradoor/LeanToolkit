@@ -27,6 +27,8 @@ jobs:
           echo "2b7ab1ed8b92d2e6abfaf41344823b510064dbc9c0260cac73eb496ab2dea6eb  $RUNNER_TEMP/lean.tar.zst" | sha256sum --check
           tar --zstd -xf "$RUNNER_TEMP/lean.tar.zst" -C "$RUNNER_TEMP"
           echo "$RUNNER_TEMP/lean-4.36.0-linux/bin" >> "$GITHUB_PATH"
+      - name: Build Lean verdict checker and audit its proofs
+        run: python3 lean_checker.py build
       - name: Check the harness
         run: |
           python3 scripts/reproduce.py --preflight-only
