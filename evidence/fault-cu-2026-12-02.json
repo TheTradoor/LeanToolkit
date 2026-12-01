@@ -7,7 +7,7 @@
     "runner-v3/Cargo.lock": "807446244aeff33e433f06696adda85651f3d072339dc3c32a833e9b1d5ffd35",
     "runner-v3/src/bin/feature-profile.rs": "c2df145cfe8d419fd6343205c9b86fc1fa3b0bcc0806f5c9b317cd9ddc02e1f3",
     "runner/src/bin/account-runner.rs": "e1a2c1fccdad5bac29a4c82d747c16869a172d3fe087ae69415accbccfe927ed",
-    "scripts/diagnose_fault_cu.py": "10067e23c259750ea0bbab8ebccfd26d77b18436d6565b661cbf0474f3238770"
+    "scripts/diagnose_fault_cu.py": "9ab481bcedc5767192bff7d08d803b589b1c788816dc24f02a394b7389ca54ea"
   },
   "original_source_sha256": "98ded4cc5e75207838073a0595991bbfa18ecf206d818cf424a53b025c5022ff",
   "program_sha256": "4c6111cb1f0acac20241780a45e58b2d3e3489f2377380e4ff33e1dad81f085d",
