@@ -54,3 +54,10 @@ visible; do not edit expectations merely to obtain a passing result.
 A completed milestone establishes only this bounded pair and its observed
 cases. General CPI, SPL Token semantics, PDAs with signer seeds, nested calls,
 and arbitrary applications require separate contracts and evidence.
+
+## Separate typed Lean specification
+
+The [bounded CPI specification](CPI_SPECIFICATION.md) adds a typed transaction
+model, kernel-checked properties and fresh comparisons. It treats privilege
+escalation as a runtime fault. This does not change this native UInt64 adapter's
+result representation or the existing failing privilege controls.
