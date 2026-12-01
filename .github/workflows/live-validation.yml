@@ -1,0 +1,59 @@
+name: Live token validation
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '7 * * * *'
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/live-validation.yml'
+      - 'scripts/live_validation.py'
+      - 'scripts/token_upgrade_fixtures.py'
+      - 'runner-v3/**'
+      - 'runner/src/**'
+      - 'upgrade.py'
+      - 'accounts.py'
+      - 'check.py'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: live-token-validation
+  cancel-in-progress: false
+
+jobs:
+  live:
+    # Standard public-repository runner only. Never expose the publisher to forks.
+    if: github.repository == 'TheTradoor/LeanToolkit' && github.ref == 'refs/heads/main' && github.event.repository.private == false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 85
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - name: Install pinned Rust
+        run: rustup toolchain install 1.97.1 --profile minimal
+      - name: Restore pinned runner build
+        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            runner-v3/target
+          key: live-runner-${{ runner.os }}-rust-1.97.1-${{ hashFiles('runner-v3/Cargo.lock', 'runner-v3/Cargo.toml', 'runner-v3/src/**', 'runner/src/**') }}
+      - name: Build the actual VM runner
+        run: cargo +1.97.1 build --locked --release --manifest-path runner-v3/Cargo.toml --bin program-runner
+      - name: Check telemetry fixture generation
+        run: python3 -m unittest tests.test_live_validation -v
+      - name: Execute and publish bounded live probes
+        env:
+          LEANTOOLKIT_SITE_TOKEN: ${{ secrets.LEANTOOLKIT_SITE_TOKEN }}
+        run: python3 scripts/live_validation.py --publish --minutes 50 --interval 30 --output artifacts/live
+      - name: Preserve actual inputs and observations
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: live-token-evidence-${{ github.run_id }}-${{ github.run_attempt }}
+          path: artifacts/live
+          retention-days: 3
+          if-no-files-found: warn

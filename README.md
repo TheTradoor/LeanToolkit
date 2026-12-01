@@ -335,3 +335,7 @@ One wrong expectation and two raw runtime faults are detected by explicit contro
 Run `python3 scripts/check_accounts.py --output evidence/account-check`.
 See [the contract and limits](docs/ACCOUNT_FIXTURES.md).
 
+
+## Live validation
+
+The website can show actual token-transfer probe execution, distinct inputs, unexpected mismatches and per-case evidence. This bounded live probe set is separate from the recorded Lean/sBPF v3 evaluation. See [Live validation](docs/LIVE_VALIDATION.md) for counter definitions, reproduction, scheduling, retention and publisher setup.
