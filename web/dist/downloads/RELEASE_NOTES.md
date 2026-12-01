@@ -1,3 +1,18 @@
+# State and dependency capture
+
+`upgrade.py capture` fetches declared RPC accounts, the deployed entrypoint and
+fixed dependencies into a self-contained upgrade input folder. The final account
+batch supplies all state and executable bytes at one reported context. Explicit
+expectations, loader linkage, cluster identity and per-file hashes are retained;
+`verify-capture` reconstructs derived inputs from the recorded RPC transcript.
+
+A live read-only mainnet native-mint query passed local comparison and offline
+replay. Controlled RPC services also passed actual Lean regression reduction and
+caller/callee execution after their servers stopped. These controls now run in
+the v3 gate. Initial account balances are preserved across the positive u64 range;
+local transaction and rent checks remain enabled. Arbitrary wallet signers,
+recursive dependency discovery and historical cluster replay remain unsupported.
+
 # Failure reduction
 
 `upgrade.py minimize` now reduces a saved failing fixture while preserving exact

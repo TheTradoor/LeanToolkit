@@ -1,0 +1,45 @@
+{
+  "commitment": "finalized",
+  "dependencies": [],
+  "expected_genesis_hash": "5eykt4UsFv8P8NJdTREpY1vzqKqZKvdpKuc147dw2N9d",
+  "fixture": {
+    "accounts": [
+      {
+        "address": "So11111111111111111111111111111111111111112",
+        "id": "native-mint",
+        "signer": false,
+        "writable": false
+      }
+    ],
+    "data": [
+      21
+    ],
+    "expected": {
+      "accounts": [
+        {
+          "id": "native-mint"
+        }
+      ],
+      "code": 0,
+      "return_data": {
+        "data": [
+          165,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "program_id": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+      },
+      "runtime_error": null
+    },
+    "id": "capture/native-mint-size",
+    "max_compute_increase": 5000,
+    "program_accounts": []
+  },
+  "format": "lean-svm-check/capture-request-v1",
+  "program_id": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+}

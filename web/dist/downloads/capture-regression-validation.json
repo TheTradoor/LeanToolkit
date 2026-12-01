@@ -1,0 +1,30 @@
+{
+  "actual_program_execution": true,
+  "after": {
+    "account_bytes": 40,
+    "accounts": 2,
+    "instruction_byte_sum": 5,
+    "instruction_bytes": 9,
+    "nonzero_instruction_bytes": 1,
+    "program_accounts": 0
+  },
+  "before": {
+    "account_bytes": 254,
+    "accounts": 3,
+    "instruction_byte_sum": 5,
+    "instruction_bytes": 9,
+    "nonzero_instruction_bytes": 1,
+    "program_accounts": 0
+  },
+  "capture_context": {
+    "apiVersion": "fixture-service-not-a-cluster",
+    "slot": 101
+  },
+  "capture_sha256": "561bf63bea85b0cc23455ff8a33c7ade91a3da5374ddc93beee975c05d0330e7",
+  "endpoint_credentials_omitted": true,
+  "offline_replay": true,
+  "service_stopped_before_execution": true,
+  "source": "controlled local RPC fixture service; not a public cluster",
+  "status": "passed",
+  "unchanged_observations": true
+}
