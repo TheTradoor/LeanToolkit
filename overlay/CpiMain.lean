@@ -1,6 +1,5 @@
 import Lean
-import Caller
-import CpiModel
+import NativeCaller
 open Lean LeanSVM
 
 private def readBytes (j : Json) (name : String) : Except String ByteArray := do
@@ -67,11 +66,25 @@ private def evaluate (j : Json) : Except String Json := do
   buffer := copyAt buffer (cursor + 8 + data.size) (ByteArray.mk (Array.replicate 32 9))
   let base : UInt64 := 0x400000000
   let memory := buffer
-  let before : SvmState :=
-    { mem := fun address => memory[(address - base).toNat]?.getD 0
-      cpiHandler := CpiModel.handle (base + offsets[0]!.toUInt64) (base + offsets[1]!.toUInt64) }
-  let (code, after) := SolanaM.runEntry (Caller.entrypoint base) before
-  let committed := if code == 0 then after else before
+  let before : SvmState := { mem := fun address => memory[(address - base).toNat]?.getD 0 }
+  let context : CpiNative.Context := ⟨base + offsets[0]!.toUInt64, base + offsets[1]!.toUInt64⟩
+  let (code, fault, committed) : Option Nat × Option String × SvmState :=
+    match NativeCaller.entrypoint base context before with
+    | .ok ((), after) => (some 0, none, after)
+    | .error (.program code) => (some code.toNat, none, before)
+    | .error (.runtime .privilegeEscalation) =>
+      (none, some "InstructionError(0, PrivilegeEscalation)", before)
+  let error := match fault, code with
+    | some f, _ => some f
+    | none, some 0 => none
+    | none, some n =>
+      let name := match n / 4294967296 with
+        | 2 => "InvalidArgument" | 3 => "InvalidInstructionData"
+        | 4 => "InvalidAccountData" | 5 => "AccountDataTooSmall"
+        | 7 => "IncorrectProgramId" | 8 => "MissingRequiredSignature"
+        | 24 => "ArithmeticOverflow" | _ => "UnmappedProgramError"
+      some s!"InstructionError(0, {name})"
+    | _, _ => some "UnmappedRuntimeFault"
   let mut result : Array Json := #[]
   let mut limitations : Array String := #[]
   for i in [:originalAccounts.size] do
@@ -102,11 +115,8 @@ private def evaluate (j : Json) : Except String Json := do
       ("owner", byteJson finalOwner), ("signer", toJson signer), ("writable", toJson writable),
       ("executable", toJson (committed.readU8 (slot + 3) != 0)),
       ("lamports", toJson finalLamports), ("data", byteJson bytes)])
-  let op := data[0]?.getD 255
-  if (op == 4 && !(← accounts[0]!.getObjValAs? Bool "signer")) ||
-     (op == 5 && !(← accounts[1]!.getObjValAs? Bool "writable")) then
-    limitations := limitations.push "cpi_privilege_fault_not_representable_as_program_code"
-  return Json.mkObj [("id", toJson id), ("code", toJson code.toNat),
+  return Json.mkObj [("id", toJson id), ("code", toJson code),
+    ("runtime_error", toJson error), ("return_data", Json.null),
     ("accounts", Json.arr result), ("model_limitations", toJson limitations)]
 def main (args : List String) : IO UInt32 := do
   let [path] := args | do
