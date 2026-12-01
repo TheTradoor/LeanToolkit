@@ -35,7 +35,8 @@ def source_files(root):
                   and p.suffix in {'.html', '.css', '.js', '.svg', '.json', '.ttf', '.woff', '.woff2', '.md', '.log', '.txt', '.zip'}]
         paths += [p for p in (root / 'web').glob('*') if p.is_file() and p.suffix in {'.json', '.md'}]
         paths += list((root / 'web/tests').glob('*.mjs'))
-    paths += [p for p in (root / 'specs/transfer').glob('*') if p.is_file() and p.name != 'build.log']
+    for spec in ('transfer', 'cpi'):
+        paths += [p for p in (root / 'specs' / spec).glob('*') if p.is_file() and p.name != 'build.log']
     paths = sorted(set(paths))
     for path in paths:
         if path.is_symlink() or any(parent.is_symlink() for parent in path.parents if parent != root.parent):
