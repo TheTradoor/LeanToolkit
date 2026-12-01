@@ -97,7 +97,7 @@ export async function network(fetcher = fetch, now = Date.now()) {
   if (networkPending) return json(await networkPending);
   networkPending = (async()=>{
     try {
-      const response = await fetcher('https://api.mainnet-beta.solana.com',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({jsonrpc:'2.0',id:1,method:'getSlot',params:[{commitment:'finalized'}]}),signal:AbortSignal.timeout(5000)});
+      const response = await fetcher('https://api.mainnet.solana.com',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({jsonrpc:'2.0',id:1,method:'getSlot',params:[{commitment:'finalized'}]}),signal:AbortSignal.timeout(12000)});
       const payload = await response.json();
       if (!response.ok || payload.error || !Number.isSafeInteger(payload.result) || payload.result<0) throw new Error('Unavailable');
       const data = {state:'fresh',slot:payload.result,observed_at:new Date().toISOString(),cluster:'mainnet-beta',commitment:'finalized',source:'Solana public RPC'};
