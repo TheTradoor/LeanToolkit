@@ -2,6 +2,7 @@ const panel = document.querySelector('#live-validation');
 const $ = id => document.getElementById(id);
 const number = value => Number.isSafeInteger(value) ? value.toLocaleString('en-US') : '—';
 let lastSnapshot = null, lastSeen = 0, pollTimer, networkTimer;
+let pollGeneration = 0, networkGeneration = 0;
 function value(id, text) {
   const el = $(id); if (!el || el.textContent === text) return;
   el.textContent = text;
@@ -53,26 +54,30 @@ function updateAge() {
   if(data.state==='running'&&age>75000) badge('stale','Heartbeat lost');
 }
 async function poll() {
+  const generation = ++pollGeneration;
   clearTimeout(pollTimer);
   if(document.hidden) return;
   try {
     const r=await fetch('/api/live/status',{cache:'no-store',signal:AbortSignal.timeout(8000)});
     if(!r.ok) throw new Error();
-    const data=await r.json(); if(data.format!=='leantoolkit-live-v1') throw new Error(); render(data);
-  } catch { badge('stale','Connection unavailable'); $('live-updated').textContent=lastSnapshot?'Showing last received result':'Waiting for connection'; }
-  pollTimer=setTimeout(poll,2500);
+    const data=await r.json(); if(generation!==pollGeneration || document.hidden) return;
+    if(data.format!=='leantoolkit-live-v1') throw new Error(); render(data);
+  } catch { if(generation!==pollGeneration || document.hidden) return; badge('stale','Connection unavailable'); $('live-updated').textContent=lastSnapshot?'Showing last received result':'Waiting for connection'; }
+  if(generation===pollGeneration && !document.hidden) pollTimer=setTimeout(poll,2500);
 }
 async function pollNetwork() {
+  const generation = ++networkGeneration;
   clearTimeout(networkTimer);
   if(document.hidden) return;
   try {
-    const r=await fetch('/api/live/network',{cache:'no-store',signal:AbortSignal.timeout(8000)});
+    const r=await fetch('/api/live/network',{cache:'no-store',signal:AbortSignal.timeout(15000)});
     if(!r.ok) throw new Error(); const data=await r.json();
+    if(generation!==networkGeneration || document.hidden) return;
     if(data.slot!==null) value('live-slot',number(data.slot));
     $('live-network-state').textContent=data.state==='fresh'?'Finalized · refreshed every 5s':data.state==='stale'?'Last received slot · RPC stale':'RPC unavailable';
     $('live-network').dataset.networkState=data.state;
-  } catch { $('live-network-state').textContent='RPC connection unavailable'; $('live-network').dataset.networkState='unavailable'; }
-  networkTimer=setTimeout(pollNetwork,5000);
+  } catch { if(generation!==networkGeneration || document.hidden) return; $('live-network-state').textContent='RPC connection unavailable'; $('live-network').dataset.networkState='unavailable'; }
+  if(generation===networkGeneration && !document.hidden) networkTimer=setTimeout(pollNetwork,5000);
 }
 if(panel) {
   $('live-events').addEventListener('click',async e=>{
@@ -90,6 +95,6 @@ if(panel) {
   $('live-evidence-close').addEventListener('click',()=>$('live-evidence-dialog').close());
   $('live-evidence-dialog').addEventListener('click',e=>{if(e.target===$('live-evidence-dialog')) e.target.close();});
   setInterval(updateAge,1000);
-  document.addEventListener('visibilitychange',()=>{clearTimeout(pollTimer);clearTimeout(networkTimer);if(!document.hidden){poll();pollNetwork();}});
+  document.addEventListener('visibilitychange',()=>{pollGeneration++;networkGeneration++;clearTimeout(pollTimer);clearTimeout(networkTimer);if(!document.hidden){poll();pollNetwork();}});
   poll(); pollNetwork();
 }
