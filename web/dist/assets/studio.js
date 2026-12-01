@@ -17,6 +17,7 @@ $$('[data-command-open]').forEach(b=>b.addEventListener('click',openCommand));
 $$('[data-command-close]').forEach(b=>b.addEventListener('click',()=>command.close()));
 search?.addEventListener('input',renderDestinations);
 search?.addEventListener('keydown',e=>{if(e.key==='ArrowDown'){e.preventDefault();results.querySelector('a')?.focus();}if(e.key==='Enter'){const a=results.querySelector('a');if(a)location.href=a.href;}});
+results?.addEventListener('click',e=>{if(e.target.closest('a'))command.close();});
 results?.addEventListener('keydown',e=>{const links=[...results.querySelectorAll('a')],i=links.indexOf(document.activeElement);if(e.key==='ArrowDown'){e.preventDefault();links[(i+1)%links.length]?.focus();}if(e.key==='ArrowUp'){e.preventDefault();if(i===0)search.focus();else links[i-1]?.focus();}});
 command?.addEventListener('click',e=>{if(e.target!==command)return;const r=command.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)command.close();});
 document.addEventListener('keydown',e=>{if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'&&command){e.preventDefault();command.open?command.close():openCommand();}if(e.key==='Escape')closeMenu();});
