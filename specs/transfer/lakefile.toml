@@ -1,0 +1,10 @@
+name = "leantoolkit-transfer-spec"
+version = "0.1.0"
+defaultTargets = ["transfer-spec", "Audit"]
+[[lean_lib]]
+name = "Transfer"
+[[lean_lib]]
+name = "Audit"
+[[lean_exe]]
+name = "transfer-spec"
+root = "Main"
