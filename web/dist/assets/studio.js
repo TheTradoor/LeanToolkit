@@ -1,13 +1,9 @@
 const $ = s => document.querySelector(s);
 const $$ = s => [...document.querySelectorAll(s)];
 const reduce = matchMedia('(prefers-reduced-motion: reduce)');
-let paused = reduce.matches;
 let flowTimer = null;
 let toastTimer;
 function toast(text) { const t=$('#studio-toast'); if(!t) return; t.textContent=text;t.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('show'),3000); }
-function syncMotion(){document.documentElement.classList.toggle('motion-paused',paused);$$('.motion-control').forEach(b=>{b.textContent=paused?'Resume motion':'Pause motion';b.setAttribute('aria-pressed',String(paused));});if(paused) stopFlow();}
-$$('.motion-control').forEach(b=>b.addEventListener('click',()=>{paused=!paused;syncMotion();}));
-reduce.addEventListener('change',()=>{paused=reduce.matches;syncMotion();});
 const menu=$('.menu-toggle'), nav=$('#main-nav');
 function closeMenu(){menu?.setAttribute('aria-expanded','false');menu?.setAttribute('aria-label','Open navigation');nav?.classList.remove('open');}
 menu?.addEventListener('click',()=>{const open=menu.getAttribute('aria-expanded')!=='true';menu.setAttribute('aria-expanded',String(open));menu.setAttribute('aria-label',open?'Close navigation':'Open navigation');nav.classList.toggle('open',open);});
@@ -28,19 +24,28 @@ $$('[data-copy]').forEach(b=>b.addEventListener('click',async()=>{const text=doc
 const stages=[['CAPTURED INPUT','Start with one recorded state.','3 accounts · 254 bytes · explicit expectations'],['BASELINE EXECUTION','The baseline returns the expected value.','baseline.so · data[32] = 15 · local VM'],['CANDIDATE EXECUTION','A one-byte behavior change appears.','candidate.so · data[32] = 16 · expected 15'],['COMPARISON RESULT','Pinpoint the exact disagreement.','Account data[32] · expected 15 · observed 16'],['REDUCED FIXTURE','Same failure. Less to debug.','2 accounts · 40 bytes · exact offline replay']];
 const flow=$('.execution-window');
 function setStage(i){if(!flow)return;flow.dataset.flowStage=String(i);$('#flow-label').textContent=stages[i][0];$('#flow-title').textContent=stages[i][1];$('#flow-description').textContent=stages[i][2];$$('[data-stage]').forEach(b=>{const current=Number(b.dataset.stage)===i;b.classList.toggle('active',current);b.classList.toggle('selected',current);b.setAttribute('aria-pressed',String(current));});}
-function stopFlow(){clearTimeout(flowTimer);flowTimer=null;flow?.classList.remove('playing');if($('#play-run')){$('#play-run span').textContent='Play run';$('#play-run').setAttribute('aria-label','Play the recorded execution sequence');}}
-function playFlow(){if(flowTimer){stopFlow();return;}let i=0;flow.classList.add('playing');$('#play-run span').textContent='Pause';$('#play-run').setAttribute('aria-label','Pause recorded playback');const advance=()=>{setStage(i++);if(i<stages.length)flowTimer=setTimeout(advance,reduce.matches?900:1450);else{flowTimer=setTimeout(stopFlow,1200);}};advance();}
-$$('[data-stage]').forEach(b=>b.addEventListener('click',()=>{stopFlow();setStage(Number(b.dataset.stage));}));$('#play-run')?.addEventListener('click',playFlow);
-document.addEventListener('visibilitychange',()=>{if(document.hidden)stopFlow();});
+// Recorded sequence repeats while visible. Manual inspection gets time to read.
+let flowVisible = false;
+function stopFlow(){clearTimeout(flowTimer);flowTimer=null;flow?.classList.remove('playing');}
+function scheduleFlow(delay=2400){
+  stopFlow();
+  if(!flow||!flowVisible||document.hidden||reduce.matches)return;
+  flow.classList.add('playing');
+  flowTimer=setTimeout(()=>{flowTimer=null;setStage((Number(flow.dataset.flowStage)+1)%stages.length);scheduleFlow();},delay);
+}
+$$('[data-stage]').forEach(b=>b.addEventListener('click',()=>{setStage(Number(b.dataset.stage));scheduleFlow(10000);}));
+if(flow)setStage(0);
+document.addEventListener('visibilitychange',()=>scheduleFlow());
+reduce.addEventListener('change',()=>{if(reduce.matches){stopFlow();$$('.studio-reveal').forEach(el=>el.classList.add('is-visible'));}else scheduleFlow();});
 const suiteInfo={corpus:['Conformance','Source model and compiled execution.','Explicit fixture expectations'],external:['External programs','Six bounded external program suites.','Developer-authored expectations'],sha256:['SHA-256','Independent digest expectations.','Exact digest bytes'],accounts:['Accounts','Authorization and state observations.','Account contract and rollback'],cpi:['CPI','Caller/callee execution cases.','Bounded dependency contract'],token_upgrade:['Token upgrades','Supplied token binary comparisons.','State, errors and compute budgets']};
 let evaluation;
 async function initSuites(){if(!$('#suite-heatmap'))return;try{const r=await fetch('/downloads/v3-evaluation-report.json');if(!r.ok)throw Error('Unavailable');evaluation=await r.json();if(evaluation.status!=='passed'||!evaluation.positive_cases)throw Error('Invalid report');showSuite('corpus');}catch{$('#suite-heatmap').textContent='Recorded report unavailable. Open the evidence workspace or download the report.';$('#suite-count').textContent='Unavailable';$('.suite-verdict strong').textContent='Not loaded';$('.suite-verdict>.mint-tick').textContent='?';}}
-function showSuite(key){if(!evaluation)return;const count=evaluation.positive_cases[key],info=suiteInfo[key];if(!Number.isInteger(count)||count<0||count>2000)return;$('#suite-title').textContent=info[0];$('#suite-subtitle').textContent=info[1];$('#suite-contract').textContent=info[2];$('#suite-count').replaceChildren(document.createTextNode(String(count)));const denominator=document.createElement('span');denominator.textContent='/ '+count;$('#suite-count').append(denominator);const fragment=document.createDocumentFragment();for(let i=0;i<count;i++){const cell=document.createElement('i');cell.style.animationDelay=paused?'0ms':`${Math.min(i%64,20)*10}ms`;fragment.append(cell);}$('#suite-heatmap').replaceChildren(fragment);$$('[data-suite]').forEach(b=>{const current=b.dataset.suite===key;b.classList.toggle('active',current);b.setAttribute('aria-pressed',String(current));});}
+function showSuite(key){if(!evaluation)return;const count=evaluation.positive_cases[key],info=suiteInfo[key];if(!Number.isInteger(count)||count<0||count>2000)return;$('#suite-title').textContent=info[0];$('#suite-subtitle').textContent=info[1];$('#suite-contract').textContent=info[2];$('#suite-count').replaceChildren(document.createTextNode(String(count)));const denominator=document.createElement('span');denominator.textContent='/ '+count;$('#suite-count').append(denominator);const fragment=document.createDocumentFragment();for(let i=0;i<count;i++){const cell=document.createElement('i');cell.style.animationDelay=reduce.matches?'0ms':`${Math.min(i%64,20)*10}ms`;fragment.append(cell);}$('#suite-heatmap').replaceChildren(fragment);$$('[data-suite]').forEach(b=>{const current=b.dataset.suite===key;b.classList.toggle('active',current);b.setAttribute('aria-pressed',String(current));});}
 $$('[data-suite]').forEach(b=>b.addEventListener('click',()=>showSuite(b.dataset.suite)));
 if(!reduce.matches&&'IntersectionObserver'in window){const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('is-visible');observer.unobserve(e.target);}}),{threshold:.08});$$('.studio-section,.capture-content').forEach(el=>{el.classList.add('studio-reveal');observer.observe(el);});}
 // Keep previous homepage deep links usable after separating the report workspace.
 if(document.body.dataset.page==='home'&&['#evidence','#comparison','#finding','#method','#scope','#quickstart'].includes(location.hash)){const target=['#evidence','#comparison'].includes(location.hash)?'/workspace.html'+location.hash:location.hash==='#quickstart'?'/docs.html#setup':location.hash==='#scope'?'/docs.html#scope-guide':'/workspace.html';location.replace(target);}
-syncMotion();initSuites();
+initSuites();
 
 // Reference-inspired cards use recorded values, never projected progress.
 $$('[data-profile-suite]').forEach(a=>a.addEventListener('click',()=>showSuite(a.dataset.profileSuite)));
@@ -60,4 +65,12 @@ function setReductionView(view){
   $$('[data-reduction-view]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.reductionView===view)));
 }
 $$('[data-reduction-view]').forEach(b=>b.addEventListener('click',()=>setReductionView(b.dataset.reductionView)));
-if(!reduce.matches&&'IntersectionObserver'in window){const cardObserver=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('card-visible');cardObserver.unobserve(e.target);}}),{threshold:.2});$$('.profile-card,.reduction-meter').forEach(el=>cardObserver.observe(el));}
+// One observer keeps decorative loops running on screen, including touch layouts.
+const motionRegions=$$('.execution-window,.profile-card,.reduction-meter,.evidence-preview');
+if('IntersectionObserver'in window){
+  const motionObserver=new IntersectionObserver(entries=>entries.forEach(({target,isIntersecting})=>{
+    target.classList.toggle('motion-visible',isIntersecting);
+    if(target===flow){flowVisible=isIntersecting;scheduleFlow();}
+  }),{threshold:0});
+  motionRegions.forEach(el=>motionObserver.observe(el));
+}else{motionRegions.forEach(el=>el.classList.add('motion-visible'));flowVisible=true;scheduleFlow();}
