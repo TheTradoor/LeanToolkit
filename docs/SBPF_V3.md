@@ -66,7 +66,8 @@ independent checkout to run all three paths; the v3 CI workflow does this.
 The historical v0 source pin and evidence remain separate. General three-runtime
 compatibility, CPI in the matrix, and all-instruction equivalence are not established.
 
-The native model cannot represent a raw CPI privilege fault with the same result
-type as the runtime. Both escalation probes are retained as explicit model gaps.
+The current bounded native CPI adapter propagates privilege faults through a
+separate typed channel. Both escalation probes require exact raw-fault and
+rollback agreement. Historical reports retain the earlier model gaps.
 General CPI, signer seeds, nested calls, account aliases, resizing, historical
 mainnet replay, and an independent developer pilot remain outside these results.

@@ -10,3 +10,4 @@ __pycache__/
 /specs/transfer/build.log
 
 /specs/cpi/.lake/
+/engine/.lake/

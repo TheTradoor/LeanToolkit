@@ -1,12 +1,32 @@
 # LeanToolkit
 
+We are building an independently implemented execution system in Lean. The first
+runnable component is [`engine/`](engine/README.md): an original bytecode decoder,
+assembler and interpreter with bounded memory, execution traces and atomic
+sandbox results. Counter and value-transfer examples run through this core.
+It currently supports 13 sBPF v3 opcodes, not the full Solana VM or a Lean compiler.
+
+```sh
+cd engine
+lake build
+.lake/build/bin/lean-engine example counter counter.bin
+.lake/build/bin/lean-engine run counter.bin examples/counter-input.json
+```
+
+The core has no third-party Lake packages or external VM execution path. Builds
+use official Lean 4.36.0 and its C backend. Python and Rust remain in the supporting
+test toolkit, including a pinned external interpreter used only for comparison.
+See [system architecture and implementation stages](docs/INDEPENDENT_SYSTEM.md).
+
+## Supporting conformance toolkit
+
 LeanToolkit compares Lean models with compiled sBPF execution and checks supplied
 Solana program binaries before an upgrade. Run the same signed local
 transactions against a baseline and candidate, inspect account-byte and error
 changes, enforce compute budgets, and replay a failing case from saved evidence.
 
 Per-case verdicts now come from a [Lean 4 checker](docs/LEAN_CHECKER.md) with
-12 kernel-checked properties. Python orchestrates execution, prepares independent
+13 kernel-checked properties. Python orchestrates execution, prepares independent
 expectations and renders reports; Rust runs the reference VM. Install Lean 4.36.0
 even when comparing supplied binaries. This does not formally verify the tested
 programs or the entire toolkit.
@@ -363,5 +383,5 @@ to compile and execute the caller/callee pair against a separate Lean transactio
 specification. Twelve audited properties, 70 fresh comparisons and fourteen
 rejected corruptions cover authorization, u64 boundaries, full account state and
 rollback. See [the CPI specification guide](docs/CPI_SPECIFICATION.md) for the
-reproduction command and proof boundary. The older native CPI fault gap remains
-explicit.
+reproduction command and proof boundary. The typed native caller now passes the same
+70-case contract, including exact privilege faults and rollback.

@@ -32,7 +32,8 @@ for a successfully evaluated request even when its JSON contains failed cases.
 | --- | --- |
 | Built-in corpus | Native and runtime results equal the independently supplied expectation; code, data, lamports and metadata flags are checked. |
 | External program | The same comparison, plus the existing mapped-runtime-error policy. |
-| Accounts and bounded CPI | Complete ordered account records and code match expectations; model limitations and unexpected runtime faults fail closed. |
+| Accounts | Complete ordered account records and code match expectations; model limitations and unexpected runtime faults fail closed. |
+| Bounded CPI | Complete ordered accounts, exact runtime error, result code and return data match expectations; native model limitations fail closed. |
 | Three-runtime matrix | All three states match expectations; unmapped faults and model gaps fail; CU equality is required only when requested. |
 | Upgrade | Both binaries meet their respective expectations, including exact runtime errors and return data; candidate CU stays within its absolute and increase budgets. |
 
@@ -49,15 +50,15 @@ integers reach Lean directly from Python without a JavaScript number conversion.
 
 ## Kernel-checked properties
 
-`checker/LeanToolkit/Core.lean` contains the executable rules and proofs. Four
+`checker/LeanToolkit/Core.lean` contains the executable rules and proofs. Five
 theorems establish acceptance if and only if the explicit contract holds for
-the single-account, account, matrix and upgrade rules. Additional theorems prove
+the single-account, account, bounded CPI, matrix and upgrade rules. Additional theorems prove
 shared wrong answers are rejected, full runtime accounts match, model gaps and
 unmapped matrix faults are rejected, candidate overrides preserve the baseline
 check, accepted upgrades satisfy both budgets, signed-delta equivalence, and
 decreasing-compute behavior.
 
-`checker/LeanToolkit/Audit.lean` audits all 12 theorem declarations. It rejects
+`checker/LeanToolkit/Audit.lean` audits all 13 theorem declarations. It rejects
 unfinished proofs and any axiom outside Lean's `propext`, `Quot.sound` and
 `Classical.choice`. No `sorry`, custom axiom or `native_decide` is used. The build
 must pass this audit before the Python bridge records a usable checker build.

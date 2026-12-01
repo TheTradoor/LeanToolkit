@@ -1,3 +1,20 @@
+# Independent Lean engine and typed CPI closeout (unreleased)
+
+- Add an original Lean package for a 13-opcode sBPF v3 raw-bytecode profile:
+  decoding, operand validation, assembly, interpretation, bounded memory, fuel,
+  traces and sandbox commit policy. Include runnable counter and value-transfer
+  examples, plus three kernel-checked commit-policy properties.
+- Add isolated package-build checks, CLI rejection controls and finite comparisons
+  against the test-only `solana-sbpf 0.23.0` interpreter. This is an execution seed,
+  not a full SVM, token program, Lean compiler, RPC service or network client.
+- Represent native CPI privilege faults at invocation through a typed error
+  channel. Preserve caller check ordering and distinguish raw runtime faults from
+  program errors. Recheck the 70-case contract against the typed native caller.
+- Add the full CPI observation contract to the Lean verdict checker, increasing
+  its audited properties from 12 to 13. Historical evidence remains unchanged.
+- Document the independent system's ownership and implementation stages. The
+  existing conformance toolkit remains available as a supporting component.
+
 # State and dependency capture
 
 `upgrade.py capture` fetches declared RPC accounts, the deployed entrypoint and

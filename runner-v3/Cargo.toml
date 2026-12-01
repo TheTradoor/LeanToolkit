@@ -25,6 +25,7 @@ solana-message = "=4.6.0"
 solana-signer = "=3.0.1"
 solana-transaction = "=4.3.0"
 solana-transaction-error = "=3.4.0"
+solana-sbpf = "=0.23.0"
 
 [[bin]]
 name = "program-runner"
@@ -33,3 +34,7 @@ path = "src/bin/program-runner.rs"
 [[bin]]
 name = "feature-profile"
 path = "src/bin/feature-profile.rs"
+
+[[bin]]
+name = "engine-reference"
+path = "src/bin/engine-reference.rs"

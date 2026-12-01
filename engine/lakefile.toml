@@ -1,0 +1,14 @@
+name = "lean-engine"
+version = "0.1.0"
+defaultTargets = ["lean-engine", "engine-tests", "Engine.Audit"]
+
+[[lean_lib]]
+name = "Engine"
+
+[[lean_exe]]
+name = "lean-engine"
+root = "Main"
+
+[[lean_exe]]
+name = "engine-tests"
+root = "Tests"

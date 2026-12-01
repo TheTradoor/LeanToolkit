@@ -156,7 +156,7 @@ def main():
         reports=reports,
         limits={
             "v3_independent_third_runtime": "41 bounded account cases and 3 controls" if args.runtime_source else "not requested",
-            "native_cpi_privilege_fault_result": "representation gap exposed",
+            "native_cpi_privilege_fault_result": "typed native faults compared for the bounded pair",
             "independent_developer_pilot": "pending",
             "historical_mainnet_replay": "not implemented",
             "general_compiler_correctness": "not established",

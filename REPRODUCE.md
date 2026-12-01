@@ -1,5 +1,31 @@
 # Reproduce LeanToolkit
 
+## Independent Lean engine
+
+Install Lean 4.36.0 and a C toolchain on Linux x86-64. The standalone package
+requires no Python, Rust, LeanClient, upstream lean-svm or third-party Lake package:
+
+```sh
+cd engine
+lake build
+.lake/build/bin/engine-tests
+.lake/build/bin/lean-engine example counter counter.bin
+.lake/build/bin/lean-engine run counter.bin examples/counter-input.json
+```
+
+Use a new output filename. See [the engine guide](engine/README.md) for the exact
+instruction profile and input/output contract. From the repository root, the
+optional reference qualification requires Python 3 and Rust 1.97.1:
+
+```sh
+python3 scripts/check_engine.py --output evidence/engine-first-run
+```
+
+That command also rebuilds an isolated copy of the engine package and runs it
+without language tools on PATH. Its reference runner is test-only.
+
+## Supporting toolkit
+
 For the current sBPF v3, CPI, and upgrade evaluation, install Lean 4.36.0 and
 Rust 1.97.1, then run:
 

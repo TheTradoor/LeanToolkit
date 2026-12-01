@@ -16,6 +16,7 @@ python3 cpi.py --manifest examples/cpi/manifest.json \
 ```
 
 The suite requires 23 positive cases, one detected wrong expectation, and two
-raw privilege-escalation controls. Those two controls remain failed conformance
-comparisons with an explicit native result-type limitation. No general CPI,
+raw privilege-escalation controls. Both now require exact typed-fault and rollback
+agreement. The wrong-expectation control must still fail. The native caller uses
+`CpiNative.M`; its generated source is preserved with evidence. No general CPI,
 signer-seed, nested-call, or alias support is implied.

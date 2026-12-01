@@ -1,0 +1,7 @@
+{
+  "format": "lean-engine/program-v1",
+  "instructions": [
+    {"op": "mov64_imm", "dst": 0, "src": 0, "offset": 0, "imm": 7},
+    {"op": "exit", "dst": 0, "src": 0, "offset": 0, "imm": 0}
+  ]
+}
