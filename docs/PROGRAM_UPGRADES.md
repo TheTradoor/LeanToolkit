@@ -45,7 +45,9 @@ Each fixture supplies:
 
 An account supplies `id`, `address`, `owner`, `signer`, `writable`, `lamports`,
 `executable`, and `data`. Public keys and data are byte arrays. Initial accounts
-must have 50,000,000 to 1,000,000,000 lamports. These are synthetic local balances.
+must have 1 to 18,446,744,073,709,551,615 lamports. Balances are preserved exactly;
+normal local runtime and rent checks remain enabled. The runner requires accounts
+to remain present after execution.
 Signed positions use the three public deterministic fixture keys in `accounts.KEYS`;
 there is no private-key input. Unsigned data accounts can use other addresses.
 
@@ -58,6 +60,9 @@ Changing `candidate_expected` does not relax the baseline check. If both binarie
 agree with each other but violate the stated expectation, the gate fails both.
 
 ## Replay and verify
+
+To prepare these inputs from current RPC state and deployed program binaries,
+see [state and dependency capture](STATE_CAPTURE.md). Expectations remain explicit.
 
 ```sh
 python3 upgrade.py verify --input evidence/my-upgrade

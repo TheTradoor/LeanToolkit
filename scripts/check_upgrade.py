@@ -246,10 +246,22 @@ def main():
     f["accounts"].append(deepcopy(extra))
     f["expected"]["accounts"].append(deepcopy(extra))
     check.json_write(out / "padded-regression-input.json", padded)
-    execute(out / "padded-regression-input.json", cpi / "Callee.so", candidate,
-            out / "padded-regression", 1)
+    execute(
+        out / "padded-regression-input.json",
+        cpi / "Callee.so",
+        candidate,
+        out / "padded-regression",
+        1,
+    )
     from scripts.check_reduction import validate_reduction
-    reduction = validate_reduction(out / "padded-regression", out / "reduction", "upgrade/callee-add")
+
+    reduction = validate_reduction(
+        out / "padded-regression", out / "reduction", "upgrade/callee-add"
+    )
+    from scripts.check_capture import validate_capture, validate_dependency_capture
+
+    captured = validate_capture(out / "padded-regression", out / "capture")
+    captured_dependency = validate_dependency_capture(cpi, out / "capture-dependency")
     result = dict(
         format="lean-svm-check/upgrade-suite-v1",
         status="passed",
@@ -260,6 +272,8 @@ def main():
         successful_replay=True,
         failure_replay=True,
         failure_reduction=reduction,
+        state_capture=captured,
+        dependency_capture=captured_dependency,
         independent_developer_pilot="pending",
         reports={
             n: check.digest(out / n / "report.json")

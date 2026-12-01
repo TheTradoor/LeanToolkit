@@ -1,0 +1,12 @@
+{
+  "actual_cpi_execution": true,
+  "dependency_sha256": "32e3fadc24dfc978d6453408b54dc98828fa7a12454aeb91019f1bc129de5b7f",
+  "initial_lamports": [
+    2000000,
+    2000000000
+  ],
+  "offline_replay": true,
+  "source": "controlled RPC fixture service; not a public cluster",
+  "status": "passed",
+  "unchanged_dependency": true
+}

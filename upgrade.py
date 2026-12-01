@@ -44,8 +44,8 @@ def validate_account(a, observed=False):
         raise ValueError("executable accounts belong in the dependency registry")
     integer(
         a["lamports"],
-        0 if observed else 50_000_000,
-        2**64 - 1 if observed else 1_000_000_000,
+        0 if observed else 1,
+        2**64 - 1,
         "lamports",
     )
     external.byte_array(a["data"], 4096, "account data")
@@ -220,7 +220,13 @@ def compare(manifest, baseline, candidate):
 def source_hashes():
     return check.source_hashes() | {
         p: check.digest(check.ROOT / p)
-        for p in ("upgrade.py", "minimize.py", "runtime_matrix.py", "accounts.py", "external.py")
+        for p in (
+            "upgrade.py",
+            "minimize.py",
+            "runtime_matrix.py",
+            "accounts.py",
+            "external.py",
+        )
     }
 
 
@@ -434,22 +440,53 @@ def main():
     replay.add_argument("--output", required=True)
     verify = commands.add_parser("verify")
     verify.add_argument("--input", required=True)
-    reducep = commands.add_parser("minimize", help="reduce one saved failure and independently replay it")
+    reducep = commands.add_parser(
+        "minimize", help="reduce one saved failure and independently replay it"
+    )
     reducep.add_argument("--input", required=True)
     reducep.add_argument("--case", required=True)
     reducep.add_argument("--output", required=True)
     reducep.add_argument("--max-trials", type=int, default=128)
     verify_reduced = commands.add_parser("verify-reduction")
     verify_reduced.add_argument("--input", required=True)
+    capturep = commands.add_parser(
+        "capture", help="capture declared RPC state and programs for an offline upgrade"
+    )
+    capturep.add_argument("--request", required=True)
+    capturep.add_argument("--candidate", required=True)
+    capturep.add_argument("--output", required=True)
+    source = capturep.add_mutually_exclusive_group()
+    source.add_argument("--rpc-url-env", default="LEANTOOLKIT_RPC_URL")
+    source.add_argument(
+        "--rpc-recording", help="import recorded responses; not a live RPC capture"
+    )
+    capture_verify = commands.add_parser("verify-capture")
+    capture_verify.add_argument("--input", required=True)
     args = p.parse_args()
     try:
+        if args.command == "capture":
+            from capture import capture
+
+            return capture(args)
+        if args.command == "verify-capture":
+            from capture import verify_capture
+
+            report = verify_capture(args.input)
+            print(
+                f"Consistent capture at slot {report['metadata']['capture_context']['slot']}; RPC origin not authenticated"
+            )
+            return 0
         if args.command == "verify-reduction":
             from minimize import verify_reduction
+
             report = verify_reduction(args.input)
-            print(f"Consistent reduction: {report['status']}; execution origin not authenticated")
+            print(
+                f"Consistent reduction: {report['status']}; execution origin not authenticated"
+            )
             return 0
         if args.command == "minimize":
             from minimize import minimize
+
             return minimize(args)
         if args.command == "verify":
             report, _ = verify_evidence(args.input)

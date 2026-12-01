@@ -24,6 +24,20 @@ signature. Each proposal executes both binaries; the final result is replayed
 independently. Reduction can finish with no size change and does not claim a
 globally minimal case.
 
+[State capture](docs/STATE_CAPTURE.md) prepares upgrade inputs from declared RPC
+accounts and deployed programs. It retrieves all replay state and program bytes
+in one final account batch, records slot/cluster provenance, and keeps explicit
+developer expectations. Saved bundles support comparison, reduction and offline
+replay. A read-only mainnet example and controlled real-program/CPI tests are
+included; this is current-state testing in a local VM, not historical replay.
+
+```sh
+# Set LEANTOOLKIT_RPC_URL in your environment first.
+python3 upgrade.py capture --request examples/state-capture/request.json \
+  --candidate path/to/candidate.so --output evidence/captured
+python3 upgrade.py verify-capture --input evidence/captured
+```
+
 The [current sBPF v3 profile](docs/SBPF_V3.md) pins upstream `0b534f9`, Lean 4.36.0,
 Rust 1.97.1, LiteSVM 0.18.2, and Agave 4.3.2. It adds bounded caller/callee CPI,
 rollback and privilege controls, and keeps the historical v0 runner available.

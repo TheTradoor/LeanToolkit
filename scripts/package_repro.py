@@ -9,7 +9,7 @@ import zipfile
 ROOT = Path(__file__).resolve().parents[1]
 ROOT_FILES = ('README.md', 'REPRODUCE.md', 'RELEASE_NOTES.md',
               'check.py', 'external.py', 'accounts.py', 'runtime_matrix.py', 'fixtures.py', 'portable.py', 'cpi.py', 'upgrade.py', 'minimize.py',
-              'lean-toolchain', 'rust-toolchain.toml')
+              'capture.py', 'lean-toolchain', 'rust-toolchain.toml')
 DIRECTORIES = ('scripts', 'tests', 'overlay', 'patches', 'proposals', 'examples', 'docs', 'contributions', 'adapters')
 SUFFIXES = {'.py', '.lean', '.patch', '.json', '.md', '.log'}
 PIN = '0b534f9df7dbb53c39579a1c89f827b26ae20e42'

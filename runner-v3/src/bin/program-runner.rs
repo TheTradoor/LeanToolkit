@@ -111,7 +111,7 @@ fn run(fixture: Fixture, programs: &[(Address, Vec<u8>)]) -> Result<Outcome, Box
             || address == payer.pubkey()
             || account.executable
             || account.data.len() > 4096
-            || !(50_000_000..=1_000_000_000).contains(&account.lamports)
+            || account.lamports == 0
         {
             return Err("invalid account, alias, rent funding, or program/payer collision".into());
         }
