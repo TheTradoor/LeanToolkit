@@ -8,3 +8,5 @@ __pycache__/
 
 /specs/transfer/.lake/
 /specs/transfer/build.log
+
+/specs/cpi/.lake/
