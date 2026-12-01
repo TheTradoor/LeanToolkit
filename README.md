@@ -46,10 +46,12 @@ rollback and privilege controls, and keeps the historical v0 runner available.
 python3 scripts/validate_v3.py --output evidence/current-evaluation
 ```
 
-The [historical three-runtime comparison](docs/RUNTIME_MATRIX.md) remains an
-sBPF v0 result for 41 account cases. V3 uses native Lean and LiteSVM; the third
-runtime is not yet integrated for that target. Raw faults and native-model gaps
-remain visible in the reports.
+The [bounded three-runtime v3 comparison](docs/RUNTIME_MATRIX_V3.md) checks 41
+account cases in the native Lean model, LiteSVM and a separately pinned Lean
+interpreter. All positive state/result/CU observations match; deliberately wrong
+expectations and raw permission faults remain failing controls. This is a replay
+of the account suite, not additional unique coverage. The [historical v0 comparison](docs/RUNTIME_MATRIX.md)
+keeps its original runtime pin and evidence.
 
 See [recorded execution evidence](evidence/v3-20261130/README.md) and
 [reproduction instructions](REPRODUCE.md). The current source distribution
