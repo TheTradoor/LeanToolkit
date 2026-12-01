@@ -1,0 +1,16 @@
+name = "leantoolkit-cpi-spec"
+version = "0.1.0"
+defaultTargets = ["cpi-spec", "cpi-compare", "Audit"]
+[[lean_lib]]
+name = "CpiSpec"
+[[lean_lib]]
+name = "Audit"
+[[lean_exe]]
+name = "cpi-spec"
+root = "Main"
+
+[[lean_lib]]
+name = "Comparison"
+[[lean_exe]]
+name = "cpi-compare"
+root = "CompareMain"

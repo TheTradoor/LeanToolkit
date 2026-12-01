@@ -46,6 +46,8 @@ jobs:
           python3 scripts/validate_v3.py --output evidence/ci-v3 --runtime-source .work/lean-solana-client-v3
       - name: Reproduce fault accounting and Lean transfer contracts
         run: python3 scripts/reproduce_contracts.py --runtime-source .work/lean-solana-client-v3 --output evidence/ci-contracts
+      - name: Prove the bounded CPI contract and compare fresh execution
+        run: python3 scripts/check_cpi_spec.py --cpi-evidence evidence/ci-v3/cpi/positive --output evidence/ci-cpi-spec
       - name: Preserve execution evidence
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
@@ -56,6 +58,7 @@ jobs:
             evidence/ci-contracts/fault-cu/report.json
             evidence/ci-contracts/fault-cu/fixtures.jsonl
             evidence/ci-contracts/transfer
+            evidence/ci-cpi-spec
             evidence/ci-lean-checker.json
             .work/lean-checker-build.log
           if-no-files-found: warn

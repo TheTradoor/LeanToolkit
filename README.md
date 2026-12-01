@@ -355,3 +355,13 @@ Run `python3 scripts/reproduce_contracts.py --output evidence/contracts-first-ru
 to isolate the pinned account-fault compute discrepancy and test fresh VM execution
 against a separately proved Lean transfer model. See [the reproduction guide](docs/FAULT_CU_AND_TRANSFER.md)
 for prerequisites, six additional model properties and exact proof boundaries.
+
+### Bounded CPI contracts in Lean
+
+Run `python3 scripts/check_cpi_spec.py --output evidence/cpi-spec-first-run`
+to compile and execute the caller/callee pair against a separate Lean transaction
+specification. Twelve audited properties, 70 fresh comparisons and fourteen
+rejected corruptions cover authorization, u64 boundaries, full account state and
+rollback. See [the CPI specification guide](docs/CPI_SPECIFICATION.md) for the
+reproduction command and proof boundary. The older native CPI fault gap remains
+explicit.

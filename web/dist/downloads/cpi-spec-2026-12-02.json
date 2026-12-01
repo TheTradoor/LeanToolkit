@@ -1,0 +1,598 @@
+{
+  "artifact_sha256": {
+    "Callee.so": "32e3fadc24dfc978d6453408b54dc98828fa7a12454aeb91019f1bc129de5b7f",
+    "Caller.so": "1350d66ed34a6cdb35d7cbb0e1849175345e84f55233bd55359fe11b0cc94bcf",
+    "comparisons.json": "10131fb4ed302889160fbe98161b5bf44b6a225bb8f0db17013bd0d398a3eaa4",
+    "manifest.json": "edf058eb1781f41d5927092fcc76ac8b366271ea704c2fb98b8f64c960472a8e",
+    "model.jsonl": "725efd8b3c4afd3bebe91ab1e4f613169eec580122c66b003902b64971d3f168",
+    "negative-controls.json": "bf0d83ad9b5dcbc7f50926744f9e2ece98ff90601cb1293841809c1711fb8278",
+    "programs.json": "4525bdd475327ee99203dd15665ee0f7b638f5b1ff944c625a067502655fb84b",
+    "proof-audit.log": "fa4b678bdaeec683865a1f06feab2efa895c54dab5b5beb66a77b0391084dc4a",
+    "proof-build.log": "44617f991b4e2073568397181b096836d21fd900fb482679833db28a81cb7123",
+    "runtime-input.jsonl": "99b6b70d08e055bfb4ab35d3b85cb1ee87b7e6b687dbbb7517a269231e33d5bc",
+    "runtime.jsonl": "cafefb16f4a28992e00de3d0fd815f2c78731ddba68a1828e716a6092674bf5e",
+    "spec-input.jsonl": "ab55ad7d5b86b832a540ef111445bdf33a692a330713a5c2f95bb200f5d871a0"
+  },
+  "build_report_sha256": "48406b9d89e15273b7426ecd6a6738296b52a2dcb3c533cac2c1df4314dbeeac",
+  "cases": 70,
+  "checked_properties": 12,
+  "comparison_binary_sha256": "287671cd05d4d6f573fae5c3afd1478b02257c3921bc31c6e6a2fd98cc638254",
+  "comparison_properties": 2,
+  "contract_properties": 10,
+  "created_at": "2026-12-01T20:37:46.981945+00:00",
+  "format": "leantoolkit/cpi-spec-v1",
+  "harness_sha256": {
+    "cpi.py": "b66f388803655cdbd383e08a4677f1a7bafcb7d1c3ed0c33cc5106f23764863c",
+    "runner-v3/Cargo.lock": "807446244aeff33e433f06696adda85651f3d072339dc3c32a833e9b1d5ffd35",
+    "runner-v3/src/bin/program-runner.rs": "9bb015b37b97f3db8535ee64c68ab8efc5058a0bcfff1a9371ea9f11854c63e9",
+    "scripts/check_cpi_spec.py": "8d3b0b870f219eeb2c20b432d66eb38834d80d878af8ef1b2cbcba2f697c5cfd",
+    "scripts/cpi_fixtures.py": "370b04fa903fabba6449e0ff947ac452ddfc202223a036566d0c1821e73a7b00",
+    "upgrade.py": "a63cdd0cdee5be2d2a103438ea64961d56e7441145aa68b25ba3a546f3335d51"
+  },
+  "invalid_inputs_rejected": 8,
+  "negative_controls": [
+    {
+      "accepted": false,
+      "name": "runtime-data"
+    },
+    {
+      "accepted": false,
+      "name": "runtime-owner"
+    },
+    {
+      "accepted": false,
+      "name": "runtime-lamports"
+    },
+    {
+      "accepted": false,
+      "name": "runtime-signer"
+    },
+    {
+      "accepted": false,
+      "name": "runtime-writable"
+    },
+    {
+      "accepted": false,
+      "name": "runtime-executable"
+    },
+    {
+      "accepted": false,
+      "name": "runtime-address"
+    },
+    {
+      "accepted": false,
+      "name": "runtime-identity"
+    },
+    {
+      "accepted": false,
+      "name": "account-order"
+    },
+    {
+      "accepted": false,
+      "name": "wrong-expectation"
+    },
+    {
+      "accepted": false,
+      "name": "wrong-model"
+    },
+    {
+      "accepted": false,
+      "name": "unexpected-return-data"
+    },
+    {
+      "accepted": false,
+      "name": "fault-as-program-error"
+    },
+    {
+      "accepted": false,
+      "name": "wrong-runtime-fault"
+    }
+  ],
+  "results": [
+    {
+      "code": 0,
+      "compute_units": 1221,
+      "id": "cpi/success",
+      "passed": true,
+      "runtime_error": null
+    },
+    {
+      "code": 0,
+      "compute_units": 1221,
+      "id": "cpi/zero-amount",
+      "passed": true,
+      "runtime_error": null
+    },
+    {
+      "code": 0,
+      "compute_units": 1221,
+      "id": "cpi/callee-max",
+      "passed": true,
+      "runtime_error": null
+    },
+    {
+      "code": 103079215104,
+      "compute_units": 1211,
+      "id": "cpi/callee-overflow",
+      "passed": true,
+      "runtime_error": "InstructionError(0, ArithmeticOverflow)"
+    },
+    {
+      "code": 103079215104,
+      "compute_units": 92,
+      "id": "cpi/caller-attempt-overflow",
+      "passed": true,
+      "runtime_error": "InstructionError(0, ArithmeticOverflow)"
+    },
+    {
+      "code": 103079215104,
+      "compute_units": 1220,
+      "id": "cpi/caller-completion-overflow",
+      "passed": true,
+      "runtime_error": "InstructionError(0, ArithmeticOverflow)"
+    },
+    {
+      "code": 8589934592,
+      "compute_units": 1209,
+      "id": "cpi/callee-reject-before-write",
+      "passed": true,
+      "runtime_error": "InstructionError(0, InvalidArgument)"
+    },
+    {
+      "code": 8589934592,
+      "compute_units": 1215,
+      "id": "cpi/callee-write-then-reject",
+      "passed": true,
+      "runtime_error": "InstructionError(0, InvalidArgument)"
+    },
+    {
+      "code": 8589934592,
+      "compute_units": 1218,
+      "id": "cpi/caller-reject-after-cpi",
+      "passed": true,
+      "runtime_error": "InstructionError(0, InvalidArgument)"
+    },
+    {
+      "code": 0,
+      "compute_units": 1219,
+      "id": "cpi/propagated-signer",
+      "passed": true,
+      "runtime_error": null
+    },
+    {
+      "code": 34359738368,
+      "compute_units": 1189,
+      "id": "cpi/missing-signer",
+      "passed": true,
+      "runtime_error": "InstructionError(0, MissingRequiredSignature)"
+    },
+    {
+      "code": 8589934592,
+      "compute_units": 1197,
+      "id": "cpi/wrong-authority",
+      "passed": true,
+      "runtime_error": "InstructionError(0, InvalidArgument)"
+    },
+    {
+      "code": 17179869184,
+      "compute_units": 60,
+      "id": "cpi/caller-readonly",
+      "passed": true,
+      "runtime_error": "InstructionError(0, InvalidAccountData)"
+    },
+    {
+      "code": 17179869184,
+      "compute_units": 1183,
+      "id": "cpi/callee-readonly",
+      "passed": true,
+      "runtime_error": "InstructionError(0, InvalidAccountData)"
+    },
+    {
+      "code": 17179869184,
+      "compute_units": 1180,
+      "id": "cpi/reduced-inner-writable",
+      "passed": true,
+      "runtime_error": "InstructionError(0, InvalidAccountData)"
+    },
+    {
+      "code": 0,
+      "compute_units": 1219,
+      "id": "cpi/writable-request-with-permission",
+      "passed": true,
+      "runtime_error": null
+    },
+    {
+      "code": 30064771072,
+      "compute_units": 52,
+      "id": "cpi/wrong-caller-owner",
+      "passed": true,
+      "runtime_error": "InstructionError(0, IncorrectProgramId)"
+    },
+    {
+      "code": 30064771072,
+      "compute_units": 1171,
+      "id": "cpi/wrong-callee-owner",
+      "passed": true,
+      "runtime_error": "InstructionError(0, IncorrectProgramId)"
+    },
+    {
+      "code": 30064771072,
+      "compute_units": 74,
+      "id": "cpi/wrong-callee-program",
+      "passed": true,
+      "runtime_error": "InstructionError(0, IncorrectProgramId)"
+    },
+    {
+      "code": 21474836480,
+      "compute_units": 62,
+      "id": "cpi/short-caller-state",
+      "passed": true,
+      "runtime_error": "InstructionError(0, AccountDataTooSmall)"
+    },
+    {
+      "code": 21474836480,
+      "compute_units": 1186,
+      "id": "cpi/short-callee-state",
+      "passed": true,
+      "runtime_error": "InstructionError(0, AccountDataTooSmall)"
+    },
+    {
+      "code": 12884901888,
+      "compute_units": 34,
+      "id": "cpi/empty-instruction",
+      "passed": true,
+      "runtime_error": "InstructionError(0, InvalidInstructionData)"
+    },
+    {
+      "code": 12884901888,
+      "compute_units": 42,
+      "id": "cpi/unknown-operation",
+      "passed": true,
+      "runtime_error": "InstructionError(0, InvalidInstructionData)"
+    },
+    {
+      "code": null,
+      "compute_units": 1135,
+      "id": "cpi/fault-signer-escalation",
+      "passed": true,
+      "runtime_error": "InstructionError(0, PrivilegeEscalation)"
+    },
+    {
+      "code": null,
+      "compute_units": 1133,
+      "id": "cpi/fault-writable-escalation",
+      "passed": true,
+      "runtime_error": "InstructionError(0, PrivilegeEscalation)"
+    },
+    {
+      "code": 17179869184,
+      "compute_units": 1184,
+      "id": "grid/0/0/0",
+      "passed": true,
+      "runtime_error": "InstructionError(0, InvalidAccountData)"
+    },
+    {
+      "code": 34359738368,
+      "compute_units": 1189,
+      "id": "grid/0/0/1",
+      "passed": true,
+      "runtime_error": "InstructionError(0, MissingRequiredSignature)"
+    },
+    {
+      "code": 17179869184,
+      "compute_units": 1183,
+      "id": "grid/0/1/0",
+      "passed": true,
+      "runtime_error": "InstructionError(0, InvalidAccountData)"
+    },
+    {
+      "code": 0,
+      "compute_units": 1221,
+      "id": "grid/0/1/1",
+      "passed": true,
+      "runtime_error": null
+    },
+    {
+      "code": 17179869184,
+      "compute_units": 1184,
+      "id": "grid/1/0/0",
+      "passed": true,
+      "runtime_error": "InstructionError(0, InvalidAccountData)"
+    },
+    {
+      "code": 34359738368,
+      "compute_units": 1189,
+      "id": "grid/1/0/1",
+      "passed": true,
+      "runtime_error": "InstructionError(0, MissingRequiredSignature)"
+    },
+    {
+      "code": 17179869184,
+      "compute_units": 1183,
+      "id": "grid/1/1/0",
+      "passed": true,
+      "runtime_error": "InstructionError(0, InvalidAccountData)"
+    },
+    {
+      "code": 8589934592,
+      "compute_units": 1209,
+      "id": "grid/1/1/1",
+      "passed": true,
+      "runtime_error": "InstructionError(0, InvalidArgument)"
+    },
+    {
+      "code": 17179869184,
+      "compute_units": 1184,
+      "id": "grid/2/0/0",
+      "passed": true,
+      "runtime_error": "InstructionError(0, InvalidAccountData)"
+    },
+    {
+      "code": 34359738368,
+      "compute_units": 1189,
+      "id": "grid/2/0/1",
+      "passed": true,
+      "runtime_error": "InstructionError(0, MissingRequiredSignature)"
+    },
+    {
+      "code": 17179869184,
+      "compute_units": 1183,
+      "id": "grid/2/1/0",
+      "passed": true,
+      "runtime_error": "InstructionError(0, InvalidAccountData)"
+    },
+    {
+      "code": 8589934592,
+      "compute_units": 1215,
+      "id": "grid/2/1/1",
+      "passed": true,
+      "runtime_error": "InstructionError(0, InvalidArgument)"
+    },
+    {
+      "code": 17179869184,
+      "compute_units": 1184,
+      "id": "grid/3/0/0",
+      "passed": true,
+      "runtime_error": "InstructionError(0, InvalidAccountData)"
+    },
+    {
+      "code": 34359738368,
+      "compute_units": 1189,
+      "id": "grid/3/0/1",
+      "passed": true,
+      "runtime_error": "InstructionError(0, MissingRequiredSignature)"
+    },
+    {
+      "code": 17179869184,
+      "compute_units": 1183,
+      "id": "grid/3/1/0",
+      "passed": true,
+      "runtime_error": "InstructionError(0, InvalidAccountData)"
+    },
+    {
+      "code": 8589934592,
+      "compute_units": 1218,
+      "id": "grid/3/1/1",
+      "passed": true,
+      "runtime_error": "InstructionError(0, InvalidArgument)"
+    },
+    {
+      "code": null,
+      "compute_units": 1134,
+      "id": "grid/4/0/0",
+      "passed": true,
+      "runtime_error": "InstructionError(0, PrivilegeEscalation)"
+    },
+    {
+      "code": null,
+      "compute_units": 1135,
+      "id": "grid/4/0/1",
+      "passed": true,
+      "runtime_error": "InstructionError(0, PrivilegeEscalation)"
+    },
+    {
+      "code": 17179869184,
+      "compute_units": 1181,
+      "id": "grid/4/1/0",
+      "passed": true,
+      "runtime_error": "InstructionError(0, InvalidAccountData)"
+    },
+    {
+      "code": 0,
+      "compute_units": 1219,
+      "id": "grid/4/1/1",
+      "passed": true,
+      "runtime_error": null
+    },
+    {
+      "code": null,
+      "compute_units": 1134,
+      "id": "grid/5/0/0",
+      "passed": true,
+      "runtime_error": "InstructionError(0, PrivilegeEscalation)"
+    },
+    {
+      "code": 34359738368,
+      "compute_units": 1187,
+      "id": "grid/5/0/1",
+      "passed": true,
+      "runtime_error": "InstructionError(0, MissingRequiredSignature)"
+    },
+    {
+      "code": null,
+      "compute_units": 1133,
+      "id": "grid/5/1/0",
+      "passed": true,
+      "runtime_error": "InstructionError(0, PrivilegeEscalation)"
+    },
+    {
+      "code": 0,
+      "compute_units": 1219,
+      "id": "grid/5/1/1",
+      "passed": true,
+      "runtime_error": null
+    },
+    {
+      "code": 17179869184,
+      "compute_units": 1180,
+      "id": "grid/6/0/0",
+      "passed": true,
+      "runtime_error": "InstructionError(0, InvalidAccountData)"
+    },
+    {
+      "code": 17179869184,
+      "compute_units": 1181,
+      "id": "grid/6/0/1",
+      "passed": true,
+      "runtime_error": "InstructionError(0, InvalidAccountData)"
+    },
+    {
+      "code": 17179869184,
+      "compute_units": 1179,
+      "id": "grid/6/1/0",
+      "passed": true,
+      "runtime_error": "InstructionError(0, InvalidAccountData)"
+    },
+    {
+      "code": 17179869184,
+      "compute_units": 1180,
+      "id": "grid/6/1/1",
+      "passed": true,
+      "runtime_error": "InstructionError(0, InvalidAccountData)"
+    },
+    {
+      "code": 17179869184,
+      "compute_units": 1184,
+      "id": "grid/7/0/0",
+      "passed": true,
+      "runtime_error": "InstructionError(0, InvalidAccountData)"
+    },
+    {
+      "code": 34359738368,
+      "compute_units": 1189,
+      "id": "grid/7/0/1",
+      "passed": true,
+      "runtime_error": "InstructionError(0, MissingRequiredSignature)"
+    },
+    {
+      "code": 17179869184,
+      "compute_units": 1183,
+      "id": "grid/7/1/0",
+      "passed": true,
+      "runtime_error": "InstructionError(0, InvalidAccountData)"
+    },
+    {
+      "code": 0,
+      "compute_units": 1221,
+      "id": "grid/7/1/1",
+      "passed": true,
+      "runtime_error": null
+    },
+    {
+      "code": 0,
+      "compute_units": 1221,
+      "id": "boundary/0",
+      "passed": true,
+      "runtime_error": null
+    },
+    {
+      "code": 0,
+      "compute_units": 1221,
+      "id": "boundary/1",
+      "passed": true,
+      "runtime_error": null
+    },
+    {
+      "code": 0,
+      "compute_units": 1221,
+      "id": "boundary/2",
+      "passed": true,
+      "runtime_error": null
+    },
+    {
+      "code": 103079215104,
+      "compute_units": 1220,
+      "id": "boundary/3",
+      "passed": true,
+      "runtime_error": "InstructionError(0, ArithmeticOverflow)"
+    },
+    {
+      "code": 103079215104,
+      "compute_units": 92,
+      "id": "boundary/4",
+      "passed": true,
+      "runtime_error": "InstructionError(0, ArithmeticOverflow)"
+    },
+    {
+      "code": 0,
+      "compute_units": 1221,
+      "id": "boundary/5",
+      "passed": true,
+      "runtime_error": null
+    },
+    {
+      "code": 103079215104,
+      "compute_units": 1211,
+      "id": "boundary/6",
+      "passed": true,
+      "runtime_error": "InstructionError(0, ArithmeticOverflow)"
+    },
+    {
+      "code": 12884901888,
+      "compute_units": 34,
+      "id": "order/invalid-before-privilege",
+      "passed": true,
+      "runtime_error": "InstructionError(0, InvalidInstructionData)"
+    },
+    {
+      "code": 30064771072,
+      "compute_units": 52,
+      "id": "order/owner-before-privilege",
+      "passed": true,
+      "runtime_error": "InstructionError(0, IncorrectProgramId)"
+    },
+    {
+      "code": 103079215104,
+      "compute_units": 92,
+      "id": "order/overflow-before-privilege",
+      "passed": true,
+      "runtime_error": "InstructionError(0, ArithmeticOverflow)"
+    },
+    {
+      "code": null,
+      "compute_units": 1135,
+      "id": "order/privilege-before-callee-owner",
+      "passed": true,
+      "runtime_error": "InstructionError(0, PrivilegeEscalation)"
+    },
+    {
+      "code": 0,
+      "compute_units": 1221,
+      "id": "layout/exact-40",
+      "passed": true,
+      "runtime_error": null
+    },
+    {
+      "code": 0,
+      "compute_units": 1221,
+      "id": "layout/preserve-64",
+      "passed": true,
+      "runtime_error": null
+    }
+  ],
+  "runner_sha256": "3b556a9febb632b789e126b655f1c4743dc5cc9ab323a3c6d31ff0e21d6e301b",
+  "scope": "Transaction-boundary specification for two distinct accounts, one callee, no seeds, nesting, aliases or resizing. Kernel-checked model properties plus finite LiteSVM comparisons; not a compiler, runtime or full-SVM proof. Existing UInt64 native CPI representation gap remains open.",
+  "spec_binary_sha256": "6b587d9e1a76f492bdc1624c7faa215b115b28100ef3dadab64dc00ad158a9f6",
+  "spec_source_sha256": {
+    "Audit.lean": "3bb643fcd834e93c5f61160ef07d2dba37dea642e6f378c4e3ed09082c8ff43e",
+    "CompareMain.lean": "28b40174afc27ad69d2414f5f3e331386e357fe357253d31a16d287fad1b6fc0",
+    "Comparison.lean": "f55c7f961eb7453131fefb46119e51dc4ff221c03e36744d5716b7e30134f63e",
+    "CpiSpec.lean": "fce9261f97569f09bb9cabf6cb5ef21f79374c9f1bdd48a5c0094a2cd80ff297",
+    "Main.lean": "5f1bf6c9327012ca4323474d067312dbfe7228f1143af8ff00940430c91853e6",
+    "lake-manifest.json": "26e2158bade3bdb5e195406e5a1e292e7620c8ba461844ed07063e03c7b7d8c2",
+    "lakefile.toml": "97793f0f37447bb05ae0df2c45cab37b251db9e67bfe713bee01ee6e68c2f8a4",
+    "lean-toolchain": "582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a"
+  },
+  "status": "passed",
+  "upstream_revision": "0b534f9df7dbb53c39579a1c89f827b26ae20e42"
+}
