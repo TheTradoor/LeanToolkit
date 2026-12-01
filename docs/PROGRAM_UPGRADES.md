@@ -70,7 +70,16 @@ before executing the saved binaries again. It does not need the original source
 paths or the original candidate file. Checksums establish internal consistency;
 they do not authenticate who produced an evidence directory.
 
+## Minimize a failing case
+
+For a large failing fixture, use `upgrade.py minimize --input evidence/my-upgrade
+--case CASE_ID --output evidence/reduced`. The reducer preserves the failure
+signature, rejects unrelated errors, and re-executes the final case. Its output
+`replay/` is another standalone failed upgrade directory. See the
+[reduction contract and exit codes](FAILURE_REDUCTION.md).
+
 ## Executed integration
+
 
 The evaluation compares the published `spl_token-3.5.0.so` and
 `pinocchio_token_program.so` artifacts included in LiteSVM 0.18.2. Six explicit

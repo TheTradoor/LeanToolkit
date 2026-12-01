@@ -8,7 +8,7 @@ import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
 ROOT_FILES = ('README.md', 'REPRODUCE.md', 'RELEASE_NOTES.md',
-              'check.py', 'external.py', 'accounts.py', 'runtime_matrix.py', 'fixtures.py', 'portable.py', 'cpi.py', 'upgrade.py',
+              'check.py', 'external.py', 'accounts.py', 'runtime_matrix.py', 'fixtures.py', 'portable.py', 'cpi.py', 'upgrade.py', 'minimize.py',
               'lean-toolchain', 'rust-toolchain.toml')
 DIRECTORIES = ('scripts', 'tests', 'overlay', 'patches', 'proposals', 'examples', 'docs', 'contributions', 'adapters')
 SUFFIXES = {'.py', '.lean', '.patch', '.json', '.md', '.log'}
@@ -29,7 +29,7 @@ def source_files(root):
     # Include the viewer only when its complete entrypoint is present.
     if (root / 'web/dist/index.html').is_file():
         paths += [p for p in (root / 'web/dist').rglob('*') if p.is_file()
-                  and p.suffix in {'.html', '.css', '.js', '.svg', '.json', '.ttf', '.woff', '.woff2', '.md', '.log', '.txt'}]
+                  and p.suffix in {'.html', '.css', '.js', '.svg', '.json', '.ttf', '.woff', '.woff2', '.md', '.log', '.txt', '.zip'}]
         paths += [p for p in (root / 'web').glob('*') if p.is_file() and p.suffix in {'.json', '.md'}]
         paths += list((root / 'web/tests').glob('*.mjs'))
     paths = sorted(set(paths))
