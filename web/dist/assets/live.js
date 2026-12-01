@@ -74,7 +74,7 @@ async function pollNetwork() {
     if(!r.ok) throw new Error(); const data=await r.json();
     if(generation!==networkGeneration || document.hidden) return;
     if(data.slot!==null) value('live-slot',number(data.slot));
-    $('live-network-state').textContent=data.state==='fresh'?'Finalized · refreshed every 5s':data.state==='stale'?'Last received slot · RPC stale':'RPC unavailable';
+    $('live-network-state').textContent=data.state==='fresh'?`Finalized · ${data.source||'public RPC'}`:data.state==='stale'?'Last received slot · RPC stale':'RPC unavailable';
     $('live-network').dataset.networkState=data.state;
   } catch { if(generation!==networkGeneration || document.hidden) return; $('live-network-state').textContent='RPC connection unavailable'; $('live-network').dataset.networkState='unavailable'; }
   if(generation===networkGeneration && !document.hidden) networkTimer=setTimeout(pollNetwork,5000);
