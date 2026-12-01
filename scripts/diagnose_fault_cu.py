@@ -79,6 +79,8 @@ def main():
     if features["virtual_address_space_adjustments"] or features["account_data_direct_mapping"]:
         raise RuntimeError("reference feature profile changed")
     reference = [json.loads(x) for x in invoke([reference_binary, binary, inputs]).splitlines()]
+    if [r.get("id") for r in reference] != [f["id"] for f in fixtures]:
+        raise RuntimeError("reference returned missing, extra or reordered cases")
     adapter = matrix.ADAPTER_V3.read_text()
     compiler, independent = build(source, out / "original", adapter)
     # Change only the v0/v3 refused-access charging line in a disposable source copy.
@@ -102,6 +104,9 @@ def main():
         if {k: v for k, v in pinned.items() if k != "compute_units"} != {
                 k: v for k, v in changed.items() if k != "compute_units"}:
             raise RuntimeError("counterfactual changed non-CU behavior")
+        if {k: v for k, v in pinned.items() if k != "compute_units"} != {
+                k: v for k, v in low.items() if k != "compute_units"}:
+            raise RuntimeError("budget change altered non-CU behavior")
         if changed["accounts"] != ref["accounts"]:
             raise RuntimeError("counterfactual changed reference account outcome")
         fault = f["id"].startswith("fault/")
@@ -111,7 +116,8 @@ def main():
                     or ref["compute_units"] != 26 or pinned["compute_units"] != 200000
                     or changed["compute_units"] != 24 or low["compute_units"] != 5000):
                 raise RuntimeError("fault reproduction drift")
-        elif ref["code"] != 0 or pinned != changed or pinned != low:
+        elif (ref["code"] != 0 or pinned["code"] != 0 or pinned != changed or pinned != low
+              or ref["compute_units"] != 26 or pinned["compute_units"] != 26):
             raise RuntimeError("authorized-write control failed")
         results.append(dict(id=f["id"], reference=ref, **observations))
     report = dict(format="leantoolkit/fault-cu-diagnosis-v1", status="passed",
