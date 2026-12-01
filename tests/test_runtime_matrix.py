@@ -111,7 +111,7 @@ class RuntimeMatrixTests(unittest.TestCase):
         check.json_write(path / 'manifest.json', value)
         (path / 'UserFixture.lean').write_text('import LeanSVM\n')
         (path / 'NativeAdapter.lean').write_text('adapter\n')
-        (path / 'program.so').write_bytes(b'test-only-binary')
+        (path / 'program.so').write_bytes(b'\x7fELF\x02\x01' + bytes(58))
         (path / 'fixtures.jsonl').write_text(json.dumps({k: self.fixture[k] for k in ('id', 'data', 'accounts')})+'\n')
         (path / 'model.jsonl').write_text(json.dumps(self.native)+'\n')
         (path / 'runtime.jsonl').write_text(json.dumps(self.runtime)+'\n')
@@ -170,3 +170,36 @@ class RuntimeMatrixTests(unittest.TestCase):
         (path / 'program.so').rename(path / 'actual.so')
         (path / 'program.so').symlink_to(path / 'actual.so')
         with self.assertRaisesRegex(ValueError, 'regular file'): matrix.load_evidence(path)
+
+    def test_v3_requires_matching_revision_runtime_and_elf_flags(self):
+        path = self.create_evidence()
+        report = matrix.decode((path / 'report.json').read_bytes())
+        report.update(target='sbpf-v3', upstream_revision=check.SBPF_V3_REVISION,
+                      runtime=check.runtime_config(check.SBPF_V3_REVISION)['runtime'])
+        check.json_write(path / 'report.json', report)
+        with self.assertRaisesRegex(ValueError, 'sBPF version 3'): matrix.load_evidence(path)
+        binary = bytearray((path / 'program.so').read_bytes()); binary[48] = 3
+        (path / 'program.so').write_bytes(binary)
+        report['artifact_sha256']['program.so'] = check.digest(path / 'program.so')
+        check.json_write(path / 'report.json', report)
+        self.assertEqual(matrix.load_evidence(path)[0]['fixtures'], [self.fixture])
+        for change in ({'target':'sbpf-v0'}, {'runtime':'LiteSVM 0.11.0'}, {'upstream_revision':'f'*40}):
+            with self.subTest(change=change):
+                check.json_write(path / 'report.json', report | change)
+                with self.assertRaisesRegex(ValueError, 'contract/revision'): matrix.load_evidence(path)
+
+    def test_historical_evidence_cannot_relabel_a_v3_binary(self):
+        path = self.create_evidence()
+        binary = bytearray((path / 'program.so').read_bytes()); binary[48] = 3
+        (path / 'program.so').write_bytes(binary)
+        report = matrix.decode((path / 'report.json').read_bytes())
+        report['artifact_sha256']['program.so'] = check.digest(path / 'program.so')
+        check.json_write(path / 'report.json', report)
+        with self.assertRaisesRegex(ValueError, 'sBPF version 0'): matrix.load_evidence(path)
+
+    def test_target_selects_a_separate_pinned_adapter_and_source_lock(self):
+        self.assertEqual(matrix.source_contract('sbpf-v0'), (matrix.ADAPTER, matrix.LOCK))
+        self.assertEqual(matrix.source_contract('sbpf-v3'), (matrix.ADAPTER_V3, matrix.LOCK_V3))
+        with self.assertRaisesRegex(ValueError, 'target'): matrix.source_contract('sbpf-v2')
+        v0 = matrix.decode(matrix.LOCK.read_bytes());v3 = matrix.decode(matrix.LOCK_V3.read_bytes())
+        self.assertNotEqual(v0['revision'],v3['revision'])
