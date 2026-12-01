@@ -44,7 +44,8 @@ def main():
                 reference['accounts'] != independent['accounts']):
             raise RuntimeError('raw faults were incorrectly normalized or rollback differed')
     summary = dict(format='lean-svm-check/runtime-matrix-suite-v1', status='passed',
-        runtime_revision=positive['runtime_revision'], positive_cases=41,
+        runtime_revision=positive['runtime_revision'], target=positive['target'],
+        upstream_revision=positive['upstream_revision'], positive_cases=41,
         wrong_expectation_detected=True, raw_faults_kept_unmapped=2,
         positive_compute_units_match=all(row['compute_units_delta'] == 0 for row in positive['results']),
         reports={name + '/report.json': check.digest(output / name / 'report.json') for name in reports})

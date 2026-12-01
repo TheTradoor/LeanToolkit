@@ -55,8 +55,8 @@ def build(output, root=ROOT):
         viewer_included='web/dist/index.html' in files,
         historical_revision='dd409de0246dbf6ca132a1c615575f659d00e64c',
         account_command=f'python3 scripts/check_accounts.py --revision {PIN} --output evidence/account-run',
-        runtime_matrix_guide='docs/RUNTIME_MATRIX.md',
-        runtime_matrix_source_lock='adapters/leansol/source-lock.json',
+        runtime_matrix_guide='docs/RUNTIME_MATRIX_V3.md',
+        runtime_matrix_source_lock='adapters/leansol-v3/source-lock.json',
         scope='Pinned sBPF v3 conformance, bounded CPI, and SPL Token/Pinocchio upgrade evaluation. Historical v0 tools remain available.'),
         indent=2, sort_keys=True) + '\n').encode()
     checksums = ''.join(hashlib.sha256(data).hexdigest() + '  ' + name + '\n'
