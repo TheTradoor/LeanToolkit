@@ -6,9 +6,11 @@ errors, and return data. It also checks the candidate's compute limit and its
 increase relative to the baseline. Failed cases retain exact field and byte
 paths and can be replayed from the saved directory.
 
-This command needs Python 3.12+, Rust 1.97.1, and a C build toolchain on Linux
-x86-64. Lean is needed only when building Lean fixture programs or running the
-complete evaluation. No wallet, private keys, or RPC endpoint is required.
+This command needs Python 3.12+, Lean 4.36.0, Rust 1.97.1, and a C build toolchain
+on Linux x86-64. The [Lean checker](LEAN_CHECKER.md) determines each case's verdict
+and reason codes, including comparisons of supplied binaries. Build it with
+`python3 lean_checker.py build`, or let the first comparison build it. No wallet,
+private keys, or RPC endpoint is required.
 
 ```sh
 python3 upgrade.py run \
