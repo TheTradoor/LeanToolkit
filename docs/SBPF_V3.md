@@ -60,10 +60,11 @@ python3 accounts.py --manifest examples/accounts/manifest.json \
 
 ## Limits
 
-V3 comparisons currently use native Lean and LiteSVM. The third implementation
-in `runtime_matrix.py` remains pinned to the historical sBPF v0 contract; it
-rejects v3 evidence. Do not combine its 41 historical matches with a claim of
-three-runtime v3 equivalence.
+The [independent v3 matrix](RUNTIME_MATRIX_V3.md) supports the bounded 41-case
+account contract and its three controls. Pass `--runtime-source` with the pinned
+independent checkout to run all three paths; the v3 CI workflow does this.
+The historical v0 source pin and evidence remain separate. General three-runtime
+compatibility, CPI in the matrix, and all-instruction equivalence are not established.
 
 The native model cannot represent a raw CPI privilege fault with the same result
 type as the runtime. Both escalation probes are retained as explicit model gaps.

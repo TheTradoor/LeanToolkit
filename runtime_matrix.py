@@ -15,6 +15,8 @@ import external
 ROOT = Path(__file__).resolve().parent
 ADAPTER = ROOT / 'adapters/leansol/MatrixMain.lean'
 LOCK = ROOT / 'adapters/leansol/source-lock.json'
+ADAPTER_V3 = ROOT / 'adapters/leansol-v3/MatrixMain.lean'
+LOCK_V3 = ROOT / 'adapters/leansol-v3/source-lock.json'
 FORMAT = 'lean-svm-check/runtime-matrix-v1'
 INPUTS = ('manifest.json', 'UserFixture.lean', 'NativeAdapter.lean', 'program.so', 'fixtures.jsonl')
 EVIDENCE_FILES = (*INPUTS, 'model.jsonl', 'runtime.jsonl', 'report.json')
@@ -90,22 +92,38 @@ def validate_observation(row, fixture, kind):
             raise ValueError('account observation identity changed')
 
 
+def evidence_contract(report):
+    revision = report.get('upstream_revision')
+    if revision not in check.NATIVE_MODEL_REVISIONS:
+        raise ValueError('unsupported account evidence contract/revision')
+    config = check.runtime_config(revision)
+    if (report.get('format') != accounts.FORMAT or report.get('target') != config['target'] or
+            report.get('runtime') != config['runtime'] or report.get('model_correction') != 'upstream_native' or
+            report.get('compiler_patch_sha256') is not None):
+        raise ValueError('unsupported account evidence contract/revision')
+    return config
+
+
+def source_contract(target):
+    if target == 'sbpf-v0':
+        return ADAPTER, LOCK
+    if target == 'sbpf-v3':
+        return ADAPTER_V3, LOCK_V3
+    raise ValueError('unsupported independent runtime target')
+
+
 def load_evidence(directory):
     directory = Path(directory)
     for name in EVIDENCE_FILES:
         read_file(directory / name)
     manifest, _ = accounts.load_manifest(directory / 'manifest.json')
     report = decode(read_file(directory / 'report.json'))
-    if (report.get('format') != accounts.FORMAT or report.get('target') != 'sbpf-v0' or
-            report.get('upstream_revision') != check.NATIVE_MEMCMP_REVISION or
-            report.get('runtime') != 'LiteSVM 0.11.0 / Agave 3.1.3; default transaction checks' or
-            report.get('model_correction') != 'upstream_native' or
-            report.get('compiler_patch_sha256') is not None):
-        raise ValueError('unsupported account evidence contract/revision')
+    evidence_contract(report)
     external.exact_keys(report['artifact_sha256'], INPUTS, 'account artifact hashes')
     for name in INPUTS:
         if check.digest(directory / name) != report['artifact_sha256'][name]:
             raise ValueError(f'account artifact checksum mismatch: {name}')
+    check.verify_elf_target(directory / 'program.so', report['upstream_revision'])
     fixtures = manifest['fixtures']
     inputs = [decode(line) for line in read_file(directory / 'fixtures.jsonl').splitlines() if line]
     if inputs != [{k: f[k] for k in ('id', 'data', 'accounts')} for f in fixtures]:
@@ -129,9 +147,10 @@ def load_evidence(directory):
     return manifest, *outcomes
 
 
-def verify_source(source):
+def verify_source(source, target='sbpf-v0'):
     source = Path(source).resolve()
-    lock = decode(LOCK.read_bytes())
+    _, lock_path = source_contract(target)
+    lock = decode(lock_path.read_bytes())
     for name, digest in lock['files'].items():
         path = source / name
         if not path.resolve().is_relative_to(source) or check.digest(path) != digest or path.is_symlink():
@@ -145,8 +164,8 @@ def verify_source(source):
     return lock
 
 
-def build_adapter(source, output):
-    verify_source(source)
+def build_adapter(source, output, target='sbpf-v0'):
+    verify_source(source, target)
     c_sources = sorted(str(p) for p in (source / 'leanc').glob('*.c'))
     compiler = output / 'leanc-from-source'
     check.invoke(['cc', '-std=gnu11', '-O2', '-ffreestanding', '-fno-stack-protector',
@@ -214,11 +233,15 @@ def run(args):
     evidence = Path(args.accounts_evidence).resolve()
     output = Path(args.output).resolve()
     manifest, native, runtime = load_evidence(evidence)
-    lock = verify_source(source)
+    input_report = decode(read_file(evidence / 'report.json'))
+    config = evidence_contract(input_report)
+    target = config['target']
+    adapter, lock_path = source_contract(target)
+    lock = verify_source(source, target)
     selected = [i for i, f in enumerate(manifest['fixtures']) if args.case is None or f['id'] == args.case]
     if not selected:
         raise ValueError('requested case does not exist')
-    adapter_hash = check.digest(ADAPTER)
+    adapter_hash = check.digest(adapter)
     tool_hashes = {name: check.digest(ROOT / name) for name in
                    ('runtime_matrix.py', 'accounts.py', 'external.py', 'check.py')}
     output.mkdir(parents=True, exist_ok=False)
@@ -228,12 +251,13 @@ def run(args):
         (copied / name).write_bytes(read_file(evidence / name))
     # Validate the actual copied bytes, closing the evidence copy race.
     copied_manifest, copied_native, copied_runtime = load_evidence(copied)
-    if (manifest, native, runtime) != (copied_manifest, copied_native, copied_runtime):
+    if ((manifest, native, runtime) != (copied_manifest, copied_native, copied_runtime) or
+            decode(read_file(copied / 'report.json')) != input_report):
         raise ValueError('account evidence changed during copying')
-    shutil.copyfile(ADAPTER, output / 'MatrixMain.lean')
-    shutil.copyfile(LOCK, output / 'source-lock.json')
+    shutil.copyfile(adapter, output / 'MatrixMain.lean')
+    shutil.copyfile(lock_path, output / 'source-lock.json')
     shutil.copyfile(source / 'LICENSE', output / 'LICENSE-MidTermDev')
-    runner = build_adapter(source, output)
+    runner = build_adapter(source, output, target)
     cases = output / 'cases'
     cases.mkdir()
     rows = []
@@ -252,7 +276,7 @@ def run(args):
             if not row['passed']:
                 # Numeric filenames prevent fixture IDs from becoming filesystem paths.
                 check.json_write(cases / f'{index:03d}.json', dict(fixture=fixture, result=row))
-    if (verify_source(source) != lock or check.digest(ADAPTER) != adapter_hash or
+    if (verify_source(source, target) != lock or check.digest(adapter) != adapter_hash or
             any(check.digest(ROOT / name) != value for name, value in tool_hashes.items()) or
             check.digest(output / 'MatrixMain.lean') != adapter_hash or
             decode((output / 'source-lock.json').read_bytes()) != lock):
@@ -261,12 +285,13 @@ def run(args):
     report = dict(format=FORMAT, created_at=datetime.now(timezone.utc).isoformat(),
         status='passed' if passed == len(rows) else 'failed', fixture_count=len(rows),
         passed=passed, failed=len(rows)-passed, results=rows, require_cu_match=args.require_cu_match,
-        runtime_revision=lock['revision'], upstream_revision=check.NATIVE_MEMCMP_REVISION,
+        runtime_revision=lock['revision'], upstream_revision=input_report['upstream_revision'],
+        target=target, reference_runtime=config['runtime'], execution_mode='interpreter',
         input_report_sha256=check.digest(copied / 'report.json'), source_sha256=tool_hashes,
         adapter_sha256=adapter_hash, runtime_binary_sha256=check.digest(runner),
         compiler_binary_sha256=check.digest(output / 'leanc-from-source'),
         cc_version=check.capture(['cc', '--version'], source).splitlines()[0],
-        scope=dict(accounts='accounts-v1; at most three distinct accounts', target='sBPF v0',
+        scope=dict(accounts='accounts-v1; at most three distinct accounts', target=target,
             observation='Complete supplied account state; no fee payer observation',
             evidence='Native Lean and LiteSVM observations reused from checksum-validated account evidence; not authenticated',
             independent_runtime='Fresh per-case execution through unmodified Sbpf.process; signer flags are provided, not cryptographically verified',
@@ -276,7 +301,7 @@ def run(args):
                     select='--case <exact fixture ID>', require_cu_match=args.require_cu_match,
                     runtime_source_revision=lock['revision']))
     check.json_write(output / 'report.json', report)
-    lines = ['# Runtime comparison', '', f'{passed}/{len(rows)} cases passed.', '',
+    lines = ['# Runtime comparison', '', f'{passed}/{len(rows)} cases passed on {target}.', '',
              '| Case | Result | CU delta: Lean VM - LiteSVM | Reasons |', '| --- | --- | ---: | --- |']
     for row in rows:
         lines.append(f"| {row['id']} | {'pass' if row['passed'] else 'FAIL'} | {row['compute_units_delta']} | {', '.join(row['reasons'])} |")

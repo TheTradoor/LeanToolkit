@@ -1,4 +1,7 @@
-# Cross-runtime comparison
+# Historical sBPF v0 cross-runtime comparison
+
+For the current bounded v3 adapter, see [RUNTIME_MATRIX_V3.md](RUNTIME_MATRIX_V3.md).
+This document preserves the separate historical v0 source pin and observations.
 
 The same account fixture can now be checked against explicit expectations using
 three observations: the native Lean model, a compiled program in LiteSVM, and

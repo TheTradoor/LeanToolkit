@@ -30,6 +30,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", required=True, type=Path)
     parser.add_argument("--source", default=check.UPSTREAM)
+    parser.add_argument("--runtime-source", type=Path, help="Pinned independent v3 runtime checkout")
     args = parser.parse_args()
     out = args.output.resolve()
     if out.exists():
@@ -106,6 +107,9 @@ def main():
             out / "accounts",
         ]
     )
+    if args.runtime_source:
+        execute(["scripts/check_runtime_matrix.py", "--accounts-suite", out / "accounts",
+                 "--runtime-source", args.runtime_source.resolve(), "--output", out / "runtime-matrix"])
     execute(["scripts/check_cpi.py", "--source", args.source, "--output", out / "cpi"])
     execute(
         [
@@ -151,7 +155,7 @@ def main():
         },
         reports=reports,
         limits={
-            "v3_independent_third_runtime": "not integrated",
+            "v3_independent_third_runtime": "41 bounded account cases and 3 controls" if args.runtime_source else "not requested",
             "native_cpi_privilege_fault_result": "representation gap exposed",
             "independent_developer_pilot": "pending",
             "historical_mainnet_replay": "not implemented",
