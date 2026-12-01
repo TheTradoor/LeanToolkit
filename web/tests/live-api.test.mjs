@@ -20,3 +20,11 @@ test('rejects invalid counters, stale/future timestamps and arbitrary links',()=
 test('heartbeat expiry freezes observed values and reports stale',async()=>{const d=db(),s=fixture();await publish(d,executed(s));const view=await(await status(d,now+STALE_MS+1)).json();assert.equal(view.state,'stale');assert.equal(view.latest.completed,1);assert.equal(runState({...s,state:'completed'},now,now+1e8),'waiting');assert.equal(runState({...s,state:'error'},now,now),'error');});
 test('expected negative control failures are not unexpected mismatches',async()=>{const d=db(),s=executed(fixture());s.event={kind:'control',case_id:'control/wrong',passed:true,evidence:{input_sha256:'f'.repeat(64),manifest:{fixtures:[{id:'control/wrong'}]},result:{id:'control/wrong',passed:false,reasons:['candidate_vs_expected','baseline_vs_expected']}}};s.controls_checked=1;await publish(d,s);const view=await(await status(d,now)).json();assert.equal(view.latest.mismatches,0);assert.equal(view.latest.controls_checked,1);assert.equal(view.events[0].kind,'control');const proof=await(await evidence(d,'gha-12345-1:2')).json();assert.equal(proof.evidence.result.passed,false);assert.equal((await evidence(d,'bad/id')).status,400);});
 test('network fetch failure does not fabricate a slot',async()=>{const r=await network(async()=>{throw new Error('offline');});const body=await r.json();assert.equal(body.state,'unavailable');assert.equal(body.slot,null);});
+
+test('network cache reports a received slot and marks it stale after a failed refresh',async()=>{
+  const receivedAt=Date.now();let requests=0;
+  const fetcher=async(url,options)=>{requests++;assert.equal(url,'https://api.mainnet.solana.com');assert.equal(JSON.parse(options.body).method,'getSlot');return Response.json({jsonrpc:'2.0',id:1,result:123456});};
+  const fresh=await(await network(fetcher,receivedAt)).json();assert.equal(fresh.state,'fresh');assert.equal(fresh.slot,123456);
+  const cached=await(await network(fetcher,receivedAt+1000)).json();assert.equal(cached.slot,123456);assert.equal(requests,1);
+  const stale=await(await network(async()=>{throw new Error('offline');},receivedAt+6000)).json();assert.equal(stale.state,'stale');assert.equal(stale.slot,123456);assert.equal(stale.observed_at,fresh.observed_at);
+});
