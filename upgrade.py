@@ -11,6 +11,7 @@ import sys
 import accounts
 import check
 import external
+import lean_checker
 from runtime_matrix import differences, integer, decode
 
 FORMAT = "lean-svm-check/upgrade-v1"
@@ -181,8 +182,13 @@ def compare(manifest, baseline, candidate):
                 not isinstance(x, str) for x in r["logs"]
             ):
                 raise ValueError("invalid logs")
+    verdicts = lean_checker.check_cases("upgrade", [dict(
+        id=f["id"], expected=f["expected"], candidate_expected=f.get("candidate_expected", f["expected"]),
+        baseline=a, candidate=b, max_compute_increase=f.get("max_compute_increase", 0),
+        max_compute_units=f.get("max_compute_units", 200_000))
+        for f, a, b in zip(manifest["fixtures"], baseline, candidate)])
     results = []
-    for f, a, b in zip(manifest["fixtures"], baseline, candidate):
+    for f, a, b, verdict in zip(manifest["fixtures"], baseline, candidate, verdicts):
         expected_b = f.get("candidate_expected", f["expected"])
         diff = {
             name: d
@@ -192,17 +198,10 @@ def compare(manifest, baseline, candidate):
             )
             if d
         }
-        reasons = list(diff)
         delta = b["compute_units"] - a["compute_units"]
-        if delta > f.get("max_compute_increase", 0):
-            reasons.append("compute_increase_budget_exceeded")
-        if b["compute_units"] > f.get("max_compute_units", 200_000):
-            reasons.append("compute_limit_exceeded")
         results.append(
             dict(
-                id=f["id"],
-                passed=not reasons,
-                reasons=reasons,
+                **verdict,
                 differences=diff,
                 baseline_vs_candidate=differences(project(a), project(b)),
                 compute_units_delta=delta,
@@ -362,6 +361,7 @@ def run(args, *, runner=None):
     artifact_names += [d["binary"] for d in manifest["dependencies"]]
     report = dict(
         format=FORMAT,
+        verdict_engine=lean_checker.identity(),
         status="passed" if passed == len(results) else "failed",
         created_at=datetime.now(timezone.utc).isoformat(),
         runtime=check.runtime_config(check.SBPF_V3_REVISION)["runtime"],

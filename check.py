@@ -286,7 +286,8 @@ def source_hashes():
     paths += list((ROOT / "runner-v3").glob("rust-toolchain.toml"))
     paths += list((ROOT / "runner-v3/src").rglob("*.rs"))
     paths += list((ROOT / "overlay").rglob("*.lean")) + list((ROOT / "patches").glob("*.patch"))
-    return {str(path.relative_to(ROOT)): digest(path) for path in sorted(paths)}
+    import lean_checker
+    return lean_checker.source_hashes() | {str(path.relative_to(ROOT)): digest(path) for path in sorted(paths)}
 
 
 def assess_runs(summaries, mode, strict):
@@ -326,7 +327,9 @@ def run(args):
     passed, reproduced = assess_runs(summaries, args.mode, args.strict_proof_dependencies)
     if source_hashes() != input_hashes:
         raise RuntimeError("tool sources changed during execution; rerun before treating the report as reproducible")
+    import lean_checker
     report = dict(schema_version=1, status="passed" if passed else "failed", upstream_revision=args.revision,
+                  verdict_engine=lean_checker.identity(),
                   created_at=datetime.now(timezone.utc).isoformat(), target=runtime_config(args.revision)["target"],
                   runtime=runtime_config(args.revision)["runtime"],
                   seed=args.seed, random_cases=args.random_cases, fixture_count=len(cases),

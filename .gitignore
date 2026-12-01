@@ -4,3 +4,4 @@
 __pycache__/
 
 /runner-v3/target/
+/checker/.lake/

@@ -10,6 +10,7 @@ import sys
 from datetime import datetime, timezone
 
 import check
+import lean_checker
 
 FORMAT = "lean-svm-check/external-v1"
 MAX_MANIFEST = 512 * 1024
@@ -92,25 +93,11 @@ def compare(fixtures, model, runtime):
     for label, outcomes in (("model", model), ("runtime", runtime)):
         if [row.get("id") for row in outcomes] != ids:
             raise ValueError(f"{label} outcomes must match every fixture exactly once and in order")
-    rows = []
-    for fixture, native, compiled in zip(fixtures, model, runtime):
-        expected = fixture["expected"]
-        reasons = []
-        native_projection = {key: native[key] for key in expected}
-        runtime_projection = {key: compiled[key] for key in expected}
-        if native_projection != expected:
-            reasons.append("model_vs_expected")
-        if runtime_projection != expected:
-            reasons.append("runtime_vs_expected")
-        if native_projection != runtime_projection:
-            reasons.append("model_vs_runtime")
-        if compiled["owner_unchanged"] is not True or compiled["executable_unchanged"] is not True:
-            reasons.append("account_metadata_changed")
-        if compiled["code"] is None or (compiled["code"] == 0 and compiled["runtime_error"] is not None):
-            reasons.append("unexpected_runtime_error")
-        rows.append(dict(id=fixture["id"], passed=not reasons, reasons=reasons,
-                         expected=expected, model=native, runtime=compiled))
-    return rows
+    verdicts = lean_checker.check_cases("external", [
+        dict(id=f["id"], expected=f["expected"], model=m, runtime=r)
+        for f, m, r in zip(fixtures, model, runtime)])
+    return [dict(**v, expected=f["expected"], model=m, runtime=r)
+            for f, m, r, v in zip(fixtures, model, runtime, verdicts)]
 
 
 def adapter(entrypoint):
@@ -173,6 +160,7 @@ def run(args):
             raise RuntimeError("tool sources changed during execution; rerun to produce reproducible evidence")
         passed = sum(row["passed"] for row in rows)
         report = dict(format=FORMAT, status="passed" if passed == len(rows) else "failed",
+                      verdict_engine=lean_checker.identity(),
                       created_at=datetime.now(timezone.utc).isoformat(), upstream_revision=args.revision,
                       entrypoint=manifest["entrypoint"], fixture_count=len(rows), passed=passed,
                       failed=len(rows) - passed, oracle="fixture_author_expectations", target=check.runtime_config(args.revision)["target"],

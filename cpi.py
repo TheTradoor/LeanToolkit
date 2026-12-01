@@ -12,6 +12,7 @@ import sys
 import accounts
 import check
 import external
+import lean_checker
 from scripts.cpi_fixtures import FORMAT
 
 
@@ -184,6 +185,7 @@ def run(args):
     ]
     report = dict(
         format=FORMAT,
+        verdict_engine=lean_checker.identity(),
         status="passed" if passed == len(rows) else "failed",
         created_at=datetime.now(timezone.utc).isoformat(),
         upstream_revision=check.SBPF_V3_REVISION,

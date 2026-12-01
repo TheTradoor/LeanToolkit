@@ -11,6 +11,7 @@ import sys
 import accounts
 import check
 import external
+import lean_checker
 
 ROOT = Path(__file__).resolve().parent
 ADAPTER = ROOT / 'adapters/leansol/MatrixMain.lean'
@@ -215,16 +216,11 @@ def compare(fixture, native, reference, independent, require_cu_match=False):
     diff = {name + '_vs_expected': differences(value, fixture['expected']) for name, value in projected.items()}
     diff['leansol_vs_litesvm'] = differences(projected['leansol'], projected['litesvm'])
     diff = {name: value for name, value in diff.items() if value}
-    reasons = list(diff)
-    if native['model_limitations']:
-        reasons.append('native_model_contract_violation')
-    # Two null codes are not evidence that two raw runtime faults are equivalent.
-    if reference['code'] is None or independent['code'] is None:
-        reasons.append('unmapped_runtime_fault')
+    verdict = lean_checker.check_cases('matrix', [dict(
+        id=fixture['id'], expected=fixture['expected'], model=native, runtime=reference,
+        independent=independent, require_cu_match=require_cu_match)])[0]
     delta = independent['compute_units'] - reference['compute_units']
-    if require_cu_match and delta:
-        reasons.append('compute_units_differ')
-    return dict(id=fixture['id'], passed=not reasons, reasons=reasons, differences=diff,
+    return dict(**verdict, differences=diff,
                 compute_units_delta=delta, observations=observations, expected=fixture['expected'])
 
 
@@ -242,7 +238,7 @@ def run(args):
     if not selected:
         raise ValueError('requested case does not exist')
     adapter_hash = check.digest(adapter)
-    tool_hashes = {name: check.digest(ROOT / name) for name in
+    tool_hashes = lean_checker.source_hashes() | {name: check.digest(ROOT / name) for name in
                    ('runtime_matrix.py', 'accounts.py', 'external.py', 'check.py')}
     output.mkdir(parents=True, exist_ok=False)
     copied = output / 'account-evidence'
@@ -283,6 +279,7 @@ def run(args):
         raise RuntimeError('runtime/adapter/tool sources changed during execution')
     passed = sum(row['passed'] for row in rows)
     report = dict(format=FORMAT, created_at=datetime.now(timezone.utc).isoformat(),
+        verdict_engine=lean_checker.identity(),
         status='passed' if passed == len(rows) else 'failed', fixture_count=len(rows),
         passed=passed, failed=len(rows)-passed, results=rows, require_cu_match=args.require_cu_match,
         runtime_revision=lock['revision'], upstream_revision=input_report['upstream_revision'],
