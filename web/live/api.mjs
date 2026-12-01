@@ -91,18 +91,33 @@ export async function evidence(db, eventId) {
   const run=JSON.parse(row.snapshot);
   return json({format:FORMAT,run_id:row.run_id,sequence:row.sequence,observed_at:new Date(row.received_ms).toISOString(),source_commit:run.source_commit,seed:run.seed,provenance:run.provenance,run_url:run.run_url,kind:row.kind,evidence:JSON.parse(row.evidence)});
 }
-let networkMemo = null, networkPending = null;
-export async function network(fetcher = fetch, now = Date.now()) {
-  if (networkMemo && now-networkMemo.time < 5000) return json(networkMemo.data);
-  if (networkPending) return json(await networkPending);
-  networkPending = (async()=>{
-    try {
-      const response = await fetcher('https://api.mainnet.solana.com',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({jsonrpc:'2.0',id:1,method:'getSlot',params:[{commitment:'finalized'}]}),signal:AbortSignal.timeout(12000)});
-      const payload = await response.json();
-      if (!response.ok || payload.error || !Number.isSafeInteger(payload.result) || payload.result<0) throw new Error('Unavailable');
-      const data = {state:'fresh',slot:payload.result,observed_at:new Date().toISOString(),cluster:'mainnet-beta',commitment:'finalized',source:'Solana public RPC'};
-      networkMemo={time:Date.now(),data}; return data;
-    } catch { return networkMemo?{...networkMemo.data,state:'stale'}:{state:'unavailable',slot:null,observed_at:null,cluster:'mainnet-beta',commitment:'finalized',source:'Solana public RPC'}; }
-  })();
-  try { return json(await networkPending); } finally { networkPending=null; }
+const NETWORK_SOURCES = [
+  {url:'https://api.mainnet.solana.com', name:'Solana public RPC'},
+  {url:'https://solana-rpc.publicnode.com', name:'PublicNode RPC'},
+];
+export function createNetworkReader() {
+  let observed=null, lastResult=null, lastChecked=0, pending=null, preferred=0;
+  return async function readNetwork(fetcher=fetch, now=Date.now()) {
+    if(lastResult && now-lastChecked<5000) return json(lastResult);
+    if(pending) return json(await pending);
+    pending=(async()=>{
+      const failures=[];
+      for(const index of [preferred,1-preferred]) {
+        const source=NETWORK_SOURCES[index];
+        try {
+          const response=await fetcher(source.url,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({jsonrpc:'2.0',id:1,method:'getSlot',params:[{commitment:'finalized'}]}),signal:AbortSignal.timeout(6000)});
+          if(!response.ok) { failures.push({source:source.name,code:'http_'+response.status}); continue; }
+          const payload=await response.json();
+          if(payload.error || !Number.isSafeInteger(payload.result) || payload.result<0) { failures.push({source:source.name,code:'invalid_slot'}); continue; }
+          if(observed && payload.result<observed.slot) { failures.push({source:source.name,code:'slot_regression'}); continue; }
+          preferred=index;
+          observed={state:'fresh',slot:payload.result,observed_at:new Date().toISOString(),cluster:'mainnet-beta',commitment:'finalized',source:source.name};
+          return observed;
+        } catch(error) { failures.push({source:source.name,code:error?.name==='TimeoutError'?'timeout':'request_failed'}); }
+      }
+      return {...(observed||{slot:null,observed_at:null,cluster:'mainnet-beta',commitment:'finalized',source:null}),state:observed?'stale':'unavailable',failures};
+    })();
+    try { lastResult=await pending;lastChecked=Date.now();return json(lastResult); } finally { pending=null; }
+  };
 }
+export const network=createNetworkReader();
