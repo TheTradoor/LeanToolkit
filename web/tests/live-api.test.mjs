@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {DatabaseSync} from 'node:sqlite';
 import {readFileSync} from 'node:fs';
-import {ingest,status,evidence,runState,validateUpdate,STALE_MS,network} from '../live/api.mjs';
+import {ingest,status,evidence,runState,validateUpdate,STALE_MS,network,createNetworkReader} from '../live/api.mjs';
 const now=Date.now(), key='test-publisher-key';
 function fixture() {return {format:'leantoolkit-live-v1',run_id:'gha-12345-1',sequence:1,state:'running',started_at:new Date(now).toISOString(),updated_at:new Date(now).toISOString(),source_commit:'a'.repeat(40),run_url:'https://github.com/TheTradoor/LeanToolkit/actions/runs/12345',seed:'test',completed:0,passed:0,mismatches:0,unique_inputs:0,controls_checked:0,controls_failed:0,round:0,round_completed:0,round_total:12,provenance:{runtime:'LiteSVM 0.18.2',crate_sha256:'b'.repeat(64),runner_sha256:'c'.repeat(64),source_sha256:{'upgrade.py':'d'.repeat(64)},programs:{baseline:{name:'a.so',sha256:'e'.repeat(64)},candidate:{name:'b.so',sha256:'f'.repeat(64)}}},event:null};}
 function db() {
@@ -22,9 +22,24 @@ test('expected negative control failures are not unexpected mismatches',async()=
 test('network fetch failure does not fabricate a slot',async()=>{const r=await network(async()=>{throw new Error('offline');});const body=await r.json();assert.equal(body.state,'unavailable');assert.equal(body.slot,null);});
 
 test('network cache reports a received slot and marks it stale after a failed refresh',async()=>{
-  const receivedAt=Date.now();let requests=0;
+  const network=createNetworkReader(), receivedAt=Date.now();let requests=0;
   const fetcher=async(url,options)=>{requests++;assert.equal(url,'https://api.mainnet.solana.com');assert.equal(JSON.parse(options.body).method,'getSlot');return Response.json({jsonrpc:'2.0',id:1,result:123456});};
   const fresh=await(await network(fetcher,receivedAt)).json();assert.equal(fresh.state,'fresh');assert.equal(fresh.slot,123456);
   const cached=await(await network(fetcher,receivedAt+1000)).json();assert.equal(cached.slot,123456);assert.equal(requests,1);
   const stale=await(await network(async()=>{throw new Error('offline');},receivedAt+6000)).json();assert.equal(stale.state,'stale');assert.equal(stale.slot,123456);assert.equal(stale.observed_at,fresh.observed_at);
+});
+
+test('RPC fallback reports its source, caches failures, and rejects regressing slots',async()=>{
+ const read=createNetworkReader(),start=Date.now();let calls=[];
+ const fetcher=async url=>{calls.push(url);return url.includes('publicnode')?Response.json({result:500}):new Response('',{status:403});};
+ const fresh=await(await read(fetcher,start)).json();assert.equal(fresh.slot,500);assert.equal(fresh.source,'PublicNode RPC');assert.equal(calls.length,2);
+ calls=[];const newer=await(await read(async url=>{calls.push(url);return Response.json({result:501});},start+6000)).json();assert.equal(newer.slot,501);assert.match(calls[0],/publicnode/);assert.equal(calls.length,1);
+ const stale=await(await read(async()=>Response.json({result:499}),start+12000)).json();assert.equal(stale.state,'stale');assert.equal(stale.slot,501);assert.equal(stale.failures.length,2);assert.equal(stale.failures[0].code,'slot_regression');
+});
+test('concurrent network readers share one request and unavailable responses are cached',async()=>{
+ const read=createNetworkReader();let calls=0,release;const gate=new Promise(r=>release=r);
+ const fetcher=async()=>{calls++;await gate;return new Response('',{status:503});};
+ const a=read(fetcher),b=read(fetcher);release();
+ const [first,second]=await Promise.all([a.then(r=>r.json()),b.then(r=>r.json())]);assert.deepEqual(first,second);assert.equal(calls,2);assert.equal(first.slot,null);
+ await read(fetcher);assert.equal(calls,2);
 });
