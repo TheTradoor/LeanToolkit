@@ -2,6 +2,21 @@ import Engine.Examples
 open Lean
 namespace Engine
 
+structure StackWord where
+  offset : Nat
+  value : Nat
+  deriving ToJson
+
+/-- Lossless sparse snapshot: omitted aligned u64 words are zero. This memory
+is diagnostic only and is freshly zeroed for every execution. -/
+def stackWords (stack : ByteArray) : Array StackWord := Id.run do
+  let mut result := #[]
+  for wordIndex in [:stack.size / 8] do
+    let offset := wordIndex * 8
+    let value := read64 stack offset
+    if value != 0 then result := result.push ⟨offset, value.toNat⟩
+  return result
+
 def exactKeys (j : Json) (keys : List String) : Except String Unit := do
   let object ← j.getObj?
   unless object.size == keys.length && keys.all (object.contains ·) do
@@ -36,6 +51,8 @@ def runRequest (program : ByteArray) (j : Json) : Except String (Json × Bool) :
     ("registers", toJson (result.state.registers.map UInt64.toNat)),
     ("memory", toJson ((commit memory result).data.map UInt8.toNat)),
     ("staged_memory", toJson (result.state.memory.data.map UInt8.toNat)),
+    ("call_depth", toJson result.state.frames.size),
+    ("stack_words", toJson (stackWords result.state.stack)),
     ("trace", toJson result.trace), ("trace_truncated", toJson (decide (result.state.steps > result.trace.size)))]
   return (output, success)
 end Engine
