@@ -60,13 +60,13 @@ def build(output, root=ROOT):
         purpose='Reproducible developer evaluation; finite execution evidence, not an adoption claim.',
         command='python3 scripts/validate_v3.py --output evidence/first-run',
         engine_guide='engine/README.md',
-        engine_command='cd engine && lake build && .lake/build/bin/lean-engine example counter counter.bin && .lake/build/bin/lean-engine run counter.bin examples/counter-input.json',
+        engine_command='cd engine && lake build && .lake/build/bin/lean-engine example nested-counter nested-counter.bin && .lake/build/bin/lean-engine run nested-counter.bin examples/counter-input.json',
         viewer_included='web/dist/index.html' in files,
         historical_revision='dd409de0246dbf6ca132a1c615575f659d00e64c',
         account_command=f'python3 scripts/check_accounts.py --revision {PIN} --output evidence/account-run',
         runtime_matrix_guide='docs/RUNTIME_MATRIX_V3.md',
         runtime_matrix_source_lock='adapters/leansol-v3/source-lock.json',
-        scope='Independent 13-opcode Lean engine prototype, plus supporting pinned sBPF v3 conformance, typed bounded CPI, and SPL Token/Pinocchio upgrade evaluation. Historical v0 tools remain available.'),
+        scope='Independent 15-opcode Lean engine prototype with fixed stack and internal calls, plus supporting pinned sBPF v3 conformance, typed bounded CPI, and SPL Token/Pinocchio upgrade evaluation. Historical v0 tools remain available.'),
         indent=2, sort_keys=True) + '\n').encode()
     checksums = ''.join(hashlib.sha256(data).hexdigest() + '  ' + name + '\n'
                         for name, data in sorted(files.items()))

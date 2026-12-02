@@ -2,31 +2,49 @@ import Engine.Bytecode
 
 namespace Engine
 def inputBase : UInt64 := 0x400000000
-def initialRegisters : Array UInt64 := (Array.replicate 11 0).set! 1 inputBase |>.set! 10 0x200001000
+def codeBase : UInt64 := 0x100000000
+def stackBase : UInt64 := 0x200000000
+def frameSize : Nat := 4096
+def maxCallDepth : Nat := 64
+def stackSize : Nat := frameSize * maxCallDepth
+def initialRegisters : Array UInt64 := (Array.replicate 11 0).set! 1 inputBase
+  |>.set! 10 (stackBase + frameSize.toUInt64)
 
 inductive Fault where
-  | budget | programCounter | readAccess | writeAccess
+  | budget | programCounter | readAccess | writeAccess | callDepth | callTarget
   deriving BEq, DecidableEq, Repr
 
 def Fault.label : Fault → String
   | .budget => "instruction_budget_exhausted" | .programCounter => "invalid_program_counter"
   | .readAccess => "read_access_violation" | .writeAccess => "write_access_violation"
+  | .callDepth => "call_depth_exceeded" | .callTarget => "call_outside_text_segment"
 
 inductive Outcome where
   | returned (code : UInt64)
   | fault (kind : Fault)
   deriving BEq, DecidableEq, Repr
 
+structure CallFrame where
+  returnPc : Nat
+  savedR6 : UInt64
+  savedR7 : UInt64
+  savedR8 : UInt64
+  savedR9 : UInt64
+  framePointer : UInt64
+
 structure State where
   pc : Nat := 0
   registers : Array UInt64 := initialRegisters
   memory : ByteArray
+  stack : ByteArray := ByteArray.mk (Array.replicate stackSize 0)
+  frames : Array CallFrame := #[]
   steps : Nat := 0
 
 structure Trace where
   pc : Nat
   opcode : String
   registers : Array Nat
+  call_depth : Nat
   deriving Lean.ToJson
 
 structure Execution where
@@ -43,16 +61,51 @@ def asU64 (n : Int) : UInt64 := (n % (18446744073709551616 : Int)).toNat.toUInt6
 
 def address (base : UInt64) (offset : Int) : UInt64 := base + asU64 offset
 
-def memoryOffset (memory : ByteArray) (p : UInt64) : Option Nat :=
-  if p.toNat ≥ inputBase.toNat && p.toNat - inputBase.toNat + 8 ≤ memory.size then
-    some (p.toNat - inputBase.toNat)
+def regionOffset (base : UInt64) (size : Nat) (p : UInt64) : Option Nat :=
+  if p.toNat ≥ base.toNat && p.toNat - base.toNat + 8 ≤ size then
+    some (p.toNat - base.toNat)
   else none
+
+def memoryOffset (memory : ByteArray) (p : UInt64) : Option Nat :=
+  regionOffset inputBase memory.size p
+
+def load (s : State) (p : UInt64) : Option UInt64 := do
+  if let some offset := regionOffset stackBase s.stack.size p then
+    return read64 s.stack offset
+  let offset ← memoryOffset s.memory p
+  return read64 s.memory offset
+
+def store (s : State) (p value : UInt64) (writable : Bool) : Option State := do
+  if let some offset := regionOffset stackBase s.stack.size p then
+    return { s with stack := write64 s.stack offset value }
+  let offset ← memoryOffset s.memory p
+  if !writable then none else some { s with memory := write64 s.memory offset value }
 
 inductive Step where
   | next (s : State)
   | halt (outcome : Outcome) (s : State)
 
-def step (i : Instruction) (writable : Bool) (before : State) : Step := Id.run do
+/-- Save the caller before checking depth, matching the pinned V3 interpreter's
+fault ordering. The entry frame counts toward the limit; at most 63 calls run. -/
+def enterCall (s : State) (target programSize : Nat) : Step :=
+  let frame : CallFrame := ⟨s.pc + 1, s.registers[6]!, s.registers[7]!,
+    s.registers[8]!, s.registers[9]!, s.registers[10]!⟩
+  let saved := { s with frames := s.frames.push frame }
+  if saved.frames.size ≥ maxCallDepth then .halt (.fault .callDepth) saved else
+    let registers := saved.registers.set! 10 (frame.framePointer + frameSize.toUInt64)
+    let entered := { saved with registers := registers }
+    if target ≥ programSize then .halt (.fault .callTarget) entered
+    else .next { entered with pc := target }
+
+def leaveCall (s : State) : Step :=
+  match s.frames.back? with
+  | none => .halt (.returned s.registers[0]!) s
+  | some frame =>
+    let registers := s.registers.set! 6 frame.savedR6 |>.set! 7 frame.savedR7
+      |>.set! 8 frame.savedR8 |>.set! 9 frame.savedR9 |>.set! 10 frame.framePointer
+    .next { s with pc := frame.returnPc, frames := s.frames.pop, registers := registers }
+
+def step (i : Instruction) (programSize : Nat) (writable : Bool) (before : State) : Step := Id.run do
   let s := { before with steps := before.steps + 1 }
   let dst := s.registers[i.dst]!
   let src := s.registers[i.src]!
@@ -60,7 +113,12 @@ def step (i : Instruction) (writable : Bool) (before : State) : Step := Id.run d
   let jump (take : Bool) := Step.next { s with pc :=
     if take then ((s.pc : Int) + 1 + i.offset).toNat else s.pc + 1 }
   match i.op with
-  | .exit => return .halt (.returned s.registers[0]!) s
+  | .exit => return leaveCall s
+  | .callImm => return enterCall s ((s.pc : Int) + 1 + i.imm).toNat programSize
+  | .callReg =>
+    -- Pinned V3 semantics subtract the text base with u64 wrapping and divide
+    -- by eight. Low address bits are discarded, not an alignment fault.
+    return enterCall s ((dst - codeBase).toNat / 8) programSize
   | .movImm => return set (asU64 i.imm)
   | .movReg => return set src
   | .addImm => return set (dst + (asU64 i.imm))
@@ -72,15 +130,13 @@ def step (i : Instruction) (writable : Bool) (before : State) : Step := Id.run d
   | .eqReg => return jump (dst == src)
   | .ltReg => return jump (dst < src)
   | .load64 =>
-    match memoryOffset s.memory (address src i.offset) with
+    match load s (address src i.offset) with
     | none => return .halt (.fault .readAccess) s
-    | some offset => return set (read64 s.memory offset)
+    | some value => return set value
   | .store64 =>
-    match memoryOffset s.memory (address dst i.offset) with
+    match store s (address dst i.offset) src writable with
     | none => return .halt (.fault .writeAccess) s
-    | some offset =>
-      if !writable then return .halt (.fault .writeAccess) s
-      return .next { s with pc := s.pc + 1, memory := write64 s.memory offset src }
+    | some after => return .next { after with pc := s.pc + 1 }
 
 def runLoop (program : Array Instruction) (writable : Bool) (traceLimit : Nat)
     (fuel : Nat) (s : State) (trace : Array Trace) : Execution :=
@@ -91,8 +147,8 @@ def runLoop (program : Array Instruction) (writable : Bool) (traceLimit : Nat)
     | none => ⟨.fault .programCounter, s, trace⟩
     | some i =>
       let trace' := if trace.size < traceLimit then
-        trace.push ⟨s.pc, i.op.label, s.registers.map UInt64.toNat⟩ else trace
-      match step i writable s with
+        trace.push ⟨s.pc, i.op.label, s.registers.map UInt64.toNat, s.frames.size⟩ else trace
+      match step i program.size writable s with
       | .halt outcome after => ⟨outcome, after, trace'⟩
       | .next after => runLoop program writable traceLimit remaining after trace'
 

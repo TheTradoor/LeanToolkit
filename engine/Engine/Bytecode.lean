@@ -8,16 +8,17 @@ open Lean
 
 inductive Op where
   | movImm | movReg | addImm | addReg | subImm | subReg
-  | load64 | store64 | jump | eqImm | eqReg | ltReg | exit
+  | load64 | store64 | jump | eqImm | eqReg | ltReg | callImm | callReg | exit
   deriving BEq, DecidableEq, Repr, Inhabited
 
 def Op.byte : Op → Nat
   | .movImm => 0xb7 | .movReg => 0xbf | .addImm => 0x07 | .addReg => 0x0f
   | .subImm => 0x17 | .subReg => 0x1f | .load64 => 0x79 | .store64 => 0x7b
-  | .jump => 0x05 | .eqImm => 0x15 | .eqReg => 0x1d | .ltReg => 0xad | .exit => 0x95
+  | .jump => 0x05 | .eqImm => 0x15 | .eqReg => 0x1d | .ltReg => 0xad
+  | .callImm => 0x85 | .callReg => 0x8d | .exit => 0x95
 
 def operations : List Op := [.movImm, .movReg, .addImm, .addReg, .subImm, .subReg,
-  .load64, .store64, .jump, .eqImm, .eqReg, .ltReg, .exit]
+  .load64, .store64, .jump, .eqImm, .eqReg, .ltReg, .callImm, .callReg, .exit]
 
 def Op.label : Op → String
   | .movImm => "mov64_imm" | .movReg => "mov64_reg"
@@ -25,7 +26,7 @@ def Op.label : Op → String
   | .subImm => "sub64_imm" | .subReg => "sub64_reg"
   | .load64 => "ldxdw" | .store64 => "stxdw"
   | .jump => "ja" | .eqImm => "jeq_imm" | .eqReg => "jeq_reg"
-  | .ltReg => "jlt_reg" | .exit => "exit"
+  | .ltReg => "jlt_reg" | .callImm => "call_imm" | .callReg => "callx" | .exit => "exit"
 
 instance : FromJson Op where
   fromJson? j := do
@@ -80,11 +81,18 @@ def validate (xs : Array Instruction) : Except String Unit := do
       | .jump => i.dst == 0 && i.src == 0 && i.imm == 0
       | .eqImm => i.src == 0
       | .eqReg | .ltReg => i.imm == 0
+      -- V3 src=1 identifies an internal PC-relative call. Syscalls (src=0)
+      -- remain unsupported. V3 callx takes its register from the dst nibble.
+      | .callImm => i.dst == 0 && i.src == 1 && i.offset == 0
+      | .callReg => i.dst < 10 && i.src == 0 && i.offset == 0 && i.imm == 0
       | .exit => i.dst == 0 && i.src == 0 && i.offset == 0 && i.imm == 0
     unless canonical do throw s!"noncanonical operands start pc {pc}"
     if i.op.branch then
       let target := (pc : Int) + 1 + i.offset
       unless 0 ≤ target && target < xs.size do throw s!"branch outside program start pc {pc}"
+    if i.op == .callImm then
+      let target := (pc : Int) + 1 + i.imm
+      unless 0 ≤ target && target < xs.size do throw s!"call outside program start pc {pc}"
   unless xs[xs.size-1]!.op == .exit do throw "program must end with exit"
 
 def decode (b : ByteArray) : Except String (Array Instruction) := do

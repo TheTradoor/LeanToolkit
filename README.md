@@ -3,14 +3,16 @@
 We are building an independently implemented execution system in Lean. The first
 runnable component is [`engine/`](engine/README.md): an original bytecode decoder,
 assembler and interpreter with bounded memory, execution traces and atomic
-sandbox results. Counter and value-transfer examples run through this core.
-It currently supports 13 sBPF v3 opcodes, not the full Solana VM or a Lean compiler.
+sandbox results. Counter, value-transfer and a three-function nested counter run
+through this core. It supports 15 sBPF v3 opcodes with a fixed stack and internal
+function calls. This remains a bounded execution profile, not the full Solana VM
+or a Lean compiler.
 
 ```sh
 cd engine
 lake build
-.lake/build/bin/lean-engine example counter counter.bin
-.lake/build/bin/lean-engine run counter.bin examples/counter-input.json
+.lake/build/bin/lean-engine example nested-counter nested-counter.bin
+.lake/build/bin/lean-engine run nested-counter.bin examples/counter-input.json
 ```
 
 The core has no third-party Lake packages or external VM execution path. Builds

@@ -53,8 +53,11 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         return Err("invalid input".into());
     }
     let mut memory = input.memory.clone();
+    let mut stack = vec![0u8; 4096 * 64];
     let config = Config {
         enable_register_tracing: true,
+        stack_frame_size: 4096,
+        max_call_depth: 64,
         ..Config::default()
     };
     let version = SBPFVersion::V3;
@@ -71,8 +74,12 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     } else {
         MemoryRegion::new(&raw const memory[..], ebpf::MM_INPUT_START)
     };
-    // The byte buffer remains live and is not accessed until the VM/context are dropped.
-    let mapping = unsafe { MemoryMapping::new(vec![region], executable.get_config(), version)? };
+    let stack_region = MemoryRegion::new(&raw mut stack[..], ebpf::MM_STACK_START);
+    // Both buffers remain live and are not accessed until the VM/context are dropped.
+    // V3 has contiguous fixed frames, with no V0-style address gaps.
+    let mapping = unsafe {
+        MemoryMapping::new(vec![stack_region, region], executable.get_config(), version)?
+    };
     let mut context = Context {
         remaining: input.fuel,
         mapping,
@@ -89,12 +96,21 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         .last()
         .map(|r| r[..11].to_vec())
         .unwrap_or_default();
+    let call_depth = vm.call_depth;
+    let trace: Vec<_> = vm
+        .register_trace
+        .iter()
+        .take(input.trace_limit as usize)
+        .map(|r| json!({"pc":r[11], "registers": &r[..11]}))
+        .collect();
     let (code, fault, raw_error) = match result {
         ProgramResult::Ok(code) => (Some(code), None, None),
         ProgramResult::Err(error) => {
             let label = match &error {
                 EbpfError::ExceededMaxInstructions => "instruction_budget_exhausted",
                 EbpfError::ExecutionOverrun => "invalid_program_counter",
+                EbpfError::CallDepthExceeded => "call_depth_exceeded",
+                EbpfError::CallOutsideTextSegment => "call_outside_text_segment",
                 EbpfError::AccessViolation(AccessType::Load, ..)
                 | EbpfError::StackAccessViolation(AccessType::Load, ..) => "read_access_violation",
                 EbpfError::AccessViolation(AccessType::Store, ..)
@@ -108,10 +124,19 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     };
     drop(vm);
     drop(context);
+    let stack_words: Vec<_> = stack
+        .chunks_exact(8)
+        .enumerate()
+        .filter_map(|(index, bytes)| {
+            let value = u64::from_le_bytes(bytes.try_into().unwrap());
+            (value != 0).then(|| json!({"offset":index * 8, "value":value}))
+        })
+        .collect();
     println!(
         "{}",
         json!({"return_code":code, "fault":fault, "raw_error":raw_error,
         "steps":steps, "registers":registers, "staged_memory":memory,
+        "call_depth":call_depth, "stack_words":stack_words, "trace":trace,
         "memory":if code == Some(0) { &memory } else { &input.memory }})
     );
     Ok(())

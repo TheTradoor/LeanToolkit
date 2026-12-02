@@ -9,6 +9,7 @@ import struct
 import subprocess
 import shutil
 import tempfile
+from engine_stack_vectors import vectors as stack_vectors
 
 ROOT = Path(__file__).resolve().parents[1]
 ENGINE = ROOT / "engine"
@@ -68,6 +69,14 @@ def cli_controls(out):
                  ins(0xb7, 10)+EXIT, ins(0x05, offset=-2)+EXIT):
         program.write_bytes(code)
         rejected(f"bytecode-{len(rows)}", [BINARY, "run", program, request])
+    invalid_calls = [ins(0x85), ins(0x85, src=2), ins(0x85, dst=1, src=1),
+                     ins(0x85, src=1, offset=1), ins(0x85, src=1, imm=-2**31),
+                     ins(0x85, src=1, imm=2**31-1), ins(0x8d, dst=10),
+                     ins(0x8d, src=1), ins(0x8d, offset=1), ins(0x8d, imm=1)]
+    for index, call in enumerate(invalid_calls):
+        for prefix in (b"", EXIT):
+            program.write_bytes(prefix + call + EXIT)
+            rejected(f"invalid-call-{index}-prefix-{len(prefix)}", [BINARY, "run", program, request])
     assembly = directory / "assembly.json"
     assembly.write_text(json.dumps(dict(format="lean-engine/program-v1", instructions=[
         dict(op="mov64_imm", dst=0, src=0, offset=0, imm=-1),
@@ -86,6 +95,16 @@ def cli_controls(out):
     if assembled.read_bytes() != expected:
         raise RuntimeError("symlink target changed")
     link.unlink()
+    call_assembly = directory / "calls.json"
+    call_assembly.write_text(json.dumps(dict(format="lean-engine/program-v1", instructions=[
+        dict(op="call_imm", dst=0, src=1, offset=0, imm=1),
+        dict(op="exit", dst=0, src=0, offset=0, imm=0),
+        dict(op="callx", dst=3, src=0, offset=0, imm=0),
+        dict(op="exit", dst=0, src=0, offset=0, imm=0)])))
+    call_bytes = directory / "calls.bin"
+    invoke([BINARY, "assemble", call_assembly, call_bytes])
+    if call_bytes.read_bytes() != ins(0x85, src=1, imm=1) + EXIT + ins(0x8d, 3) + EXIT:
+        raise RuntimeError("call assembler differs from independent V3 encoding")
     (directory / "results.json").write_text(json.dumps(rows, indent=2)+"\n")
     return len(rows)
 
@@ -100,15 +119,17 @@ def standalone(out):
         (out/"standalone-build.log").write_text(build.stdout+build.stderr+tests.stdout+tests.stderr)
         # The generated native program can run without a Lean, Python or Rust command on PATH.
         binary = path/".lake/build/bin/lean-engine"
-        program, request = path/"counter.bin", path/"input.json"
-        invoke([binary, "example", "counter", program], cwd=path)
+        program, request = path/"nested-counter.bin", path/"input.json"
+        invoke([binary, "example", "nested-counter", program], cwd=path)
         request.write_text(json.dumps(dict(format="lean-engine/input-v1", memory=memory(40,2),
-            writable=True, fuel=100, trace_limit=8)))
+            writable=True, fuel=100, trace_limit=64)))
         result = subprocess.run([str(binary), "run", str(program), str(request)], cwd=path,
             env={"PATH":"/nonexistent"}, capture_output=True, text=True, timeout=30, check=True)
         observation = json.loads(result.stdout)
-        if observation["memory"] != memory(42,2) or observation["status"] != "committed":
-            raise RuntimeError("standalone counter result differs")
+        if (observation["memory"] != memory(42,2) or observation["status"] != "committed"
+                or observation["call_depth"] != 0
+                or max(row["call_depth"] for row in observation["trace"]) != 2):
+            raise RuntimeError("standalone nested counter result differs")
         (out/"standalone-result.json").write_text(result.stdout)
 
 
@@ -170,12 +191,12 @@ def main():
     reference_build = invoke(["cargo", "+1.97.1", "build", "--locked", "--release", "--manifest-path",
                               ROOT/"runner-v3/Cargo.toml", "--bin", "engine-reference"])
     (out / "reference-build.log").write_text(reference_build.stdout + reference_build.stderr)
-    cases = list(vectors())
-    for example in ("counter", "transfer"):
+    cases = list(vectors()) + list(stack_vectors())
+    for example in ("counter", "transfer", "nested-counter"):
         path = out / (example + ".bin")
         invoke([BINARY, "example", example, path])
         for a, b, amount in ((40, 10, 5), (0, 0, 0), (MAX, 0, 1), (10, MAX, 1), (10, 5, 11)):
-            data = memory(a, amount) if example == "counter" else memory(a, b, amount)
+            data = memory(a, b, amount) if example == "transfer" else memory(a, amount)
             cases.append((f"example/{example}/{a}/{b}/{amount}", path.read_bytes(), data, True, 100))
     results = []
     for index, (name, code, data, writable, fuel) in enumerate(cases):
@@ -185,19 +206,22 @@ def main():
         program.write_bytes(code)
         request = directory / "input.json"
         request.write_text(json.dumps(dict(format="lean-engine/input-v1", memory=data,
-                                          writable=writable, fuel=fuel, trace_limit=8)))
+                                          writable=writable, fuel=fuel, trace_limit=256)))
         actual = invoke([BINARY, "run", program, request], allowed=(0, 1))
         reference = invoke([REFERENCE, program, request])
         (directory/"lean.json").write_text(actual.stdout)
         (directory/"reference.json").write_text(reference.stdout)
         a, r = json.loads(actual.stdout), json.loads(reference.stdout)
-        fields = ("return_code", "fault", "memory", "staged_memory")
+        fields = ("return_code", "fault", "memory", "staged_memory", "stack_words", "call_depth")
         if any(a[k] != r[k] for k in fields):
             raise RuntimeError(f"engine/reference difference: {name}: {[(k,a[k],r[k]) for k in fields if a[k]!=r[k]]}")
         # Reference fault accounting may charge the refused instruction differently.
         # Record both counts. Normal-return step counts and registers must be identical.
         if a["fault"] is None and (a["steps"] != r["steps"] or a["registers"] != r["registers"]):
             raise RuntimeError(f"normal-return register/instruction-count difference: {name}")
+        trace = [{k: row[k] for k in ("pc", "registers")} for row in a["trace"]]
+        if trace != r["trace"]:
+            raise RuntimeError(f"pre-instruction trace difference: {name}")
         if actual.returncode != (0 if a["return_code"] == 0 else 1):
             raise RuntimeError("incorrect CLI exit status")
         results.append(dict(id=name, matched=True, lean_steps=a["steps"], reference_steps=r["steps"],
@@ -208,13 +232,13 @@ def main():
     report = dict(format="lean-engine/qualification-v1", status="passed",
         created_at=datetime.now(timezone.utc).isoformat(), cases=len(results), results=results,
         rejected_cli_controls=controls, standalone_package_build="passed",
-        profile="13-opcode sBPF v3 raw text, one input memory region, no syscalls/calls/ELF/transactions",
+        profile="15-opcode sBPF v3 raw text, input + 256 KiB stack, internal calls; no syscalls/ELF/transactions",
         proof_scope="three sandbox commit-policy properties; not interpreter or compiler equivalence",
         reference="solana-sbpf 0.23.0 interpreter; test-only dependency",
         source_sha256=hashes, engine_sha256=hashlib.sha256(BINARY.read_bytes()).hexdigest(),
         reference_sha256=hashlib.sha256(REFERENCE.read_bytes()).hexdigest(),
         harness_sha256={str(p.relative_to(ROOT)):hashlib.sha256(p.read_bytes()).hexdigest()
-            for p in (Path(__file__), ROOT/"runner-v3/src/bin/engine-reference.rs",
+            for p in (Path(__file__), ROOT/"scripts/engine_stack_vectors.py", ROOT/"runner-v3/src/bin/engine-reference.rs",
                       ROOT/"runner-v3/Cargo.toml", ROOT/"runner-v3/Cargo.lock")})
     (out/"report.json").write_text(json.dumps(report, indent=2)+"\n")
     print(json.dumps(dict(status="passed", cases=len(results), proof_scope=report["proof_scope"])))
