@@ -67,11 +67,85 @@ def main : IO UInt32 := do
     let instruction : Instruction := match op with
       | .exit => exitInstruction
       | .jump => ⟨op, 0, 0, 0, 0⟩
+      | .callImm => ⟨op, 0, 1, 0, 0⟩
+      | .callReg => ⟨op, 2, 0, 0, 0⟩
       | .movImm | .addImm | .subImm => ⟨op, 0, 0, 0, -2147483648⟩
       | .eqImm => ⟨op, 0, 0, 0, -1⟩
       | .load64 | .store64 => ⟨op, 1, 2, -32768, 0⟩
       | _ => ⟨op, 0, 2, if branch then 0 else 0, 0⟩
     let program := #[instruction, exitInstruction]
     assertThat ((← unwrap (decode (← unwrap (assemble program)))) == program) "codec roundtrip"
-  IO.println "engine tests passed: examples, arithmetic, typed faults, rollback, budgets, decoder and all 13 encodings"
+  -- The nested example must preserve the entry's stack slot and saved pointer.
+  let input := words [40, 2]
+  let r ← run Examples.nestedCounter input
+  assertThat (r.outcome == .returned 0 && commit input r == words [42, 2]) "nested counter"
+  assertThat (r.state.frames.isEmpty && r.state.registers[6]! == inputBase &&
+    r.state.registers[4]! == 40 && r.state.registers[10]! == initialRegisters[10]!) "nested restoration"
+  assertThat (read64 r.state.stack 4088 == 40 && read64 r.state.stack 8184 == 40 &&
+    read64 r.state.stack 12280 == 999) "three distinct stack slots"
+  let input := words [18446744073709551615, 1]
+  let r ← run Examples.nestedCounter input
+  assertThat (r.outcome == .returned 1 && commit input r == input) "nested overflow rollback"
+  let r ← run Examples.nestedCounter (words [40, 2]) false
+  assertThat (r.outcome == .fault .writeAccess && read64 r.state.stack 12280 == 999)
+    "stack stays writable with readonly input"
+  -- Stack memory is private to a run, but not isolated between V3 frames.
+  let stackAccess : Array Instruction := #[⟨.movImm, 2, 0, 0, 42⟩,
+    ⟨.store64, 10, 2, -8, 0⟩, ⟨.load64, 0, 10, -8, 0⟩, exitInstruction]
+  let r ← run stackAccess ByteArray.empty false
+  assertThat (r.outcome == .returned 42) "stack access with readonly empty input"
+  let r ← run #[⟨.load64, 0, 10, -8, 0⟩, exitInstruction]
+  assertThat (r.outcome == .returned 0 && (stackWords r.state.stack).isEmpty) "fresh stack is zero"
+  for offset in [-4096, -4089, -8, -1, 0, 4096] do
+    let r ← run #[⟨.movImm, 2, 0, 0, 99⟩, ⟨.store64, 10, 2, offset, 0⟩,
+      ⟨.load64, 0, 10, offset, 0⟩, exitInstruction]
+    assertThat (r.outcome == .returned 99) "contiguous V3 stack and unaligned accesses"
+  let r ← run #[⟨.load64, 0, 10, -4097, 0⟩, exitInstruction]
+  assertThat (r.outcome == .fault .readAccess) "below stack"
+  let r ← run #[⟨.movReg, 2, 10, 0, 0⟩, ⟨.addImm, 2, 0, 0, 258048⟩,
+    ⟨.store64, 2, 0, -7, 0⟩, exitInstruction]
+  assertThat (r.outcome == .fault .writeAccess && (stackWords r.state.stack).isEmpty)
+    "cross-stack-boundary store has no partial write"
+  -- A 64-frame configuration permits 63 nested calls; the next push faults.
+  for calls in [0, 1, 2, 62, 63, 64] do
+    let chain := ((List.range calls).toArray.flatMap (fun _ =>
+      #[⟨.callImm, 0, 1, 0, 1⟩, exitInstruction])).push exitInstruction
+    let r ← run chain ByteArray.empty true 1000
+    assertThat (r.outcome == (if calls < 64 then .returned 0 else .fault .callDepth)) "call depth boundary"
+    assertThat (r.state.frames.size == (if calls < 64 then 0 else 64)) "depth after return or fault"
+  let recursive : Array Instruction := #[⟨.callImm, 0, 1, 0, -1⟩, exitInstruction]
+  let r ← run recursive ByteArray.empty true 5
+  assertThat (r.outcome == .fault .budget && r.state.frames.size == 5) "fuel inside recursion"
+  let r ← run recursive ByteArray.empty true 100
+  assertThat (r.outcome == .fault .callDepth && r.state.steps == 64) "recursive depth cap"
+  -- Register calls consume the dst register, including r0 before any mutation.
+  for lowBits in [0, 1, 7] do
+    let r ← run #[⟨.load64, 0, 1, 0, 0⟩, ⟨.callReg, 0, 0, 0, 0⟩,
+      exitInstruction, ⟨.movImm, 0, 0, 0, 7⟩, exitInstruction]
+      (words [codeBase.toNat + 24 + lowBits])
+    assertThat (r.outcome == .returned 7 && r.state.frames.isEmpty) "callx V3 address decoding"
+  let r ← run #[⟨.callReg, 0, 0, 0, 0⟩, exitInstruction]
+  assertThat (r.outcome == .fault .callTarget && r.state.frames.size == 1) "invalid dynamic call"
+  -- A callee failure must roll back staged input changes at the session boundary.
+  for failure in #[⟨.movImm, 0, 0, 0, 7⟩, ⟨.load64, 0, 10, -8193, 0⟩,
+    ⟨.callImm, 0, 1, 0, -1⟩] do
+    let p : Array Instruction := #[⟨.callImm, 0, 1, 0, 1⟩, exitInstruction,
+      ⟨.movImm, 2, 0, 0, 99⟩, ⟨.store64, 1, 2, 0, 0⟩, failure, exitInstruction]
+    let before := words [7]
+    let r ← run p before
+    assertThat (r.outcome != .returned 0 && read64 r.state.memory 0 == 99 && commit before r == before)
+      "callee failure rollback"
+  for call in #[⟨.callImm, 0, 0, 0, 0⟩, ⟨.callImm, 0, 2, 0, 0⟩,
+    ⟨.callImm, 1, 1, 0, 0⟩, ⟨.callImm, 0, 1, 1, 0⟩,
+    ⟨.callImm, 0, 1, 0, -2147483648⟩, ⟨.callImm, 0, 1, 0, 2147483647⟩,
+    ⟨.callReg, 10, 0, 0, 0⟩, ⟨.callReg, 0, 1, 0, 0⟩,
+    ⟨.callReg, 0, 0, 1, 0⟩, ⟨.callReg, 0, 0, 0, 1⟩] do
+    assertThat (rejected (assemble #[call, exitInstruction])) "invalid call encoding"
+    assertThat (rejected (assemble #[exitInstruction, call, exitInstruction])) "unreachable invalid call encoding"
+  let before := words [7]
+  let r ← run #[⟨.callImm, 0, 1, 0, 2⟩, ⟨.movImm, 0, 0, 0, 0⟩, exitInstruction,
+    ⟨.movImm, 2, 0, 0, 99⟩, ⟨.store64, 1, 2, 0, 0⟩,
+    ⟨.movImm, 0, 0, 0, 7⟩, exitInstruction] before
+  assertThat (r.outcome == .returned 0 && commit before r == words [99]) "entry handles nonzero callee result"
+  IO.println "engine tests passed: examples, arithmetic, faults, rollback, budgets, 15 encodings, stack and calls"
   return 0

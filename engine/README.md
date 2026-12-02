@@ -2,7 +2,8 @@
 
 An original Lean implementation of a small, explicit sBPF v3 instruction profile.
 The package provides a decoder, validator, assembler, interpreter, input-memory
-region, instruction budget, bounded traces and a sandbox commit policy.
+region, fixed stack, internal function calls, instruction budget, bounded traces
+and a sandbox commit policy.
 
 This is the first executable component of our independent system. It is not a
 full SVM, Solana client, source compiler or production token implementation.
@@ -22,6 +23,8 @@ lake build
 .lake/build/bin/lean-engine run counter.bin examples/counter-input.json
 .lake/build/bin/lean-engine example transfer transfer.bin
 .lake/build/bin/lean-engine run transfer.bin examples/transfer-input.json
+.lake/build/bin/lean-engine example nested-counter nested-counter.bin
+.lake/build/bin/lean-engine run nested-counter.bin examples/counter-input.json
 .lake/build/bin/lean-engine assemble examples/return-seven.json seven.bin
 .lake/build/bin/lean-engine run seven.bin examples/counter-input.json
 ```
@@ -30,8 +33,10 @@ Output files are created exclusively; use new filenames on repeat runs. Counter
 changes the first little-endian u64 from 40 to 42. Transfer changes two u64 values
 from 40/10 to 35/15 with an amount of 5. These are fields in a local byte buffer,
 not SOL balances, token accounts or signed transactions. Overflow or insufficient
-value returns code 1 and preserves the original buffer. The final example returns
-7 and the CLI exits 1 deliberately.
+value returns code 1 and preserves the original buffer. Nested counter uses three
+functions and separate stack slots to perform the same checked 40 + 2 update.
+Its callees overwrite r6 while the input pointer saved there by entry is restored
+on return. The final example returns 7 and the CLI exits 1 deliberately.
 
 An application written in Lean can import `Engine.Runtime` and call
 `Engine.execute` with bytecode, memory, writable permission, fuel and a trace
@@ -47,6 +52,7 @@ accepts an array of typed instructions. Neither function invokes an external VM.
 | `sub64_imm`, `sub64_reg` | `17`, `1f` |
 | `ldxdw`, `stxdw` | `79`, `7b` |
 | `ja`, `jeq_imm`, `jeq_reg`, `jlt_reg` | `05`, `15`, `1d`, `ad` |
+| `call_imm` (internal, src=1), `callx` (register in dst) | `85`, `8d` |
 | `exit` | `95` |
 
 Each instruction is eight bytes: opcode, register nibbles, signed i16 relative
@@ -54,15 +60,27 @@ offset, signed i32 immediate, little endian. Arithmetic and effective addresses
 wrap at 64 bits; immediates sign-extend. Comparison is unsigned. All instructions,
 including unreachable ones, are validated before execution. Branch destinations
 must be in the program, unused fields must be zero, writes to r10 are rejected,
-and the final instruction must be exit. This deliberately strict validator is
-not the complete sBPF verifier.
+and the final instruction must be exit. Direct calls use a signed i32 instruction
+displacement from the following instruction; their targets are validated too.
+Syscall encodings are rejected. This deliberately strict validator is not the
+complete sBPF verifier.
 
 Programs contain 1–4,096 instructions. One input buffer of at most 65,536 bytes
 is mapped at `0x400000000`, initially in r1. All other general registers start at
-zero; r10 has `0x200001000` but no stack region is mapped. Loads/stores access
-eight bytes, may be unaligned, and must stay inside that buffer. The entire buffer
-has one writable flag. Fuel is 1–100,000 steps; traces retain at most 256 entries.
-There is no ELF loader, stack/heap, function call, syscall, account ABI, CPI,
+zero; r10 starts at `0x200001000`. A fresh zeroed 256 KiB stack is mapped at
+`0x200000000`. Each call advances r10 by 4 KiB; exit in a callee restores r6–r9,
+r10 and the return PC. The 64-frame limit includes entry, so 63 nested calls can
+run. Stack frames are contiguous and share memory, including bytes from returned
+frames. The whole region is addressable; there is no per-frame memory isolation.
+
+Loads/stores access eight bytes, may be unaligned, and must fit inside one mapped
+region. The input buffer has one writable flag; the stack is always writable.
+`callx` reads r0–r9 using the destination nibble and decodes a virtual text address
+relative to `0x100000000`. As in the pinned V3 interpreter, low three address bits
+are discarded; other out-of-text targets fault. Fuel is 1–100,000 steps; traces
+retain at most 256 entries. See [stack and call semantics](../docs/STACK_CALLS.md).
+
+There is no ELF loader, heap, syscall, account ABI, CPI,
 signature verification, transaction scheduling, RPC or network connection.
 
 ## JSON and outcomes
@@ -74,7 +92,11 @@ and integer `trace_limit`. Unknown or missing fields and out-of-range values
 are rejected. JSON files are limited to 1 MiB; bytecode to 32 KiB.
 
 The execution result includes `return_code`, `fault`, `steps`, `pc`, registers,
-committed `memory`, `staged_memory`, and pre-instruction trace entries. Staged
+committed `memory`, `staged_memory`, `call_depth`, `stack_words` and pre-instruction
+trace entries (also carrying call depth). `stack_words` is a lossless sparse
+snapshot: each entry has an aligned byte `offset` and u64 `value`; omitted words
+are zero. Entries are sorted by offset. The 256 KiB stack is diagnostic memory,
+not committed state, and is zeroed again for the next execution. Staged
 memory preserves diagnostic partial writes even after failure. A return of zero
 commits; a nonzero return or fault retains the original committed memory. The
 trace is diagnostic, with `trace_truncated` indicating an incomplete trace.
@@ -82,7 +104,9 @@ trace is diagnostic, with `trace_truncated` indicating an incomplete trace.
 Exit codes are 0 for committed success, 1 for a program error or execution fault,
 and 2 for invalid input/build/file operations. Invalid input emits a diagnostic
 on stderr and no execution JSON. Fault labels distinguish read access, write
-access, instruction budget and invalid program counter.
+access, instruction budget, invalid program counter, call depth and call targets.
+`call_depth` counts saved callers, with entry at zero. On a refused 64th push it
+is 64, preserving the pinned interpreter's diagnostic fault ordering.
 
 ## Evidence boundaries
 
@@ -92,9 +116,11 @@ interpreter equivalence, memory safety of generated native code or compiler
 correctness. The JSON parser, Lean native compiler and OS remain trust boundaries.
 
 From the repository root, `python3 scripts/check_engine.py --output evidence/my-engine`
-runs library tests, CLI rejection controls, a clean package build and 270 finite
+runs library tests, 43 CLI rejection controls, a clean package build and 429 finite
 comparisons against pinned `solana-sbpf 0.23.0`. Python and Rust are required only
 for that optional qualification. Both staged and committed bytes, exact faults
-and return values must agree. Normal returns also require matching registers and
-step counts. Fault step counts are recorded, not asserted as compute equivalence.
+and return values must agree. Stack snapshots, call depth and bounded
+pre-instruction register/PC traces must also agree. Normal returns require
+matching final registers and step counts. Fault step counts are recorded, not
+asserted as compute equivalence.
 These results cover the declared vectors, not every possible program.
