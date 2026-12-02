@@ -9,8 +9,8 @@ requires no Python, Rust, LeanClient, upstream lean-svm or third-party Lake pack
 cd engine
 lake build
 .lake/build/bin/engine-tests
-.lake/build/bin/lean-engine example counter counter.bin
-.lake/build/bin/lean-engine run counter.bin examples/counter-input.json
+.lake/build/bin/lean-engine example nested-counter nested-counter.bin
+.lake/build/bin/lean-engine run nested-counter.bin examples/counter-input.json
 ```
 
 Use a new output filename. See [the engine guide](engine/README.md) for the exact

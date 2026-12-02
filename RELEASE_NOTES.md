@@ -1,4 +1,20 @@
-# Independent Lean engine and typed CPI closeout (unreleased)
+# Lean stack and internal function calls (unreleased)
+
+- Extend the owned Lean engine from 13 to 15 opcodes with V3 internal `call_imm`
+  and destination-register `callx`. Preserve r6–r9 and r10 on function return;
+  enforce the 64-frame limit including the entry frame.
+- Map a fresh, zero-initialized 256 KiB stack with contiguous 4 KiB frames.
+  Stack writes remain available when input memory is read-only. Reject reads and
+  writes that cross the mapped region. V3 frames share the mapped stack; calls
+  do not provide memory isolation.
+- Add a three-function nested counter, sparse diagnostic stack snapshots and
+  call depth in execution results and traces. Keep the existing input schema and
+  sandbox input commit/rollback policy.
+- Expand the pinned interpreter comparison with independent stack/call vectors,
+  exact stack bytes, call depth and bounded pre-instruction register traces.
+  ELF loading, syscalls, heap and transaction processing remain outside this profile.
+
+# Independent Lean engine and typed CPI closeout (previous milestone, unreleased)
 
 - Add an original Lean package for a 13-opcode sBPF v3 raw-bytecode profile:
   decoding, operand validation, assembly, interpretation, bounded memory, fuel,
