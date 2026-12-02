@@ -17,7 +17,7 @@ python3 scripts/check_cpi_spec.py --output evidence/cpi-spec-first-run
 The command builds both Lean programs into sBPF v3 with compiler revision
 `0b534f9df7dbb53c39579a1c89f827b26ae20e42`, checks the existing 23 CPI fixtures,
 builds the separate specification, audits its proofs, and executes all 70 contract
-cases freshly in LiteSVM 0.18.2 / Agave 4.3.2. No on-chain transaction is sent.
+cases through the typed native caller and freshly in LiteSVM 0.18.2 / Agave 4.3.2. No on-chain transaction is sent.
 Exit 0 means every assertion passed. Exit 2 means an input, build or check failed.
 Use a new output directory for each run.
 
@@ -30,7 +30,8 @@ python3 scripts/check_cpi_spec.py \
 ```
 
 Source hashes, compiled source bytes, ELF hashes, target and compiler revision
-must agree. Every case still executes again. This option does not claim a fresh
+must agree. The cached native CPI binary must also exist and match the build
+report's SHA-256; otherwise rerun without `--cpi-evidence`. Every case still executes again. This option does not claim a fresh
 compilation. Hash checks establish consistency, not the authenticity of supplied
 artifacts. CI creates the reused build earlier in the same job.
 
@@ -71,7 +72,7 @@ or out-of-range model inputs must fail without producing a result.
 
 The output retains the compiled ELFs, manifest, model inputs and outputs, raw VM
 outputs, full comparisons, negative controls, proof audit, source hashes and
-`report.json`. The [recorded report](/downloads/cpi-spec-2026-12-02.json) is a
+`report.json`. The [recorded report](../evidence/cpi-spec-2026-12-02.json) is a
 dated experiment, separate from live website counters and the historical
 1,225-case headline. Its counts must not be added to those totals.
 
@@ -90,7 +91,9 @@ input projection and JSON decoding, compiler, native execution and reference VM
 remain trust boundaries. Finite comparisons do not prove compiler correctness,
 full SVM correctness or universal correspondence to the compiled programs.
 
-The older `overlay/CpiModel.lean` still returns only `UInt64`. Its inability to
-represent a raw privilege fault remains an explicit failing control in the
-existing CPI suite. This separate typed specification does not repair or hide
-that upstream representation gap.
+The native adapter now uses `CpiModel.Fault` and `CpiNative.Failure` to propagate
+privilege faults during invocation, separately from program return codes. All 70
+cases also compare that native execution with the independent expectation and
+compiled-program observations. The caller source translation, ABI decoding and
+native compiler remain tested trust boundaries; these specification proofs do
+not prove the translation. Historical reports retain the earlier native gap.
