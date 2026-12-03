@@ -89,9 +89,11 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     let stack_region = MemoryRegion::new(&raw mut stack[..], ebpf::MM_STACK_START);
     // Both buffers remain live and are not accessed until the VM/context are dropped.
     // V3 has contiguous fixed frames, with no V0-style address gaps.
-    let mapping = unsafe {
-        MemoryMapping::new(vec![stack_region, region], executable.get_config(), version)?
-    };
+    let mut regions = vec![stack_region, region];
+    if elf_mode && !executable.get_ro_section().is_empty() {
+        regions.push(executable.get_ro_region());
+    }
+    let mapping = unsafe { MemoryMapping::new(regions, executable.get_config(), version)? };
     let mut context = Context {
         remaining: input.fuel,
         mapping,
