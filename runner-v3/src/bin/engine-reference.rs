@@ -121,6 +121,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         ProgramResult::Ok(code) => (Some(code), None, None),
         ProgramResult::Err(error) => {
             let label = match &error {
+                EbpfError::DivideByZero => "division_by_zero",
                 EbpfError::ExceededMaxInstructions => "instruction_budget_exhausted",
                 EbpfError::ExecutionOverrun => "invalid_program_counter",
                 EbpfError::CallDepthExceeded => "call_depth_exceeded",

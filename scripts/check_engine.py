@@ -9,6 +9,8 @@ import struct
 import subprocess
 import shutil
 import tempfile
+from engine_integer_vectors import vectors as integer_vectors
+from check_engine_integer import qualify as qualify_integer
 from engine_memory_vectors import vectors as memory_vectors
 from check_engine_memory import qualify as qualify_memory
 from engine_stack_vectors import vectors as stack_vectors
@@ -141,6 +143,14 @@ def standalone(out):
         if elf_result.stdout != result.stdout:
             raise RuntimeError("standalone ELF and raw-text execution differ")
         (out/"standalone-elf-result.json").write_text(elf_result.stdout)
+        batch = path/"weighted-batch.bin"
+        invoke([binary, "example", "weighted-batch", batch], cwd=path)
+        batch_result = subprocess.run([str(binary), "run", str(batch), str(path/"examples/batch-input.json")],
+            cwd=path, env={"PATH":"/nonexistent"}, capture_output=True, text=True, timeout=30, check=True)
+        result = json.loads(batch_result.stdout)
+        if result["status"] != "committed" or int.from_bytes(bytes(result["memory"])[8:16], "little") != 69:
+            raise RuntimeError("standalone weighted batch differs")
+        (out/"standalone-batch-result.json").write_text(batch_result.stdout)
 
 
 def vectors():
@@ -210,6 +220,7 @@ def main():
             cases.append((f"example/{example}/{a}/{b}/{amount}", path.read_bytes(), data, True, 100))
     elf_cases = list(cases)
     cases.extend(memory_vectors())
+    cases.extend(integer_vectors())
     results = []
     for index, (name, code, data, writable, fuel) in enumerate(cases):
         directory = out / f"case-{index:04}"
@@ -241,18 +252,19 @@ def main():
                             program_sha256=hashlib.sha256(code).hexdigest()))
     elf_report = qualify_elf(out, BINARY, REFERENCE, invoke, elf_cases, ins, memory)
     memory_report = qualify_memory(out, BINARY, REFERENCE, invoke)
+    integer_report = qualify_integer(out, BINARY, REFERENCE, invoke)
     if hashes != source_hashes():
         raise RuntimeError("engine source changed during qualification")
     report = dict(format="lean-engine/qualification-v1", status="passed",
-        created_at=datetime.now(timezone.utc).isoformat(), cases=len(results), results=results, elf=elf_report, program_memory=memory_report,
+        created_at=datetime.now(timezone.utc).isoformat(), cases=len(results), results=results, elf=elf_report, program_memory=memory_report, integer_records=integer_report,
         rejected_cli_controls=controls, standalone_package_build="passed",
-        profile="21-opcode sBPF v3 raw text, input + 256 KiB stack, internal calls and bounded ELF V3 loading; no syscalls/transactions",
+        profile="58-opcode sBPF v3 raw text, input + 256 KiB stack, internal calls and bounded ELF V3 loading; no syscalls/transactions",
         proof_scope="three sandbox commit-policy properties; not interpreter or compiler equivalence",
         reference="solana-sbpf 0.23.0 interpreter; test-only dependency",
         source_sha256=hashes, engine_sha256=hashlib.sha256(BINARY.read_bytes()).hexdigest(),
         reference_sha256=hashlib.sha256(REFERENCE.read_bytes()).hexdigest(),
         harness_sha256={str(p.relative_to(ROOT)):hashlib.sha256(p.read_bytes()).hexdigest()
-            for p in (Path(__file__), ROOT/"scripts/engine_stack_vectors.py", ROOT/"scripts/engine_memory_vectors.py", ROOT/"scripts/check_engine_memory.py", ROOT/"scripts/engine_elf_vectors.py", ROOT/"scripts/check_engine_elf.py", ROOT/"runner-v3/src/bin/engine-reference.rs",
+            for p in (Path(__file__), ROOT/"scripts/engine_stack_vectors.py", ROOT/"scripts/engine_integer_vectors.py", ROOT/"scripts/check_engine_integer.py", ROOT/"scripts/engine_memory_vectors.py", ROOT/"scripts/check_engine_memory.py", ROOT/"scripts/engine_elf_vectors.py", ROOT/"scripts/check_engine_elf.py", ROOT/"runner-v3/src/bin/engine-reference.rs",
                       ROOT/"runner-v3/Cargo.toml", ROOT/"runner-v3/Cargo.lock")})
     (out/"report.json").write_text(json.dumps(report, indent=2)+"\n")
     print(json.dumps(dict(status="passed", cases=len(results), elf_cases=elf_report["cases"], elf_rejected_files=elf_report["rejected_files"], proof_scope=report["proof_scope"])))

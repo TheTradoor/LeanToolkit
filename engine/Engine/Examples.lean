@@ -33,4 +33,42 @@ def nestedCounter : Array Instruction := #[
   -- add
   ⟨.movImm, 6, 0, 0, 999⟩, ⟨.store64, 10, 6, -8, 0⟩,
   ⟨.addReg, 2, 3, 0, 0⟩, ⟨.exit, 0, 0, 0, 0⟩]
+/-- Up to 16 weighted records. Each result is ceil(value * multiplier / divisor).
+The program rejects zero divisors and product/total overflow before committing.
+Layout: count, total, then 32-byte records (value, multiplier, divisor, output).
+All fields are unsigned little-endian 64-bit words. -/
+def weightedBatch : Array Instruction := #[
+  ⟨.load64, 2, 1, 0, 0⟩,
+  ⟨.gtImm, 2, 0, 29, 16⟩,
+  ⟨.movReg, 6, 1, 0, 0⟩,
+  ⟨.addImm, 6, 0, 0, 16⟩,
+  ⟨.movImm, 7, 0, 0, 0⟩,
+  ⟨.movImm, 8, 0, 0, 0⟩,
+  ⟨.geReg, 7, 2, 21, 0⟩,
+  ⟨.load64, 3, 6, 0, 0⟩,
+  ⟨.load64, 4, 6, 8, 0⟩,
+  ⟨.load64, 5, 6, 16, 0⟩,
+  ⟨.eqImm, 5, 0, 20, 0⟩,
+  ⟨.eqImm, 3, 0, 3, 0⟩,
+  ⟨.movImm, 9, 0, 0, -1⟩,
+  ⟨.divReg, 9, 3, 0, 0⟩,
+  ⟨.gtReg, 4, 9, 16, 0⟩,
+  ⟨.mulReg, 3, 4, 0, 0⟩,
+  ⟨.movReg, 9, 3, 0, 0⟩,
+  ⟨.modReg, 9, 5, 0, 0⟩,
+  ⟨.divReg, 3, 5, 0, 0⟩,
+  ⟨.eqImm, 9, 0, 1, 0⟩,
+  ⟨.addImm, 3, 0, 0, 1⟩,
+  ⟨.movReg, 9, 8, 0, 0⟩,
+  ⟨.addReg, 8, 3, 0, 0⟩,
+  ⟨.ltReg, 8, 9, 7, 0⟩,
+  ⟨.store64, 6, 3, 24, 0⟩,
+  ⟨.addImm, 6, 0, 0, 32⟩,
+  ⟨.addImm, 7, 0, 0, 1⟩,
+  ⟨.jump, 0, 0, -22, 0⟩,
+  ⟨.store64, 1, 8, 8, 0⟩,
+  ⟨.movImm, 0, 0, 0, 0⟩,
+  ⟨.exit, 0, 0, 0, 0⟩,
+  ⟨.movImm, 0, 0, 0, 1⟩,
+  ⟨.exit, 0, 0, 0, 0⟩]
 end Engine.Examples

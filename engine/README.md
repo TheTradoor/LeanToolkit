@@ -58,9 +58,12 @@ accepts an array of typed instructions. Neither function invokes an external VM.
 | `call_imm` (internal, src=1), `callx` (register in dst) | `85`, `8d` |
 | `exit` | `95` |
 
+The 37 additional integer and branch encodings are listed in
+[integer execution](../docs/INTEGER_EXECUTION.md), bringing this profile to 58 opcodes.
+
 Each instruction is eight bytes: opcode, register nibbles, signed i16 relative
 offset, signed i32 immediate, little endian. Arithmetic and effective addresses
-wrap at 64 bits; immediates sign-extend. Comparison is unsigned. All instructions,
+wrap at 64 bits; immediates sign-extend. Unsigned and signed comparisons have distinct opcodes. All instructions,
 including unreachable ones, are validated before execution. Branch destinations
 must be in the program, unused fields must be zero, writes to r10 are rejected,
 and the final instruction must be exit. Direct calls use a signed i32 instruction
@@ -113,7 +116,7 @@ trace is diagnostic, with `trace_truncated` indicating an incomplete trace.
 Exit codes are 0 for committed success, 1 for a program error or execution fault,
 and 2 for invalid input/build/file operations. Invalid input emits a diagnostic
 on stderr and no execution JSON. Fault labels distinguish read access, write
-access, instruction budget, invalid program counter, call depth and call targets.
+access, instruction budget, invalid program counter, call depth, call targets and division by zero.
 `call_depth` counts saved callers, with entry at zero. On a refused 64th push it
 is 64, preserving the pinned interpreter's diagnostic fault ordering.
 
@@ -125,8 +128,8 @@ interpreter equivalence, memory safety of generated native code or compiler
 correctness. The JSON parser, Lean native compiler and OS remain trust boundaries.
 
 From the repository root, `python3 scripts/check_engine.py --output evidence/my-engine`
-runs library tests, 43 CLI rejection controls, a clean package build and 429 finite
-comparisons against pinned `solana-sbpf 0.23.0`. Python and Rust are required only
+runs library tests, CLI rejection controls, a clean package build and finite
+integer, memory, stack and function-call comparisons against pinned `solana-sbpf 0.23.0`. Python and Rust are required only
 for that optional qualification. Both staged and committed bytes, exact faults
 and return values must agree. Stack snapshots, call depth and bounded
 pre-instruction register/PC traces must also agree. Normal returns require
@@ -137,3 +140,11 @@ These results cover the declared vectors, not every possible program.
 The same qualification also tests ELF execution through the reference ELF loader,
 nonzero entrypoints, malformed files and exclusive packer output. See the
 [ELF guide](../docs/ELF_LOADER.md) for commands and rejection boundaries.
+
+## Weighted records
+
+`example weighted-batch batch.bin` produces a bounded consumer using the same
+library as counter and transfer. Run it with `examples/batch-input.json` to
+commit outputs 36, 19 and 14 and total 69. `examples/batch-failure-input.json`
+fails in the last record and rolls back earlier writes. Read the
+[integer guide](../docs/INTEGER_EXECUTION.md) for the input layout and exact rules.

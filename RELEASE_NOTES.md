@@ -1,5 +1,16 @@
 # Bounded Lean ELF loading (unreleased)
 
+## Owned integer execution and weighted records
+
+- Extend the Lean profile to 58 V3 opcodes with 64-bit multiply/divide/remainder,
+  bitwise operations, shifts, and unsigned/signed conditional branches.
+- Reject invalid immediate divisors and shifts before execution. Register division
+  by zero faults and preserves the sandbox rollback policy.
+- Add a bounded weighted-record consumer, native and assembler examples, independent
+  arithmetic/validation vectors, raw/ELF comparisons and a record-output oracle.
+- Synchronize the website, runnable examples, recorded results and scope documentation.
+
+
 ## Owned program memory
 
 - Add 8/16/32-bit register loads and stores alongside existing 64-bit access.

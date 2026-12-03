@@ -11,10 +11,11 @@ def initialRegisters : Array UInt64 := (Array.replicate 11 0).set! 1 inputBase
   |>.set! 10 (stackBase + frameSize.toUInt64)
 
 inductive Fault where
-  | budget | programCounter | readAccess | writeAccess | callDepth | callTarget
+  | budget | programCounter | readAccess | writeAccess | callDepth | callTarget | divideByZero
   deriving BEq, DecidableEq, Repr
 
 def Fault.label : Fault → String
+  | .divideByZero => "division_by_zero"
   | .budget => "instruction_budget_exhausted" | .programCounter => "invalid_program_counter"
   | .readAccess => "read_access_violation" | .writeAccess => "write_access_violation"
   | .callDepth => "call_depth_exceeded" | .callTarget => "call_outside_text_segment"
@@ -113,6 +114,12 @@ def leaveCall (s : State) : Step :=
       |>.set! 8 frame.savedR8 |>.set! 9 frame.savedR9 |>.set! 10 frame.framePointer
     .next { s with pc := frame.returnPc, frames := s.frames.pop, registers := registers }
 
+/-- Two's-complement interpretation for signed comparisons and arithmetic shifts. -/
+def asSigned (v : UInt64) : Int := signed v.toNat 64
+
+def arithmeticShift (v amount : UInt64) : UInt64 :=
+  asU64 (asSigned v / (2 ^ (amount.toNat % 64) : Nat))
+
 def step (i : Instruction) (programSize : Nat) (writable : Bool) (before : State) : Step := Id.run do
   let s := { before with steps := before.steps + 1 }
   let dst := s.registers[i.dst]!
@@ -137,6 +144,51 @@ def step (i : Instruction) (programSize : Nat) (writable : Bool) (before : State
   | .eqImm => return jump (dst == (asU64 i.imm))
   | .eqReg => return jump (dst == src)
   | .ltReg => return jump (dst < src)
+  | .mulImm => return set (dst * (asU64 i.imm))
+  | .mulReg => return set (dst * src)
+  | .divImm =>
+    if (asU64 i.imm) == 0 then return .halt (.fault .divideByZero) s
+    else return set (dst / (asU64 i.imm))
+  | .divReg =>
+    if src == 0 then return .halt (.fault .divideByZero) s
+    else return set (dst / src)
+  | .modImm =>
+    if (asU64 i.imm) == 0 then return .halt (.fault .divideByZero) s
+    else return set (dst % (asU64 i.imm))
+  | .modReg =>
+    if src == 0 then return .halt (.fault .divideByZero) s
+    else return set (dst % src)
+  | .orImm => return set (dst ||| (asU64 i.imm))
+  | .orReg => return set (dst ||| src)
+  | .andImm => return set (dst &&& (asU64 i.imm))
+  | .andReg => return set (dst &&& src)
+  | .xorImm => return set (dst ^^^ (asU64 i.imm))
+  | .xorReg => return set (dst ^^^ src)
+  | .lshImm => return set (dst <<< ((asU64 i.imm) % 64))
+  | .lshReg => return set (dst <<< (src % 64))
+  | .rshImm => return set (dst >>> ((asU64 i.imm) % 64))
+  | .rshReg => return set (dst >>> (src % 64))
+  | .arshImm => return set (arithmeticShift dst (asU64 i.imm))
+  | .arshReg => return set (arithmeticShift dst src)
+  | .gtImm => return jump (dst > (asU64 i.imm))
+  | .gtReg => return jump (dst > src)
+  | .geImm => return jump (dst ≥ (asU64 i.imm))
+  | .geReg => return jump (dst ≥ src)
+  | .setImm => return jump ((dst &&& (asU64 i.imm)) != 0)
+  | .setReg => return jump ((dst &&& src) != 0)
+  | .neImm => return jump (dst != (asU64 i.imm))
+  | .neReg => return jump (dst != src)
+  | .sgtImm => return jump (asSigned dst > i.imm)
+  | .sgtReg => return jump (asSigned dst > asSigned src)
+  | .sgeImm => return jump (asSigned dst ≥ i.imm)
+  | .sgeReg => return jump (asSigned dst ≥ asSigned src)
+  | .ltImm => return jump (dst < (asU64 i.imm))
+  | .leImm => return jump (dst ≤ (asU64 i.imm))
+  | .leReg => return jump (dst ≤ src)
+  | .sltImm => return jump (asSigned dst < i.imm)
+  | .sltReg => return jump (asSigned dst < asSigned src)
+  | .sleImm => return jump (asSigned dst ≤ i.imm)
+  | .sleReg => return jump (asSigned dst ≤ asSigned src)
   | .load8 | .load16 | .load32 | .load64 =>
     let width := match i.op with | .load8 => 1 | .load16 => 2 | .load32 => 4 | _ => 8
     match load s (address src i.offset) width with
