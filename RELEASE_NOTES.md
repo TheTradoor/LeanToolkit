@@ -1,4 +1,16 @@
-# Lean stack and internal function calls (unreleased)
+# Bounded Lean ELF loading (unreleased)
+
+- Add an owned Lean ELF64 little-endian sBPF V3 loader and deterministic packer.
+- Validate the single execute-only segment, all header fields, file bounds,
+  aligned entrypoint and existing 15-opcode instruction profile before execution.
+- Add `pack-elf`, `inspect-elf` and `run-elf`, with library access and nonzero entry PCs.
+- Bound CLI program reads and preserve exclusive output creation.
+- Compare loaded ELF metadata and execution against the pinned test-only loader,
+  alongside the unchanged raw-bytecode suite and malformed-file controls.
+- Section tables, data segments, relocations, heap, syscalls and Solana transactions
+  remain unsupported. See [the exact profile](docs/ELF_LOADER.md).
+
+# Lean stack and internal function calls (previous milestone, unreleased)
 
 - Extend the owned Lean engine from 13 to 15 opcodes with V3 internal `call_imm`
   and destination-register `callx`. Preserve r6–r9 and r10 on function return;

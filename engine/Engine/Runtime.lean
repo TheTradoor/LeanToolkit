@@ -153,11 +153,12 @@ def runLoop (program : Array Instruction) (writable : Bool) (traceLimit : Nat)
       | .next after => runLoop program writable traceLimit remaining after trace'
 
 def execute (bytecode : ByteArray) (memory : ByteArray) (writable : Bool)
-    (fuel : Nat) (traceLimit : Nat := 64) : Except String Execution := do
+    (fuel : Nat) (traceLimit : Nat := 64) (entryPc : Nat := 0) : Except String Execution := do
   unless memory.size ≤ 65536 && fuel > 0 && fuel ≤ 100000 && traceLimit ≤ 256 do
     throw "input exceeds memory, instruction-budget or trace limits"
   let program ← decode bytecode
-  return runLoop program writable traceLimit fuel { memory := memory } #[]
+  unless entryPc < program.size do throw "entrypoint is outside bytecode"
+  return runLoop program writable traceLimit fuel { memory := memory, pc := entryPc } #[]
 
 /-- Commit policy for this sandbox session. This is not an Agave transaction proof. -/
 def commit (before : ByteArray) (result : Execution) : ByteArray :=

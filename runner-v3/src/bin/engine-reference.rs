@@ -39,11 +39,13 @@ struct Input {
 
 fn main() -> Result<(), Box<dyn std::error::Error>> {
     let args: Vec<String> = std::env::args().collect();
-    if args.len() != 3 {
-        return Err("usage: engine-reference PROGRAM.bin INPUT.json".into());
+    let elf_mode = args.get(1).is_some_and(|s| s == "--elf");
+    let start = if elf_mode { 2 } else { 1 };
+    if args.len() != start + 2 {
+        return Err("usage: engine-reference [--elf] PROGRAM INPUT.json".into());
     }
-    let code = fs::read(&args[1])?;
-    let input: Input = serde_json::from_slice(&fs::read(&args[2])?)?;
+    let code = fs::read(&args[start])?;
+    let input: Input = serde_json::from_slice(&fs::read(&args[start + 1])?)?;
     if input.format != "lean-engine/input-v1"
         || input.memory.len() > 65536
         || input.fuel == 0
@@ -62,12 +64,22 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     };
     let version = SBPFVersion::V3;
     let loader = Arc::new(BuiltinProgram::<Context>::new_loader(config));
-    let executable = Executable::<Context>::from_text_bytes(
-        &code,
-        loader.clone(),
-        version,
-        FunctionRegistry::default(),
-    )?;
+    let executable = if elf_mode {
+        Executable::<Context>::load(&code, loader.clone())?
+    } else {
+        Executable::<Context>::from_text_bytes(
+            &code,
+            loader.clone(),
+            version,
+            FunctionRegistry::default(),
+        )?
+    };
+    if executable.get_sbpf_version() != version {
+        return Err("expected sBPF V3".into());
+    }
+    let (text_address, text) = executable.get_text_bytes();
+    let loaded = json!({"entry_pc": executable.get_entrypoint_instruction_offset(),
+        "text_address": text_address, "text_bytes": text.len()});
     executable.verify::<RequisiteVerifier>()?;
     let region = if input.writable {
         MemoryRegion::new(&raw mut memory[..], ebpf::MM_INPUT_START)
@@ -134,7 +146,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         .collect();
     println!(
         "{}",
-        json!({"return_code":code, "fault":fault, "raw_error":raw_error,
+        json!({"return_code":code, "fault":fault, "raw_error":raw_error, "loaded":loaded,
         "steps":steps, "registers":registers, "staged_memory":memory,
         "call_depth":call_depth, "stack_words":stack_words, "trace":trace,
         "memory":if code == Some(0) { &memory } else { &input.memory }})

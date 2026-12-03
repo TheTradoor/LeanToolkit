@@ -10,6 +10,7 @@ import subprocess
 import shutil
 import tempfile
 from engine_stack_vectors import vectors as stack_vectors
+from check_engine_elf import qualify as qualify_elf
 
 ROOT = Path(__file__).resolve().parents[1]
 ENGINE = ROOT / "engine"
@@ -131,6 +132,13 @@ def standalone(out):
                 or max(row["call_depth"] for row in observation["trace"]) != 2):
             raise RuntimeError("standalone nested counter result differs")
         (out/"standalone-result.json").write_text(result.stdout)
+        elf = path/"nested-counter.elf"
+        invoke([binary, "pack-elf", program, 0, elf], cwd=path)
+        elf_result = subprocess.run([str(binary), "run-elf", str(elf), str(request)], cwd=path,
+            env={"PATH":"/nonexistent"}, capture_output=True, text=True, timeout=30, check=True)
+        if elf_result.stdout != result.stdout:
+            raise RuntimeError("standalone ELF and raw-text execution differ")
+        (out/"standalone-elf-result.json").write_text(elf_result.stdout)
 
 
 def vectors():
@@ -227,21 +235,22 @@ def main():
         results.append(dict(id=name, matched=True, lean_steps=a["steps"], reference_steps=r["steps"],
                             fault=a["fault"], return_code=a["return_code"],
                             program_sha256=hashlib.sha256(code).hexdigest()))
+    elf_report = qualify_elf(out, BINARY, REFERENCE, invoke, cases, ins, memory)
     if hashes != source_hashes():
         raise RuntimeError("engine source changed during qualification")
     report = dict(format="lean-engine/qualification-v1", status="passed",
-        created_at=datetime.now(timezone.utc).isoformat(), cases=len(results), results=results,
+        created_at=datetime.now(timezone.utc).isoformat(), cases=len(results), results=results, elf=elf_report,
         rejected_cli_controls=controls, standalone_package_build="passed",
-        profile="15-opcode sBPF v3 raw text, input + 256 KiB stack, internal calls; no syscalls/ELF/transactions",
+        profile="15-opcode sBPF v3 raw text, input + 256 KiB stack, internal calls and bounded ELF V3 loading; no syscalls/transactions",
         proof_scope="three sandbox commit-policy properties; not interpreter or compiler equivalence",
         reference="solana-sbpf 0.23.0 interpreter; test-only dependency",
         source_sha256=hashes, engine_sha256=hashlib.sha256(BINARY.read_bytes()).hexdigest(),
         reference_sha256=hashlib.sha256(REFERENCE.read_bytes()).hexdigest(),
         harness_sha256={str(p.relative_to(ROOT)):hashlib.sha256(p.read_bytes()).hexdigest()
-            for p in (Path(__file__), ROOT/"scripts/engine_stack_vectors.py", ROOT/"runner-v3/src/bin/engine-reference.rs",
+            for p in (Path(__file__), ROOT/"scripts/engine_stack_vectors.py", ROOT/"scripts/engine_elf_vectors.py", ROOT/"scripts/check_engine_elf.py", ROOT/"runner-v3/src/bin/engine-reference.rs",
                       ROOT/"runner-v3/Cargo.toml", ROOT/"runner-v3/Cargo.lock")})
     (out/"report.json").write_text(json.dumps(report, indent=2)+"\n")
-    print(json.dumps(dict(status="passed", cases=len(results), proof_scope=report["proof_scope"])))
+    print(json.dumps(dict(status="passed", cases=len(results), elf_cases=elf_report["cases"], elf_rejected_files=elf_report["rejected_files"], proof_scope=report["proof_scope"])))
 
 
 if __name__ == "__main__":

@@ -1,4 +1,4 @@
-import Engine.Protocol
+import Engine.ElfTests
 open Engine
 
 private def assertThat (condition : Bool) (name : String) : IO Unit :=
@@ -20,6 +20,7 @@ private def rejected (x : Except String α) : Bool :=
 private def exitInstruction : Instruction := ⟨.exit, 0, 0, 0, 0⟩
 
 def main : IO UInt32 := do
+  ElfTests.run
   for value in [0, 1, 15, 1000, 4294967295, 18446744073709551614] do
     let input := words [value, 1]
     let result ← run Examples.counter input
