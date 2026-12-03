@@ -51,7 +51,7 @@ Malformed ELF produces a diagnostic on stderr and no execution JSON.
 | Text size | 8–32,768 bytes, divisible by eight; file size equals memory size |
 | File extent | Exactly 120 + text size; at most 32,888 bytes |
 | Entry address | An eight-byte-aligned instruction inside the text segment |
-| Instructions | The engine's existing 15-opcode V3 subset, validated even if unreachable |
+| Instructions | The engine's existing 21-opcode V3 subset, validated even if unreachable |
 
 Entry PC is `(entry_address - 0x100000000) / 8`. Starting at a nonzero PC does
 not execute the prefix. Direct calls remain relative to their own instruction;
@@ -63,24 +63,25 @@ V3 loader, with additional explicit restrictions. That loader accepts cases
 outside this profile. Compatibility is asserted only for accepted, tested files,
 not for identical rejection rules across the two loaders.
 
-There is no read-only data segment, writable data, BSS/zero-fill, heap, section
+The text-only profile has no data segment. The optional
+[`elf-v3-rodata-v1` profile](PROGRAM_MEMORY.md) adds read-only constants.
+Neither profile supports writable ELF data, BSS/zero-fill, heap, section
 metadata, symbol table, dynamic linking, relocation processing or syscall support.
-An ELF with any section table, additional segment or trailing payload is rejected.
+Any section table, undeclared segment or trailing payload is rejected.
 Section names are therefore not required or interpreted. Ordinary compiler output
-is not automatically compatible. Extra instruction families, program-data mapping
-and a declared syscall ABI require separate milestones.
+is not automatically compatible. Extra instruction families and a declared syscall ABI remain separate milestones.
 
 ## Library interface and trust boundary
 
 Import `Engine.Elf` and use:
 
-- `Engine.Elf.load bytes`: validated text plus entry PC.
+- `Engine.Elf.load bytes`: validated text, read-only data and entry PC.
 - `Engine.Elf.pack text entryPc`: deterministic ELF bytes for validated bytecode.
 - `Engine.Elf.describe image`: versioned metadata JSON for a loaded image.
 - `Engine.Elf.execute bytes memory writable fuel traceLimit`: validate and execute.
 - `Engine.commit before result`: apply the sandbox's existing commit policy.
 
-`Engine.execute` also accepts an optional final entry PC, defaulting to zero.
+`Engine.execute` also accepts an optional entry PC and read-only data, defaulting to zero and empty.
 It rejects an entry beyond the decoded program. Both ELF library loading and CLI
 reading enforce size bounds. The CLI reads at most one byte beyond its limit;
 it does not rely solely on filesystem metadata. Fixed header reads occur only

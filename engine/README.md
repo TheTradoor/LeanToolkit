@@ -50,6 +50,9 @@ accepts an array of typed instructions. Neither function invokes an external VM.
 | `mov64_imm`, `mov64_reg` | `b7`, `bf` |
 | `add64_imm`, `add64_reg` | `07`, `0f` |
 | `sub64_imm`, `sub64_reg` | `17`, `1f` |
+| `ldxb`, `stxb` | `71`, `73` |
+| `ldxh`, `stxh` | `69`, `6b` |
+| `ldxw`, `stxw` | `61`, `63` |
 | `ldxdw`, `stxdw` | `79`, `7b` |
 | `ja`, `jeq_imm`, `jeq_reg`, `jlt_reg` | `05`, `15`, `1d`, `ad` |
 | `call_imm` (internal, src=1), `callx` (register in dst) | `85`, `8d` |
@@ -73,7 +76,7 @@ r10 and the return PC. The 64-frame limit includes entry, so 63 nested calls can
 run. Stack frames are contiguous and share memory, including bytes from returned
 frames. The whole region is addressable; there is no per-frame memory isolation.
 
-Loads/stores access eight bytes, may be unaligned, and must fit inside one mapped
+Loads/stores access one, two, four or eight bytes, may be unaligned, and must fit inside one mapped
 region. The input buffer has one writable flag; the stack is always writable.
 `callx` reads r0–r9 using the destination nibble and decodes a virtual text address
 relative to `0x100000000`. As in the pinned V3 interpreter, low three address bits
@@ -81,7 +84,9 @@ are discarded; other out-of-text targets fault. Fuel is 1–100,000 steps; trace
 retain at most 256 entries. See [stack and call semantics](../docs/STACK_CALLS.md).
 
 The [bounded ELF loader](../docs/ELF_LOADER.md) accepts one execute-only V3 segment,
-with an aligned entrypoint and no sections, data or relocations. Use `pack-elf`,
+with an aligned entrypoint and no sections or relocations. An optional read-only
+data segment is supported by `lean-engine/elf-v3-rodata-v1`; see
+[program memory](../docs/PROGRAM_MEMORY.md) and `pack-elf-data`. Use `pack-elf`,
 `inspect-elf` and `run-elf`; the exact profile is `lean-engine/elf-v3-text-v1`.
 
 There is no heap, syscall, account ABI, CPI,

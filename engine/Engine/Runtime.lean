@@ -36,6 +36,7 @@ structure State where
   pc : Nat := 0
   registers : Array UInt64 := initialRegisters
   memory : ByteArray
+  rodata : ByteArray := ByteArray.empty
   stack : ByteArray := ByteArray.mk (Array.replicate stackSize 0)
   frames : Array CallFrame := #[]
   steps : Nat := 0
@@ -61,25 +62,32 @@ def asU64 (n : Int) : UInt64 := (n % (18446744073709551616 : Int)).toNat.toUInt6
 
 def address (base : UInt64) (offset : Int) : UInt64 := base + asU64 offset
 
-def regionOffset (base : UInt64) (size : Nat) (p : UInt64) : Option Nat :=
-  if p.toNat ≥ base.toNat && p.toNat - base.toNat + 8 ≤ size then
+/-- Width-aware bounds use unbounded Nat arithmetic; an access never wraps
+or crosses a region boundary. Loads are little endian and zero extended. -/
+def regionOffset (base : UInt64) (size : Nat) (p : UInt64) (width : Nat := 8) : Option Nat :=
+  if p.toNat ≥ base.toNat && p.toNat - base.toNat + width ≤ size then
     some (p.toNat - base.toNat)
   else none
 
 def memoryOffset (memory : ByteArray) (p : UInt64) : Option Nat :=
   regionOffset inputBase memory.size p
 
-def load (s : State) (p : UInt64) : Option UInt64 := do
-  if let some offset := regionOffset stackBase s.stack.size p then
-    return read64 s.stack offset
-  let offset ← memoryOffset s.memory p
-  return read64 s.memory offset
+def load (s : State) (p : UInt64) (width : Nat := 8) : Option UInt64 := do
+  if let some offset := regionOffset 0 s.rodata.size p width then
+    return (word s.rodata offset width).toUInt64
+  if let some offset := regionOffset stackBase s.stack.size p width then
+    return (word s.stack offset width).toUInt64
+  let offset ← regionOffset inputBase s.memory.size p width
+  return (word s.memory offset width).toUInt64
 
-def store (s : State) (p value : UInt64) (writable : Bool) : Option State := do
-  if let some offset := regionOffset stackBase s.stack.size p then
-    return { s with stack := write64 s.stack offset value }
-  let offset ← memoryOffset s.memory p
-  if !writable then none else some { s with memory := write64 s.memory offset value }
+def writeBytes (b : ByteArray) (offset : Nat) (value : UInt64) (width : Nat) : ByteArray :=
+  (List.range width).foldl (fun bytes i => bytes.set! (offset+i) (value >>> (8*i).toUInt64).toUInt8) b
+
+def store (s : State) (p value : UInt64) (writable : Bool) (width : Nat := 8) : Option State := do
+  if let some offset := regionOffset stackBase s.stack.size p width then
+    return { s with stack := writeBytes s.stack offset value width }
+  let offset ← regionOffset inputBase s.memory.size p width
+  if !writable then none else some { s with memory := writeBytes s.memory offset value width }
 
 inductive Step where
   | next (s : State)
@@ -129,12 +137,14 @@ def step (i : Instruction) (programSize : Nat) (writable : Bool) (before : State
   | .eqImm => return jump (dst == (asU64 i.imm))
   | .eqReg => return jump (dst == src)
   | .ltReg => return jump (dst < src)
-  | .load64 =>
-    match load s (address src i.offset) with
+  | .load8 | .load16 | .load32 | .load64 =>
+    let width := match i.op with | .load8 => 1 | .load16 => 2 | .load32 => 4 | _ => 8
+    match load s (address src i.offset) width with
     | none => return .halt (.fault .readAccess) s
     | some value => return set value
-  | .store64 =>
-    match store s (address dst i.offset) src writable with
+  | .store8 | .store16 | .store32 | .store64 =>
+    let width := match i.op with | .store8 => 1 | .store16 => 2 | .store32 => 4 | _ => 8
+    match store s (address dst i.offset) src writable width with
     | none => return .halt (.fault .writeAccess) s
     | some after => return .next { after with pc := s.pc + 1 }
 
@@ -153,12 +163,12 @@ def runLoop (program : Array Instruction) (writable : Bool) (traceLimit : Nat)
       | .next after => runLoop program writable traceLimit remaining after trace'
 
 def execute (bytecode : ByteArray) (memory : ByteArray) (writable : Bool)
-    (fuel : Nat) (traceLimit : Nat := 64) (entryPc : Nat := 0) : Except String Execution := do
-  unless memory.size ≤ 65536 && fuel > 0 && fuel ≤ 100000 && traceLimit ≤ 256 do
+    (fuel : Nat) (traceLimit : Nat := 64) (entryPc : Nat := 0) (rodata : ByteArray := ByteArray.empty) : Except String Execution := do
+  unless memory.size ≤ 65536 && rodata.size ≤ 65536 && fuel > 0 && fuel ≤ 100000 && traceLimit ≤ 256 do
     throw "input exceeds memory, instruction-budget or trace limits"
   let program ← decode bytecode
   unless entryPc < program.size do throw "entrypoint is outside bytecode"
-  return runLoop program writable traceLimit fuel { memory := memory, pc := entryPc } #[]
+  return runLoop program writable traceLimit fuel { memory := memory, pc := entryPc, rodata := rodata } #[]
 
 /-- Commit policy for this sandbox session. This is not an Agave transaction proof. -/
 def commit (before : ByteArray) (result : Execution) : ByteArray :=

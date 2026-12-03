@@ -1,0 +1,190 @@
+{
+  "call_depth": 0,
+  "fault": null,
+  "format": "lean-engine/execution-v1",
+  "memory": [
+    45,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "pc": 7,
+  "registers": [
+    0,
+    17179869184,
+    0,
+    45,
+    3,
+    0,
+    0,
+    0,
+    0,
+    0,
+    8589938688
+  ],
+  "return_code": 0,
+  "stack_words": [],
+  "staged_memory": [
+    45,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "status": "committed",
+  "steps": 8,
+  "trace": [
+    {
+      "call_depth": 0,
+      "opcode": "mov64_imm",
+      "pc": 0,
+      "registers": [
+        0,
+        17179869184,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        8589938688
+      ]
+    },
+    {
+      "call_depth": 0,
+      "opcode": "ldxw",
+      "pc": 1,
+      "registers": [
+        0,
+        17179869184,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        8589938688
+      ]
+    },
+    {
+      "call_depth": 0,
+      "opcode": "ldxh",
+      "pc": 2,
+      "registers": [
+        0,
+        17179869184,
+        0,
+        40,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        8589938688
+      ]
+    },
+    {
+      "call_depth": 0,
+      "opcode": "add64_reg",
+      "pc": 3,
+      "registers": [
+        0,
+        17179869184,
+        0,
+        40,
+        2,
+        0,
+        0,
+        0,
+        0,
+        0,
+        8589938688
+      ]
+    },
+    {
+      "call_depth": 0,
+      "opcode": "ldxb",
+      "pc": 4,
+      "registers": [
+        0,
+        17179869184,
+        0,
+        42,
+        2,
+        0,
+        0,
+        0,
+        0,
+        0,
+        8589938688
+      ]
+    },
+    {
+      "call_depth": 0,
+      "opcode": "add64_reg",
+      "pc": 5,
+      "registers": [
+        0,
+        17179869184,
+        0,
+        42,
+        3,
+        0,
+        0,
+        0,
+        0,
+        0,
+        8589938688
+      ]
+    },
+    {
+      "call_depth": 0,
+      "opcode": "stxdw",
+      "pc": 6,
+      "registers": [
+        0,
+        17179869184,
+        0,
+        45,
+        3,
+        0,
+        0,
+        0,
+        0,
+        0,
+        8589938688
+      ]
+    },
+    {
+      "call_depth": 0,
+      "opcode": "exit",
+      "pc": 7,
+      "registers": [
+        0,
+        17179869184,
+        0,
+        45,
+        3,
+        0,
+        0,
+        0,
+        0,
+        0,
+        8589938688
+      ]
+    }
+  ],
+  "trace_truncated": false
+}

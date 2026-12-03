@@ -1,5 +1,14 @@
 # Bounded Lean ELF loading (unreleased)
 
+## Owned program memory
+
+- Add 8/16/32-bit register loads and stores alongside existing 64-bit access.
+- Add bounded, immutable ELF program data at V3 address zero and `pack-elf-data`.
+- Preserve text-only ELF, input permissions, stack behavior and sandbox rollback.
+- Add independent width, boundary, permission and ELF data qualification.
+- See [program memory](docs/PROGRAM_MEMORY.md) for the precise profile and limits.
+
+
 - Add an owned Lean ELF64 little-endian sBPF V3 loader and deterministic packer.
 - Validate the single execute-only segment, all header fields, file bounds,
   aligned entrypoint and existing 15-opcode instruction profile before execution.

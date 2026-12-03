@@ -66,7 +66,7 @@ def build(output, root=ROOT):
         account_command=f'python3 scripts/check_accounts.py --revision {PIN} --output evidence/account-run',
         runtime_matrix_guide='docs/RUNTIME_MATRIX_V3.md',
         runtime_matrix_source_lock='adapters/leansol-v3/source-lock.json',
-        scope='Independent 15-opcode Lean engine prototype with bounded ELF loading, fixed stack and internal calls, plus supporting pinned sBPF v3 conformance, typed bounded CPI, and SPL Token/Pinocchio upgrade evaluation. Historical v0 tools remain available.'),
+        scope='Independent 21-opcode Lean engine prototype with bounded ELF loading, fixed stack and internal calls, plus supporting pinned sBPF v3 conformance, typed bounded CPI, and SPL Token/Pinocchio upgrade evaluation. Historical v0 tools remain available.'),
         indent=2, sort_keys=True) + '\n').encode()
     checksums = ''.join(hashlib.sha256(data).hexdigest() + '  ' + name + '\n'
                         for name, data in sorted(files.items()))
