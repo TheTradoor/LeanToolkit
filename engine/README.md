@@ -2,7 +2,7 @@
 
 An original Lean implementation of a small, explicit sBPF v3 instruction profile.
 The package provides a decoder, validator, assembler, interpreter, input-memory
-region, fixed stack, internal function calls, instruction budget, bounded traces
+region, fixed stack, internal function calls, bounded ELF loading, instruction budget, bounded traces
 and a sandbox commit policy.
 
 This is the first executable component of our independent system. It is not a
@@ -40,7 +40,7 @@ on return. The final example returns 7 and the CLI exits 1 deliberately.
 
 An application written in Lean can import `Engine.Runtime` and call
 `Engine.execute` with bytecode, memory, writable permission, fuel and a trace
-limit, then `Engine.commit` to apply the sandbox policy. `Engine.assemble`
+limit and optional entry PC (default zero), then `Engine.commit` to apply the sandbox policy. `Engine.assemble`
 accepts an array of typed instructions. Neither function invokes an external VM.
 
 ## Supported profile
@@ -80,7 +80,11 @@ relative to `0x100000000`. As in the pinned V3 interpreter, low three address bi
 are discarded; other out-of-text targets fault. Fuel is 1–100,000 steps; traces
 retain at most 256 entries. See [stack and call semantics](../docs/STACK_CALLS.md).
 
-There is no ELF loader, heap, syscall, account ABI, CPI,
+The [bounded ELF loader](../docs/ELF_LOADER.md) accepts one execute-only V3 segment,
+with an aligned entrypoint and no sections, data or relocations. Use `pack-elf`,
+`inspect-elf` and `run-elf`; the exact profile is `lean-engine/elf-v3-text-v1`.
+
+There is no heap, syscall, account ABI, CPI,
 signature verification, transaction scheduling, RPC or network connection.
 
 ## JSON and outcomes
@@ -124,3 +128,7 @@ pre-instruction register/PC traces must also agree. Normal returns require
 matching final registers and step counts. Fault step counts are recorded, not
 asserted as compute equivalence.
 These results cover the declared vectors, not every possible program.
+
+The same qualification also tests ELF execution through the reference ELF loader,
+nonzero entrypoints, malformed files and exclusive packer output. See the
+[ELF guide](../docs/ELF_LOADER.md) for commands and rejection boundaries.
