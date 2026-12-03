@@ -1,0 +1,236 @@
+{
+  "format": "lean-engine/program-v1",
+  "instructions": [
+    {
+      "op": "ldxdw",
+      "dst": 2,
+      "src": 1,
+      "offset": 0,
+      "imm": 0
+    },
+    {
+      "op": "jgt_imm",
+      "dst": 2,
+      "src": 0,
+      "offset": 29,
+      "imm": 16
+    },
+    {
+      "op": "mov64_reg",
+      "dst": 6,
+      "src": 1,
+      "offset": 0,
+      "imm": 0
+    },
+    {
+      "op": "add64_imm",
+      "dst": 6,
+      "src": 0,
+      "offset": 0,
+      "imm": 16
+    },
+    {
+      "op": "mov64_imm",
+      "dst": 7,
+      "src": 0,
+      "offset": 0,
+      "imm": 0
+    },
+    {
+      "op": "mov64_imm",
+      "dst": 8,
+      "src": 0,
+      "offset": 0,
+      "imm": 0
+    },
+    {
+      "op": "jge_reg",
+      "dst": 7,
+      "src": 2,
+      "offset": 21,
+      "imm": 0
+    },
+    {
+      "op": "ldxdw",
+      "dst": 3,
+      "src": 6,
+      "offset": 0,
+      "imm": 0
+    },
+    {
+      "op": "ldxdw",
+      "dst": 4,
+      "src": 6,
+      "offset": 8,
+      "imm": 0
+    },
+    {
+      "op": "ldxdw",
+      "dst": 5,
+      "src": 6,
+      "offset": 16,
+      "imm": 0
+    },
+    {
+      "op": "jeq_imm",
+      "dst": 5,
+      "src": 0,
+      "offset": 20,
+      "imm": 0
+    },
+    {
+      "op": "jeq_imm",
+      "dst": 3,
+      "src": 0,
+      "offset": 3,
+      "imm": 0
+    },
+    {
+      "op": "mov64_imm",
+      "dst": 9,
+      "src": 0,
+      "offset": 0,
+      "imm": -1
+    },
+    {
+      "op": "div64_reg",
+      "dst": 9,
+      "src": 3,
+      "offset": 0,
+      "imm": 0
+    },
+    {
+      "op": "jgt_reg",
+      "dst": 4,
+      "src": 9,
+      "offset": 16,
+      "imm": 0
+    },
+    {
+      "op": "mul64_reg",
+      "dst": 3,
+      "src": 4,
+      "offset": 0,
+      "imm": 0
+    },
+    {
+      "op": "mov64_reg",
+      "dst": 9,
+      "src": 3,
+      "offset": 0,
+      "imm": 0
+    },
+    {
+      "op": "mod64_reg",
+      "dst": 9,
+      "src": 5,
+      "offset": 0,
+      "imm": 0
+    },
+    {
+      "op": "div64_reg",
+      "dst": 3,
+      "src": 5,
+      "offset": 0,
+      "imm": 0
+    },
+    {
+      "op": "jeq_imm",
+      "dst": 9,
+      "src": 0,
+      "offset": 1,
+      "imm": 0
+    },
+    {
+      "op": "add64_imm",
+      "dst": 3,
+      "src": 0,
+      "offset": 0,
+      "imm": 1
+    },
+    {
+      "op": "mov64_reg",
+      "dst": 9,
+      "src": 8,
+      "offset": 0,
+      "imm": 0
+    },
+    {
+      "op": "add64_reg",
+      "dst": 8,
+      "src": 3,
+      "offset": 0,
+      "imm": 0
+    },
+    {
+      "op": "jlt_reg",
+      "dst": 8,
+      "src": 9,
+      "offset": 7,
+      "imm": 0
+    },
+    {
+      "op": "stxdw",
+      "dst": 6,
+      "src": 3,
+      "offset": 24,
+      "imm": 0
+    },
+    {
+      "op": "add64_imm",
+      "dst": 6,
+      "src": 0,
+      "offset": 0,
+      "imm": 32
+    },
+    {
+      "op": "add64_imm",
+      "dst": 7,
+      "src": 0,
+      "offset": 0,
+      "imm": 1
+    },
+    {
+      "op": "ja",
+      "dst": 0,
+      "src": 0,
+      "offset": -22,
+      "imm": 0
+    },
+    {
+      "op": "stxdw",
+      "dst": 1,
+      "src": 8,
+      "offset": 8,
+      "imm": 0
+    },
+    {
+      "op": "mov64_imm",
+      "dst": 0,
+      "src": 0,
+      "offset": 0,
+      "imm": 0
+    },
+    {
+      "op": "exit",
+      "dst": 0,
+      "src": 0,
+      "offset": 0,
+      "imm": 0
+    },
+    {
+      "op": "mov64_imm",
+      "dst": 0,
+      "src": 0,
+      "offset": 0,
+      "imm": 1
+    },
+    {
+      "op": "exit",
+      "dst": 0,
+      "src": 0,
+      "offset": 0,
+      "imm": 0
+    }
+  ]
+}
