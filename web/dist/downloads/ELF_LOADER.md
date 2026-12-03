@@ -51,7 +51,7 @@ Malformed ELF produces a diagnostic on stderr and no execution JSON.
 | Text size | 8–32,768 bytes, divisible by eight; file size equals memory size |
 | File extent | Exactly 120 + text size; at most 32,888 bytes |
 | Entry address | An eight-byte-aligned instruction inside the text segment |
-| Instructions | The engine's existing 21-opcode V3 subset, validated even if unreachable |
+| Instructions | The engine's existing 58-opcode V3 subset, validated even if unreachable |
 
 Entry PC is `(entry_address - 0x100000000) / 8`. Starting at a nonzero PC does
 not execute the prefix. Direct calls remain relative to their own instruction;
