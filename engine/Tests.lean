@@ -89,6 +89,10 @@ def main : IO UInt32 := do
       | .callImm => ⟨op, 0, 1, 0, 0⟩
       | .callReg => ⟨op, 2, 0, 0, 0⟩
       | .movImm | .addImm | .subImm => ⟨op, 0, 0, 0, -2147483648⟩
+      | .mulImm | .orImm | .andImm | .xorImm => ⟨op, 0, 0, 0, -1⟩
+      | .divImm | .modImm => ⟨op, 0, 0, 0, 1⟩
+      | .lshImm | .rshImm | .arshImm => ⟨op, 0, 0, 0, 63⟩
+      | .gtImm | .geImm | .setImm | .neImm | .sgtImm | .sgeImm | .ltImm | .leImm | .sltImm | .sleImm => ⟨op, 0, 0, 0, -1⟩
       | .eqImm => ⟨op, 0, 0, 0, -1⟩
       | .load64 | .store64 => ⟨op, 1, 2, -32768, 0⟩
       | _ => ⟨op, 0, 2, if branch then 0 else 0, 0⟩
@@ -166,5 +170,30 @@ def main : IO UInt32 := do
     ⟨.movImm, 2, 0, 0, 99⟩, ⟨.store64, 1, 2, 0, 0⟩,
     ⟨.movImm, 0, 0, 0, 7⟩, exitInstruction] before
   assertThat (r.outcome == .returned 0 && commit before r == words [99]) "entry handles nonzero callee result"
-  IO.println "engine tests passed: examples, arithmetic, faults, rollback, budgets, 21 encodings, stack and calls"
+  -- Integer semantics and consumer behavior are checked independently of the reference VM.
+  for (op, value, rhs, expected) in [
+      (Op.mulReg, 18446744073709551615, 2, 18446744073709551614),
+      (.divReg, 18446744073709551615, 2, 9223372036854775807),
+      (.modReg, 18446744073709551615, 2, 1),
+      (.lshReg, 3, 65, 6), (.rshReg, 18446744073709551615, 64, 18446744073709551615),
+      (.arshReg, 9223372036854775808, 63, 18446744073709551615),
+      (.arshReg, 18446744073709551615, 1, 18446744073709551615)] do
+    let r ← run #[⟨.load64, 0, 1, 0, 0⟩, ⟨.load64, 2, 1, 8, 0⟩,
+      ⟨op, 0, 2, 0, 0⟩, exitInstruction] (words [value, rhs])
+    assertThat (r.outcome == .returned expected.toUInt64) "integer boundary result"
+  for op in [Op.divReg, .modReg] do
+    let before := words [7]
+    let r ← run #[⟨.movImm, 2, 0, 0, 99⟩, ⟨.store64, 1, 2, 0, 0⟩,
+      ⟨op, 2, 0, 0, 0⟩, exitInstruction] before
+    assertThat (r.outcome == .fault .divideByZero && read64 r.state.memory 0 == 99 &&
+      commit before r == before) "arithmetic fault rolls back staged writes"
+  let before := words [3, 999, 120, 3, 10, 999, 75, 2, 8, 999, 8, 5, 3, 999]
+  let r ← run Examples.weightedBatch before true 1000
+  assertThat (r.outcome == .returned 0 && commit before r ==
+    words [3, 69, 120, 3, 10, 36, 75, 2, 8, 19, 8, 5, 3, 14]) "weighted records"
+  let before := words [3, 999, 120, 3, 10, 999, 75, 2, 8, 999, 8, 5, 0, 999]
+  let r ← run Examples.weightedBatch before true 1000
+  assertThat (r.outcome == .returned 1 && read64 r.state.memory 40 == 36 &&
+    read64 r.state.memory 72 == 19 && commit before r == before) "late record rollback"
+  IO.println "engine tests passed: examples, arithmetic, faults, rollback, budgets, 58 encodings, stack and calls"
   return 0

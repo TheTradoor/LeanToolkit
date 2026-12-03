@@ -35,7 +35,8 @@ def main (args : List String) : IO UInt32 := do
       let instructions ← match name with
         | "counter" => pure Examples.counter | "transfer" => pure Examples.transfer
         | "nested-counter" => pure Examples.nestedCounter
-        | _ => throw (IO.userError "unknown example: use counter, transfer or nested-counter")
+        | "weighted-batch" => pure Examples.weightedBatch
+        | _ => throw (IO.userError "unknown example: use counter, transfer, nested-counter or weighted-batch")
       match assemble instructions with
       | .error e => throw (IO.userError e)
       | .ok bytes => writeNew output bytes; return 0
@@ -63,6 +64,6 @@ def main (args : List String) : IO UInt32 := do
       IO.println result.compress
       return if success then 0 else 1
     | _ =>
-      IO.eprintln "usage: lean-engine assemble PROGRAM.json OUTPUT.bin | example counter|transfer|nested-counter OUTPUT.bin | run PROGRAM.bin INPUT.json | pack-elf PROGRAM.bin ENTRY_PC OUTPUT.elf | pack-elf-data PROGRAM.bin DATA.bin ENTRY_PC OUTPUT.elf | inspect-elf PROGRAM.elf | run-elf PROGRAM.elf INPUT.json"
+      IO.eprintln "usage: lean-engine assemble PROGRAM.json OUTPUT.bin | example counter|transfer|nested-counter|weighted-batch OUTPUT.bin | run PROGRAM.bin INPUT.json | pack-elf PROGRAM.bin ENTRY_PC OUTPUT.elf | pack-elf-data PROGRAM.bin DATA.bin ENTRY_PC OUTPUT.elf | inspect-elf PROGRAM.elf | run-elf PROGRAM.elf INPUT.json"
       return 2
   catch e => IO.eprintln e.toString; return 2
