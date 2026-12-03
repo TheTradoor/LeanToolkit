@@ -4,7 +4,7 @@ We are building an independently implemented execution system in Lean. The first
 runnable component is [`engine/`](engine/README.md): an original bytecode decoder,
 assembler and interpreter with bounded memory, execution traces and atomic
 sandbox results. Counter, value-transfer and a three-function nested counter run
-through this core. It supports 15 sBPF v3 opcodes with a fixed stack and internal
+through this core. It supports 15 sBPF v3 opcodes with bounded ELF loading, a fixed stack and internal
 function calls. This remains a bounded execution profile, not the full Solana VM
 or a Lean compiler.
 
@@ -12,7 +12,8 @@ or a Lean compiler.
 cd engine
 lake build
 .lake/build/bin/lean-engine example nested-counter nested-counter.bin
-.lake/build/bin/lean-engine run nested-counter.bin examples/counter-input.json
+.lake/build/bin/lean-engine pack-elf nested-counter.bin 0 nested-counter.elf
+.lake/build/bin/lean-engine run-elf nested-counter.elf examples/counter-input.json
 ```
 
 The core has no third-party Lake packages or external VM execution path. Builds
@@ -387,3 +388,6 @@ rejected corruptions cover authorization, u64 boundaries, full account state and
 rollback. See [the CPI specification guide](docs/CPI_SPECIFICATION.md) for the
 reproduction command and proof boundary. The typed native caller now passes the same
 70-case contract, including exact privilege faults and rollback.
+
+The [ELF loading guide](docs/ELF_LOADER.md) documents the exact accepted V3
+profile, library interface, nonzero entrypoints and unsupported-feature rejection.
