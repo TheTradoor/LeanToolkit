@@ -33,14 +33,14 @@ def parseProgram (j : Json) : Except String ByteArray := do
     instructions := instructions.push (← fromJson? value)
   assemble instructions
 
-def runRequest (program : ByteArray) (j : Json) (entryPc : Nat := 0) : Except String (Json × Bool) := do
+def runRequest (program : ByteArray) (j : Json) (entryPc : Nat := 0) (rodata : ByteArray := ByteArray.empty) : Except String (Json × Bool) := do
   exactKeys j ["format", "memory", "writable", "fuel", "trace_limit"]
   unless (← j.getObjValAs? String "format") == "lean-engine/input-v1" do throw "unknown input format"
   let values ← j.getObjValAs? (Array Nat) "memory"
   unless values.size ≤ 65536 && values.all (· < 256) do throw "invalid input memory"
   let memory := ByteArray.mk (values.map Nat.toUInt8)
   let result ← execute program memory (← j.getObjValAs? Bool "writable")
-    (← j.getObjValAs? Nat "fuel") (← j.getObjValAs? Nat "trace_limit") entryPc
+    (← j.getObjValAs? Nat "fuel") (← j.getObjValAs? Nat "trace_limit") entryPc rodata
   let (code, fault) : Option Nat × Option String := match result.outcome with
     | .returned n => (some n.toNat, none)
     | .fault kind => (none, some kind.label)

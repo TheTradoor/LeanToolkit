@@ -8,23 +8,27 @@ open Lean
 
 inductive Op where
   | movImm | movReg | addImm | addReg | subImm | subReg
-  | load64 | store64 | jump | eqImm | eqReg | ltReg | callImm | callReg | exit
+  | load8 | load16 | load32 | store8 | store16 | store32 | load64 | store64 | jump | eqImm | eqReg | ltReg | callImm | callReg | exit
   deriving BEq, DecidableEq, Repr, Inhabited
 
 def Op.byte : Op → Nat
   | .movImm => 0xb7 | .movReg => 0xbf | .addImm => 0x07 | .addReg => 0x0f
   | .subImm => 0x17 | .subReg => 0x1f | .load64 => 0x79 | .store64 => 0x7b
+  | .load8 => 0x71 | .load16 => 0x69 | .load32 => 0x61
+  | .store8 => 0x73 | .store16 => 0x6b | .store32 => 0x63
   | .jump => 0x05 | .eqImm => 0x15 | .eqReg => 0x1d | .ltReg => 0xad
   | .callImm => 0x85 | .callReg => 0x8d | .exit => 0x95
 
 def operations : List Op := [.movImm, .movReg, .addImm, .addReg, .subImm, .subReg,
-  .load64, .store64, .jump, .eqImm, .eqReg, .ltReg, .callImm, .callReg, .exit]
+  .load8, .load16, .load32, .store8, .store16, .store32, .load64, .store64, .jump, .eqImm, .eqReg, .ltReg, .callImm, .callReg, .exit]
 
 def Op.label : Op → String
   | .movImm => "mov64_imm" | .movReg => "mov64_reg"
   | .addImm => "add64_imm" | .addReg => "add64_reg"
   | .subImm => "sub64_imm" | .subReg => "sub64_reg"
   | .load64 => "ldxdw" | .store64 => "stxdw"
+  | .load8 => "ldxb" | .load16 => "ldxh" | .load32 => "ldxw"
+  | .store8 => "stxb" | .store16 => "stxh" | .store32 => "stxw"
   | .jump => "ja" | .eqImm => "jeq_imm" | .eqReg => "jeq_reg"
   | .ltReg => "jlt_reg" | .callImm => "call_imm" | .callReg => "callx" | .exit => "exit"
 
@@ -63,7 +67,7 @@ def Op.branch : Op → Bool
   | _ => false
 
 def Op.writesRegister : Op → Bool
-  | .movImm | .movReg | .addImm | .addReg | .subImm | .subReg | .load64 => true
+  | .movImm | .movReg | .addImm | .addReg | .subImm | .subReg | .load8 | .load16 | .load32 | .load64 => true
   | _ => false
 
 def validate (xs : Array Instruction) : Except String Unit := do
@@ -77,7 +81,7 @@ def validate (xs : Array Instruction) : Except String Unit := do
     let canonical : Bool := match i.op with
       | .movImm | .addImm | .subImm => i.src == 0 && i.offset == 0
       | .movReg | .addReg | .subReg => i.imm == 0 && i.offset == 0
-      | .load64 | .store64 => i.imm == 0
+      | .load8 | .load16 | .load32 | .store8 | .store16 | .store32 | .load64 | .store64 => i.imm == 0
       | .jump => i.dst == 0 && i.src == 0 && i.imm == 0
       | .eqImm => i.src == 0
       | .eqReg | .ltReg => i.imm == 0
