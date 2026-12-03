@@ -1,6 +1,6 @@
 # Program data and memory widths
 
-The owned Lean engine supports 21 instructions, including register-based loads
+The owned Lean engine supports 58 instructions, including register-based loads
 and stores of 8, 16, 32 and 64 bits. It accepts a second bounded ELF profile,
 `lean-engine/elf-v3-rodata-v1`, with immutable program constants.
 
