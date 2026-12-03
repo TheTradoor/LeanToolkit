@@ -4,7 +4,7 @@ We are building an independently implemented execution system in Lean. The first
 runnable component is [`engine/`](engine/README.md): an original bytecode decoder,
 assembler and interpreter with bounded memory, execution traces and atomic
 sandbox results. Counter, value-transfer and a three-function nested counter run
-through this core. It supports 21 sBPF v3 opcodes with bounded ELF loading, a fixed stack and internal
+through this core. It supports 58 sBPF v3 opcodes with bounded ELF loading, a fixed stack and internal
 function calls. This remains a bounded execution profile, not the full Solana VM
 or a Lean compiler.
 
