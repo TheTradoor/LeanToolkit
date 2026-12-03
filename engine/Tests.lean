@@ -21,6 +21,24 @@ private def exitInstruction : Instruction := ⟨.exit, 0, 0, 0, 0⟩
 
 def main : IO UInt32 := do
   ElfTests.run
+  let constants := words [18446744073709551615]
+  for (ld, st, width) in [(Op.load8, Op.store8, 1), (.load16, .store16, 2),
+      (.load32, .store32, 4), (.load64, .store64, 8)] do
+    let code ← unwrap (assemble #[⟨ld, 2, 0, 0, 0⟩, ⟨st, 1, 2, 0, 0⟩, exitInstruction])
+    let packed ← unwrap (Elf.packData code constants)
+    let image ← unwrap (Elf.load packed)
+    assertThat (image.rodata == constants && image.text == code) "data image round trip"
+    let result ← unwrap (Elf.execute packed (words [0]) true 10)
+    assertThat (result.outcome == .returned 0 && result.state.rodata == constants &&
+      read64 result.state.memory 0 == (2^(8*width)-1 : Nat).toUInt64) "zero extend and truncate"
+    let denied ← unwrap (assemble #[⟨st, 0, 0, 0, 0⟩, exitInstruction])
+    let result ← unwrap (Elf.execute (← unwrap (Elf.packData denied constants)) (words [7]) true 10)
+    assertThat (result.outcome == .fault .writeAccess && result.state.rodata == constants) "immutable constants"
+  let code ← unwrap (assemble #[exitInstruction])
+  for size in [0, 1, 7, 9, 65537] do
+    assertThat (rejected (Elf.packData code (ByteArray.mk (Array.replicate size 0)))) "data pack size"
+  assertThat (rejected (execute code ByteArray.empty true 1 0 0
+    (ByteArray.mk (Array.replicate 65537 0)))) "runtime data cap"
   for value in [0, 1, 15, 1000, 4294967295, 18446744073709551614] do
     let input := words [value, 1]
     let result ← run Examples.counter input
@@ -148,5 +166,5 @@ def main : IO UInt32 := do
     ⟨.movImm, 2, 0, 0, 99⟩, ⟨.store64, 1, 2, 0, 0⟩,
     ⟨.movImm, 0, 0, 0, 7⟩, exitInstruction] before
   assertThat (r.outcome == .returned 0 && commit before r == words [99]) "entry handles nonzero callee result"
-  IO.println "engine tests passed: examples, arithmetic, faults, rollback, budgets, 15 encodings, stack and calls"
+  IO.println "engine tests passed: examples, arithmetic, faults, rollback, budgets, 21 encodings, stack and calls"
   return 0

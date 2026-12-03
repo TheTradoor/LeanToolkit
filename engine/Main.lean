@@ -48,16 +48,21 @@ def main (args : List String) : IO UInt32 := do
         | some n => pure n | none => throw (IO.userError "entry PC must be a nonnegative integer")
       writeNew output (← unwrap (Elf.pack (← readBytes program 32768) entryPc))
       return 0
+    | ["pack-elf-data", program, data, entry, output] =>
+      let entryPc ← match entry.toNat? with
+        | some n => pure n | none => throw (IO.userError "entry PC must be a nonnegative integer")
+      writeNew output (← unwrap (Elf.packData (← readBytes program 32768) (← readBytes data 65536) entryPc))
+      return 0
     | ["inspect-elf", program] =>
       let image ← unwrap (Elf.load (← readBytes program Elf.maxFileSize))
       IO.println (Elf.describe image).compress
       return 0
     | ["run-elf", program, input] =>
       let image ← unwrap (Elf.load (← readBytes program Elf.maxFileSize))
-      let (result, success) ← unwrap (runRequest image.text (← readJson input) image.entryPc)
+      let (result, success) ← unwrap (runRequest image.text (← readJson input) image.entryPc image.rodata)
       IO.println result.compress
       return if success then 0 else 1
     | _ =>
-      IO.eprintln "usage: lean-engine assemble PROGRAM.json OUTPUT.bin | example counter|transfer|nested-counter OUTPUT.bin | run PROGRAM.bin INPUT.json | pack-elf PROGRAM.bin ENTRY_PC OUTPUT.elf | inspect-elf PROGRAM.elf | run-elf PROGRAM.elf INPUT.json"
+      IO.eprintln "usage: lean-engine assemble PROGRAM.json OUTPUT.bin | example counter|transfer|nested-counter OUTPUT.bin | run PROGRAM.bin INPUT.json | pack-elf PROGRAM.bin ENTRY_PC OUTPUT.elf | pack-elf-data PROGRAM.bin DATA.bin ENTRY_PC OUTPUT.elf | inspect-elf PROGRAM.elf | run-elf PROGRAM.elf INPUT.json"
       return 2
   catch e => IO.eprintln e.toString; return 2
