@@ -1,0 +1,61 @@
+{
+  "format": "lean-engine/program-v1",
+  "instructions": [
+    {
+      "op": "mov64_imm",
+      "dst": 2,
+      "src": 0,
+      "offset": 0,
+      "imm": 0
+    },
+    {
+      "op": "ldxw",
+      "dst": 3,
+      "src": 2,
+      "offset": 0,
+      "imm": 0
+    },
+    {
+      "op": "ldxh",
+      "dst": 4,
+      "src": 2,
+      "offset": 4,
+      "imm": 0
+    },
+    {
+      "op": "add64_reg",
+      "dst": 3,
+      "src": 4,
+      "offset": 0,
+      "imm": 0
+    },
+    {
+      "op": "ldxb",
+      "dst": 4,
+      "src": 2,
+      "offset": 6,
+      "imm": 0
+    },
+    {
+      "op": "add64_reg",
+      "dst": 3,
+      "src": 4,
+      "offset": 0,
+      "imm": 0
+    },
+    {
+      "op": "stxdw",
+      "dst": 1,
+      "src": 3,
+      "offset": 0,
+      "imm": 0
+    },
+    {
+      "op": "exit",
+      "dst": 0,
+      "src": 0,
+      "offset": 0,
+      "imm": 0
+    }
+  ]
+}
