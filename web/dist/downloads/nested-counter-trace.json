@@ -2,7 +2,9 @@
   "format": "leantoolkit/engine-demo-v1",
   "recorded_date": "2026-12-03",
   "date_timezone": "Asia/Jakarta",
-  "source_commit": "cf45c2de4efc2cb67ea17b4e9dd0e3ca82c12e93",
+  "profile": "lean-engine/elf-v3-text-v1",
+  "source_evidence": "elf-loader-2026-12-03.json",
+  "elf_sha256": "dfa0c4e786ef617fac9c2fa401449e4bd71e85d162eb1628961a488ffd4b5e6b",
   "program_sha256": "2c38b9fef35e564cf977271c75dd0ed6fefccb3229c291c504ebaa43510767d2",
   "input": {
     "format": "lean-engine/input-v1",
@@ -26,7 +28,7 @@
     ],
     "writable": true,
     "fuel": 100,
-    "trace_limit": 16
+    "trace_limit": 64
   },
   "result": {
     "call_depth": 0,
@@ -68,15 +70,15 @@
     "stack_words": [
       {
         "offset": 4088,
-        "value": "40"
+        "value": 40
       },
       {
         "offset": 8184,
-        "value": "40"
+        "value": 40
       },
       {
         "offset": 12280,
-        "value": "999"
+        "value": 999
       }
     ],
     "staged_memory": [
