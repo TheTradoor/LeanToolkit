@@ -20,7 +20,9 @@ interpreter, bounded input-memory access, instruction budget, execution trace,
 sandbox commit policy and CLI. Its library does not import LeanClient, lean-svm,
 LiteSVM, Agave, Python or Rust. It does not spawn an external engine.
 
-The current profile supports 15 sBPF v3 opcodes in raw text sections. A small
+The current profile supports 15 sBPF v3 opcodes in raw bytecode and a bounded
+ELF V3 profile. The owned loader validates one execute-only segment and its
+aligned entrypoint; sections, data and relocations are explicitly rejected. A small
 assembler produces those bytes in Lean. The owned runtime maps a zeroed 256 KiB
 stack, supports direct and register-based internal calls, restores saved
 registers on return and enforces a 64-frame limit including entry. Counter,
@@ -28,7 +30,7 @@ bounded value-transfer and a three-function nested counter use the same library
 and interpreter. These examples demonstrate local composition, not third-party
 adoption or production token handling.
 
-The assembler is not a Lean-to-sBPF compiler. This component does not load ELF,
+The assembler is not a Lean-to-sBPF compiler. This component does not load arbitrary Solana ELF files,
 implement a Solana account ABI, execute CPI or syscalls, verify signatures, replay
 blocks, serve RPC, participate in consensus or send transactions. Unimplemented
 instructions are rejected before execution, including in unreachable code.
@@ -49,10 +51,9 @@ described per component rather than inferred from a repository language chart.
 | Developer product | Stable embeddable library, versioned interfaces, CLI and state/trace inspection | Separate applications consume the same core without custom engine patches |
 | Network integration | Required protocol codecs, verification, state synchronization and network services in Lean | Bounded protocol vectors before live observation; resource and correctness tests before broader operation |
 
-Stack and internal calls complete one bounded part of the second stage. ELF
-loading, relocation, heap, additional instruction families and syscall boundaries
-remain unimplemented. The next loading milestone must declare its accepted ELF
-profile and reject unsupported features explicitly; arbitrary Solana programs
+Stack, internal calls and [bounded ELF loading](ELF_LOADER.md) complete parts of
+the second stage. Relocation, program-data mapping, heap, additional instruction
+families and syscall boundaries remain unimplemented. Arbitrary Solana programs
 cannot yet be executed by this engine.
 
 These are architecture stages, not claims that the corresponding features
