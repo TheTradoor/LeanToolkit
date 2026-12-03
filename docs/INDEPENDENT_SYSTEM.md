@@ -20,9 +20,9 @@ interpreter, bounded input-memory access, instruction budget, execution trace,
 sandbox commit policy and CLI. Its library does not import LeanClient, lean-svm,
 LiteSVM, Agave, Python or Rust. It does not spawn an external engine.
 
-The current profile supports 15 sBPF v3 opcodes in raw bytecode and a bounded
+The current profile supports 21 sBPF v3 opcodes in raw bytecode and a bounded
 ELF V3 profile. The owned loader validates one execute-only segment and its
-aligned entrypoint; sections, data and relocations are explicitly rejected. A small
+aligned entrypoint, with an optional bounded read-only data segment; sections and relocations are rejected. A small
 assembler produces those bytes in Lean. The owned runtime maps a zeroed 256 KiB
 stack, supports direct and register-based internal calls, restores saved
 registers on return and enforces a 64-frame limit including entry. Counter,
@@ -52,7 +52,7 @@ described per component rather than inferred from a repository language chart.
 | Network integration | Required protocol codecs, verification, state synchronization and network services in Lean | Bounded protocol vectors before live observation; resource and correctness tests before broader operation |
 
 Stack, internal calls and [bounded ELF loading](ELF_LOADER.md) complete parts of
-the second stage. Relocation, program-data mapping, heap, additional instruction
+the second stage. Read-only program-data mapping and all four register load/store widths are supported. Relocation, heap, additional instruction
 families and syscall boundaries remain unimplemented. Arbitrary Solana programs
 cannot yet be executed by this engine.
 
