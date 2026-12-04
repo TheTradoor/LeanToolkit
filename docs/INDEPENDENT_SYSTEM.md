@@ -89,3 +89,12 @@ Existing reproduction, comparison and upgrade commands remain available. PDA
 signing, nested CPI and historical mainnet replay are not automatic extensions of
 this closeout. New effort goes into the independent system, while concrete
 toolkit regressions continue to be fixed.
+
+## Owned source compilation milestone (4 December 2026)
+
+The bounded compiler stage now has an executable path: typed source constructed in
+Lean, owned instruction selection/stack allocation/branch fixups, canonical ELF,
+and owned engine execution. A separate weighted-record application depends on the
+public compiler package. See [compiler scope](../compiler/README.md). Arbitrary Lean
+compilation, transaction/account processing and network interfaces remain future
+stages. This does not change the reference-only role of external VMs.
