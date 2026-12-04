@@ -1,11 +1,59 @@
 # LeanToolkit
 
+We are building an independently implemented execution system in Lean. The first
+runnable component is [`engine/`](engine/README.md): an original bytecode decoder,
+assembler and interpreter with bounded memory, execution traces and atomic
+sandbox results. Counter, value-transfer and a three-function nested counter run
+through this core. It supports 58 sBPF v3 opcodes with bounded ELF loading, a fixed stack and internal
+function calls. This remains a bounded execution profile, not the full Solana VM
+or a compiler for arbitrary Lean programs.
+
+```sh
+cd engine
+lake build
+.lake/build/bin/lean-engine example nested-counter nested-counter.bin
+.lake/build/bin/lean-engine pack-elf nested-counter.bin 0 nested-counter.elf
+.lake/build/bin/lean-engine run-elf nested-counter.elf examples/counter-input.json
+```
+
+The core has no third-party Lake packages or external VM execution path. Builds
+use official Lean 4.36.0 and its C backend. Python and Rust remain in the supporting
+test toolkit, including a pinned external interpreter used only for comparison.
+See [system architecture and implementation stages](docs/INDEPENDENT_SYSTEM.md).
+
+## Compile a program in Lean
+
+[`compiler/`](compiler/README.md) implements our own typed bounded source language,
+stack allocation and sBPF code generation. A separate
+[`weighted-records`](apps/weighted-records/README.md) package uses that public library
+to compile and run checked batch calculations, with atomic rollback on failure.
+
+```sh
+cd apps/weighted-records
+lake build
+.lake/build/bin/weighted-records compile records.elf
+.lake/build/bin/weighted-records run ../../web/dist/downloads/compiled-records-success-input.json
+```
+
+This compiles an explicit embedded language constructed in Lean, not arbitrary
+Lean functions. Source, compiler and engine are owned Lean implementations; the
+supporting conformance toolkit remains separate.
+
+## Supporting conformance toolkit
+
 LeanToolkit compares Lean models with compiled sBPF execution and checks supplied
 Solana program binaries before an upgrade. Run the same signed local
 transactions against a baseline and candidate, inspect account-byte and error
 changes, enforce compute budgets, and replay a failing case from saved evidence.
 
+Per-case verdicts now come from a [Lean 4 checker](docs/LEAN_CHECKER.md) with
+13 kernel-checked properties. Python orchestrates execution, prepares independent
+expectations and renders reports; Rust runs the reference VM. Install Lean 4.36.0
+even when comparing supplied binaries. This does not formally verify the tested
+programs or the entire toolkit.
+
 ```sh
+python3 lean_checker.py build
 python3 upgrade.py run --manifest path/to/manifest.json \
   --baseline before.so --candidate after.so --output evidence/upgrade
 python3 upgrade.py replay --input evidence/upgrade \
@@ -46,10 +94,12 @@ rollback and privilege controls, and keeps the historical v0 runner available.
 python3 scripts/validate_v3.py --output evidence/current-evaluation
 ```
 
-The [historical three-runtime comparison](docs/RUNTIME_MATRIX.md) remains an
-sBPF v0 result for 41 account cases. V3 uses native Lean and LiteSVM; the third
-runtime is not yet integrated for that target. Raw faults and native-model gaps
-remain visible in the reports.
+The [bounded three-runtime v3 comparison](docs/RUNTIME_MATRIX_V3.md) checks 41
+account cases in the native Lean model, LiteSVM and a separately pinned Lean
+interpreter. All positive state/result/CU observations match; deliberately wrong
+expectations and raw permission faults remain failing controls. This is a replay
+of the account suite, not additional unique coverage. The [historical v0 comparison](docs/RUNTIME_MATRIX.md)
+keeps its original runtime pin and evidence.
 
 See [recorded execution evidence](evidence/v3-20261130/README.md) and
 [reproduction instructions](REPRODUCE.md). The current source distribution
@@ -335,3 +385,27 @@ One wrong expectation and two raw runtime faults are detected by explicit contro
 Run `python3 scripts/check_accounts.py --output evidence/account-check`.
 See [the contract and limits](docs/ACCOUNT_FIXTURES.md).
 
+
+## Live validation
+
+The website can show actual token-transfer probe execution, distinct inputs, unexpected mismatches and per-case evidence. This bounded live probe set is separate from the recorded Lean/sBPF v3 evaluation. See [Live validation](docs/LIVE_VALIDATION.md) for counter definitions, reproduction, scheduling, retention and publisher setup.
+
+### Fault accounting and Lean transfer contracts
+
+Run `python3 scripts/reproduce_contracts.py --output evidence/contracts-first-run`
+to isolate the pinned account-fault compute discrepancy and test fresh VM execution
+against a separately proved Lean transfer model. See [the reproduction guide](docs/FAULT_CU_AND_TRANSFER.md)
+for prerequisites, six additional model properties and exact proof boundaries.
+
+### Bounded CPI contracts in Lean
+
+Run `python3 scripts/check_cpi_spec.py --output evidence/cpi-spec-first-run`
+to compile and execute the caller/callee pair against a separate Lean transaction
+specification. Twelve audited properties, 70 fresh comparisons and fourteen
+rejected corruptions cover authorization, u64 boundaries, full account state and
+rollback. See [the CPI specification guide](docs/CPI_SPECIFICATION.md) for the
+reproduction command and proof boundary. The typed native caller now passes the same
+70-case contract, including exact privilege faults and rollback.
+
+The [ELF loading guide](docs/ELF_LOADER.md) documents the exact accepted V3
+profile, library interface, nonzero entrypoints and unsupported-feature rejection.

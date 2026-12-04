@@ -1,3 +1,80 @@
+# Owned bounded Lean compiler (unreleased)
+
+- Add typed source expressions/statements, local slots, branch fixups, bounded
+  repeats and source-to-sBPF/ELF code generation implemented in Lean.
+- Add independent source interpretation, differential raw/ELF qualification,
+  wrapping-address rejection and exact rollback checks.
+- Add a separate weighted-records application consuming the public compiler library,
+  checked against a mathematical oracle and the earlier assembled example.
+- Keep the source boundary explicit: this is an embedded language, not arbitrary
+  Lean compilation, a full Solana ABI or a compiler-correctness proof.
+- See [the compiler contract](compiler/README.md) for commands and limits.
+
+# Bounded Lean ELF loading (unreleased)
+
+## Owned integer execution and weighted records
+
+- Extend the Lean profile to 58 V3 opcodes with 64-bit multiply/divide/remainder,
+  bitwise operations, shifts, and unsigned/signed conditional branches.
+- Reject invalid immediate divisors and shifts before execution. Register division
+  by zero faults and preserves the sandbox rollback policy.
+- Add a bounded weighted-record consumer, native and assembler examples, independent
+  arithmetic/validation vectors, raw/ELF comparisons and a record-output oracle.
+- Synchronize the website, runnable examples, recorded results and scope documentation.
+
+
+## Owned program memory
+
+- Add 8/16/32-bit register loads and stores alongside existing 64-bit access.
+- Add bounded, immutable ELF program data at V3 address zero and `pack-elf-data`.
+- Preserve text-only ELF, input permissions, stack behavior and sandbox rollback.
+- Add independent width, boundary, permission and ELF data qualification.
+- See [program memory](docs/PROGRAM_MEMORY.md) for the precise profile and limits.
+
+
+- Add an owned Lean ELF64 little-endian sBPF V3 loader and deterministic packer.
+- Validate the single execute-only segment, all header fields, file bounds,
+  aligned entrypoint and existing 15-opcode instruction profile before execution.
+- Add `pack-elf`, `inspect-elf` and `run-elf`, with library access and nonzero entry PCs.
+- Bound CLI program reads and preserve exclusive output creation.
+- Compare loaded ELF metadata and execution against the pinned test-only loader,
+  alongside the unchanged raw-bytecode suite and malformed-file controls.
+- Section tables, data segments, relocations, heap, syscalls and Solana transactions
+  remain unsupported. See [the exact profile](docs/ELF_LOADER.md).
+
+# Lean stack and internal function calls (previous milestone, unreleased)
+
+- Extend the owned Lean engine from 13 to 15 opcodes with V3 internal `call_imm`
+  and destination-register `callx`. Preserve r6–r9 and r10 on function return;
+  enforce the 64-frame limit including the entry frame.
+- Map a fresh, zero-initialized 256 KiB stack with contiguous 4 KiB frames.
+  Stack writes remain available when input memory is read-only. Reject reads and
+  writes that cross the mapped region. V3 frames share the mapped stack; calls
+  do not provide memory isolation.
+- Add a three-function nested counter, sparse diagnostic stack snapshots and
+  call depth in execution results and traces. Keep the existing input schema and
+  sandbox input commit/rollback policy.
+- Expand the pinned interpreter comparison with independent stack/call vectors,
+  exact stack bytes, call depth and bounded pre-instruction register traces.
+  ELF loading, syscalls, heap and transaction processing remain outside this profile.
+
+# Independent Lean engine and typed CPI closeout (previous milestone, unreleased)
+
+- Add an original Lean package for a 13-opcode sBPF v3 raw-bytecode profile:
+  decoding, operand validation, assembly, interpretation, bounded memory, fuel,
+  traces and sandbox commit policy. Include runnable counter and value-transfer
+  examples, plus three kernel-checked commit-policy properties.
+- Add isolated package-build checks, CLI rejection controls and finite comparisons
+  against the test-only `solana-sbpf 0.23.0` interpreter. This is an execution seed,
+  not a full SVM, token program, Lean compiler, RPC service or network client.
+- Represent native CPI privilege faults at invocation through a typed error
+  channel. Preserve caller check ordering and distinguish raw runtime faults from
+  program errors. Recheck the 70-case contract against the typed native caller.
+- Add the full CPI observation contract to the Lean verdict checker, increasing
+  its audited properties from 12 to 13. Historical evidence remains unchanged.
+- Document the independent system's ownership and implementation stages. The
+  existing conformance toolkit remains available as a supporting component.
+
 # State and dependency capture
 
 `upgrade.py capture` fetches declared RPC accounts, the deployed entrypoint and
