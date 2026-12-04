@@ -6,7 +6,7 @@ assembler and interpreter with bounded memory, execution traces and atomic
 sandbox results. Counter, value-transfer and a three-function nested counter run
 through this core. It supports 58 sBPF v3 opcodes with bounded ELF loading, a fixed stack and internal
 function calls. This remains a bounded execution profile, not the full Solana VM
-or a Lean compiler.
+or a compiler for arbitrary Lean programs.
 
 ```sh
 cd engine
@@ -20,6 +20,24 @@ The core has no third-party Lake packages or external VM execution path. Builds
 use official Lean 4.36.0 and its C backend. Python and Rust remain in the supporting
 test toolkit, including a pinned external interpreter used only for comparison.
 See [system architecture and implementation stages](docs/INDEPENDENT_SYSTEM.md).
+
+## Compile a program in Lean
+
+[`compiler/`](compiler/README.md) implements our own typed bounded source language,
+stack allocation and sBPF code generation. A separate
+[`weighted-records`](apps/weighted-records/README.md) package uses that public library
+to compile and run checked batch calculations, with atomic rollback on failure.
+
+```sh
+cd apps/weighted-records
+lake build
+.lake/build/bin/weighted-records compile records.elf
+.lake/build/bin/weighted-records run ../../web/dist/downloads/compiled-records-success-input.json
+```
+
+This compiles an explicit embedded language constructed in Lean, not arbitrary
+Lean functions. Source, compiler and engine are owned Lean implementations; the
+supporting conformance toolkit remains separate.
 
 ## Supporting conformance toolkit
 

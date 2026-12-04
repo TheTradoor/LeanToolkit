@@ -1,3 +1,15 @@
+# Owned bounded Lean compiler (unreleased)
+
+- Add typed source expressions/statements, local slots, branch fixups, bounded
+  repeats and source-to-sBPF/ELF code generation implemented in Lean.
+- Add independent source interpretation, differential raw/ELF qualification,
+  wrapping-address rejection and exact rollback checks.
+- Add a separate weighted-records application consuming the public compiler library,
+  checked against a mathematical oracle and the earlier assembled example.
+- Keep the source boundary explicit: this is an embedded language, not arbitrary
+  Lean compilation, a full Solana ABI or a compiler-correctness proof.
+- See [the compiler contract](compiler/README.md) for commands and limits.
+
 # Bounded Lean ELF loading (unreleased)
 
 ## Owned integer execution and weighted records
