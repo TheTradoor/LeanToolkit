@@ -1,0 +1,14 @@
+name = "lean-compiler"
+version = "0.1.0"
+defaultTargets = ["LeanCompiler", "compiler-tests"]
+
+[[require]]
+name = "lean-engine"
+path = "../engine"
+
+[[lean_lib]]
+name = "LeanCompiler"
+
+[[lean_exe]]
+name = "compiler-tests"
+root = "Tests"
