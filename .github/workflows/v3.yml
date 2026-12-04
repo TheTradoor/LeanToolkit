@@ -50,6 +50,8 @@ jobs:
         run: python3 scripts/check_cpi_spec.py --cpi-evidence evidence/ci-v3/cpi/positive --output evidence/ci-cpi-spec
       - name: Qualify the independent Lean execution engine
         run: python3 scripts/check_engine.py --output evidence/ci-engine
+      - name: Qualify owned Lean source compilation and standalone application
+        run: python3 scripts/check_owned_compiler.py --output evidence/ci-owned-compiler
       - name: Preserve execution evidence
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
@@ -62,6 +64,7 @@ jobs:
             evidence/ci-contracts/transfer
             evidence/ci-cpi-spec
             evidence/ci-engine
+            evidence/ci-owned-compiler
             evidence/ci-lean-checker.json
             .work/lean-checker-build.log
           if-no-files-found: warn
